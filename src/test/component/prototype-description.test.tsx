@@ -6,26 +6,22 @@ import PrototypeDescription from "@/pages/PrototypeDescription";
 
 const renderPage = () => render(<HelmetProvider><PrototypeDescription /></HelmetProvider>);
 
-describe("Prototype Description chat answer", () => {
-  it("opens with a concise Unit summary inside the conversation and no answer panel", () => {
+describe("Prototype Description chat timeline", () => {
+  it("opens directly with the Unit timeline in conversation, without a summary preamble or answer panel", () => {
     renderPage();
     const conversation = screen.getByRole("log", { name: "Conversation" });
-    const answer = within(conversation).getByRole("article", { name: "Soho House unit summary" });
-    expect(within(answer).getByRole("heading", { name: "Soho House" })).toBeInTheDocument();
+    const answer = within(conversation).getByRole("article", { name: "Soho House unit timeline" });
+    expect(within(answer).getByRole("region", { name: "Earlier occupancy" })).toBeInTheDocument();
+    expect(within(answer).getByRole("region", { name: "Current occupancy" })).toBeInTheDocument();
+    expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
+    expect(within(answer).queryByText(/current documented occupier/)).toBeNull();
     expect(within(answer).getByText("11 distinct papers")).toBeInTheDocument();
-    expect(within(answer).getAllByText(/£1,050,000/).length).toBeGreaterThan(0);
-    expect(within(answer).queryByRole("region", { name: "Earlier occupancy" })).toBeNull();
     expect(within(answer).queryByText("The future term is inconsistent")).toBeNull();
-    expect(screen.queryByRole("region", { name: "Soho House unit summary" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Soho House unit timeline" })).toBeNull();
   });
 
-  it("reveals the grouped timeline and one extracted description at a time in chat", () => {
+  it("reveals one extracted description at a time in chat", () => {
     renderPage();
-    fireEvent.click(screen.getByRole("button", { name: /Show Unit timeline/ }));
-    expect(screen.getByRole("region", { name: "Earlier occupancy" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Current occupancy" })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
-
     fireEvent.click(screen.getByRole("button", { name: "Read extracted description: Current lease, 17 September 2014" }));
     expect(screen.getByText(/Term is 15 years from 1 July 2014 to 30 June 2029/)).toBeInTheDocument();
 
@@ -34,14 +30,14 @@ describe("Prototype Description chat answer", () => {
     expect(screen.getByText(/Basic rent £43,500/)).toBeInTheDocument();
   });
 
-  it("answers an occupancy question in chat without earlier Unit history", () => {
+  it("answers an occupancy question directly with a timeline excluding earlier Unit history", () => {
     renderPage();
     fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "Describe the current occupancy" } });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
 
-    const answer = screen.getByRole("article", { name: "Soho House current occupancy" });
-    fireEvent.click(within(answer).getByRole("button", { name: /Show occupancy timeline/ }));
+    const answer = screen.getByRole("article", { name: "Soho House occupancy timeline" });
     expect(within(answer).queryByRole("region", { name: "Earlier occupancy" })).toBeNull();
+    expect(within(answer).getByRole("region", { name: "Current occupancy" })).toBeInTheDocument();
     expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
   });
 

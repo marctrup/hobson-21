@@ -1,6 +1,7 @@
 # Roadmap
 
 ## Prototype Description — Soho House
+- [x] Make the timeline itself the chat answer, with no summary preamble; source expansion and checks remain optional. Thirteen focused checks pass; desktop and phone presentation verified with no errors or overflow using an admitted test session after the real entrance rate-limited repeated attempts. Not published.
 - [x] Move the answer entirely into Hobson’s conversation, with a concise default summary and optional timeline, sources and checks; remove the right-hand panel. Thirteen focused checks pass; desktop and phone flows verified with no errors or overflow using an admitted test session after the real entrance rate-limited repeated attempts. Not published.
 - [x] Show a source-grounded Unit answer at /prototype-description with a short summary, key facts, grouped timeline, expandable extraction descriptions and specific checks. Thirteen focused checks pass; the real entrance, source expansion, occupancy scope and checks were verified at desktop and phone sizes with no errors or horizontal overflow. Not published.
 

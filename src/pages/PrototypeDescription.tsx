@@ -7,7 +7,6 @@ import {
   ChevronRight,
   FileText,
   Lightbulb,
-  MapPin,
   RotateCcw,
   TriangleAlert,
   X,
@@ -18,7 +17,6 @@ import { useAutoFollowScroll } from "./prototype/useAutoFollowScroll";
 import {
   distinctDescriptions,
   interpretDescriptionQuestion,
-  SOHO_ADDRESS,
   SOHO_CHECKS,
   SOHO_GROUPS,
   timelineFor,
@@ -35,7 +33,7 @@ type Message = {
   checks?: boolean;
 };
 
-type OpenDetail = { messageId: number; kind: "timeline" | "checks" } | null;
+type OpenDetail = { messageId: number; kind: "checks" } | null;
 
 const PAPER_COUNT = distinctDescriptions().length;
 const SEED: Message[] = [
@@ -122,52 +120,32 @@ function ChatSummary({ messageId, view, detail, expandedSource, onDetail, onSour
   view: DescriptionView;
   detail: OpenDetail;
   expandedSource: string | null;
-  onDetail: (kind: "timeline" | "checks") => void;
+  onDetail: (kind: "checks") => void;
   onSource: (id: string) => void;
   onScope: (view: DescriptionView) => void;
 }) {
   const items = timelineFor(view);
-  const timelineOpen = detail?.messageId === messageId && detail.kind === "timeline";
   const checksOpen = detail?.messageId === messageId && detail.kind === "checks";
-  const title = view === "unit" ? "Unit summary" : "Current occupancy";
+  const title = view === "unit" ? "Unit timeline" : "Occupancy timeline";
   return (
     <article aria-label={`Soho House ${title.toLowerCase()}`} className="overflow-hidden rounded-xl border border-primary/20 bg-background shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/55 px-4 py-2.5">
         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"><Building2 className="h-3.5 w-3.5" aria-hidden />{title}</p>
-        <div role="group" aria-label="Change summary scope" className="flex gap-1 text-xs">
+        <div role="group" aria-label="Change timeline scope" className="flex gap-1 text-xs">
           <button type="button" aria-pressed={view === "unit"} disabled={view === "unit"} onClick={() => onScope("unit")} className="rounded-full px-2.5 py-1 text-primary disabled:bg-background disabled:font-semibold">Unit</button>
           <button type="button" aria-pressed={view === "occupancy"} disabled={view === "occupancy"} onClick={() => onScope("occupancy")} className="rounded-full px-2.5 py-1 text-primary disabled:bg-background disabled:font-semibold">Current occupancy</button>
         </div>
       </div>
 
-      <div className="px-4 py-4 sm:px-5">
-        <h2 className="text-xl font-semibold tracking-[-0.015em] text-foreground">Soho House</h2>
-        <p className="mt-1 flex items-start gap-1.5 text-xs leading-5 text-muted-foreground"><MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />{SOHO_ADDRESS} · Basement and ground-floor restaurant</p>
-        <p className="mt-3 text-sm leading-6 text-foreground">
-          Soho House UK Limited, trading as Cecconi’s, is the current documented occupier under a lease from <strong className="font-semibold">1 July 2014 to 30 June 2029</strong>. The basic rent is <strong className="font-semibold">£1,050,000 a year plus VAT</strong>. A further five-year lease has been agreed for <strong className="font-semibold">2029–2034</strong>.
-        </p>
-        <p className="mt-2 text-xs leading-5 text-muted-foreground">
-          {view === "unit"
-            ? "Earlier papers take the Unit’s restaurant history back to 1992; related documents cover outdoor seating, heaters and a rent concession."
-            : "Related papers cover assignment and rent-review changes, outdoor seating, heaters and a 2021 rent concession."}
-        </p>
-
-        <div className="mt-4 flex flex-wrap gap-2 border-t border-border pt-3">
-          <Button type="button" variant="ghost" size="sm" aria-expanded={timelineOpen} onClick={() => onDetail("timeline")} className="h-8 gap-1.5 px-2.5 text-xs text-primary">
-            <FileText className="h-3.5 w-3.5" aria-hidden />{timelineOpen ? "Hide timeline" : `Show ${view === "unit" ? "Unit" : "occupancy"} timeline`}{timelineOpen ? <ChevronDown className="h-3 w-3" aria-hidden /> : <ChevronRight className="h-3 w-3" aria-hidden />}
-          </Button>
+      <div className="px-3 pb-3 pt-1 sm:px-5">
+        {SOHO_GROUPS.map((group) => <TimelineGroup key={group} group={group} items={items.filter((item) => item.group === group)} expanded={expandedSource} onToggle={onSource} />)}
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <Button type="button" variant="ghost" size="sm" aria-expanded={checksOpen} onClick={() => onDetail("checks")} className="h-8 gap-1.5 px-2.5 text-xs text-primary">
             <TriangleAlert className="h-3.5 w-3.5" aria-hidden />{checksOpen ? "Hide checks" : "3 points to check"}{checksOpen ? <ChevronDown className="h-3 w-3" aria-hidden /> : <ChevronRight className="h-3 w-3" aria-hidden />}
           </Button>
+          <p className="text-[11px] leading-4 text-muted-foreground"><span>{PAPER_COUNT} distinct papers</span> · one repeated description set aside</p>
         </div>
-
-        {timelineOpen && (
-          <div className="mt-3 border-t border-border pt-2">
-            {SOHO_GROUPS.map((group) => <TimelineGroup key={group} group={group} items={items.filter((item) => item.group === group)} expanded={expandedSource} onToggle={onSource} />)}
-          </div>
-        )}
         {checksOpen && <div className="mt-3 border-t border-warning-border bg-warning-bg/35 px-3 py-3"><ChecksList /></div>}
-        <p className="mt-3 text-[11px] leading-4 text-muted-foreground"><span>{PAPER_COUNT} distinct papers</span> · supplied extraction descriptions only · one repeated description set aside.</p>
       </div>
     </article>
   );
