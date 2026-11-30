@@ -7,10 +7,12 @@ import PrototypeDescription from "@/pages/PrototypeDescription";
 const renderPage = () => render(<HelmetProvider><PrototypeDescription /></HelmetProvider>);
 
 describe("Prototype Description chat timeline", () => {
-  it("opens directly with the Unit timeline in conversation, without a summary preamble or answer panel", () => {
+  it("offers both summaries and shows all history only after that choice", () => {
     renderPage();
+    expect(screen.queryByRole("article")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Occupancy history" }));
     const conversation = screen.getByRole("log", { name: "Conversation" });
-    const answer = within(conversation).getByRole("article", { name: "Soho House unit timeline" });
+    const answer = within(conversation).getByRole("article", { name: "Soho House occupancy history timeline" });
     expect(within(answer).getByRole("region", { name: "Earlier occupancy" })).toBeInTheDocument();
     expect(within(answer).getByRole("region", { name: "Current occupancy" })).toBeInTheDocument();
     expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
@@ -24,6 +26,7 @@ describe("Prototype Description chat timeline", () => {
 
   it("reveals one extracted description at a time in chat", () => {
     renderPage();
+    fireEvent.click(screen.getByRole("button", { name: "Occupancy history" }));
     fireEvent.click(screen.getByRole("button", { name: "Read extracted description: Reversionary lease dated 17 September, 17 September 2014" }));
     expect(screen.getByText(/Term is 15 years from 1 July 2014 to 30 June 2029/)).toBeInTheDocument();
 
@@ -32,22 +35,31 @@ describe("Prototype Description chat timeline", () => {
     expect(screen.getByText(/Basic rent £43,500/)).toBeInTheDocument();
   });
 
-  it("answers an occupancy question directly with a timeline excluding earlier Unit history", () => {
+  it("answers the current choice directly with only current occupancy papers", () => {
     renderPage();
-    fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "Describe the current occupancy" } });
-    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    fireEvent.click(screen.getByRole("button", { name: "Current occupancy" }));
 
-    const answer = screen.getByRole("article", { name: "Soho House occupancy timeline" });
+    const answer = screen.getByRole("article", { name: "Soho House current occupancy timeline" });
     expect(within(answer).queryByRole("region", { name: "Earlier occupancy" })).toBeNull();
     expect(within(answer).getByRole("region", { name: "Current occupancy" })).toBeInTheDocument();
-    expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
+    expect(within(answer).queryByRole("region", { name: "Future arrangement" })).toBeNull();
+    expect(within(answer).getByText("7 distinct papers")).toBeInTheDocument();
   });
 
-  it("uses the same current-occupancy offer for an unrelated request", () => {
+  it("offers both summaries for an unrelated request", () => {
     renderPage();
     fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "What is the weather?" } });
     fireEvent.click(screen.getByRole("button", { name: "Send message" }));
-    expect(screen.getAllByText("Would you like me to summarise the current occupancy?")).toHaveLength(2);
+    expect(screen.getAllByRole("group", { name: "Choose an occupancy summary" })).toHaveLength(2);
+  });
+
+  it("answers a typed history request with all history rather than current occupancy", () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "Summarise occupancy history" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    const answer = screen.getByRole("article", { name: "Soho House occupancy history timeline" });
+    expect(within(answer).getByRole("region", { name: "Earlier occupancy" })).toBeInTheDocument();
+    expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
   });
 
   it("answers a specific checks question directly with three concise findings", () => {

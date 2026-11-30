@@ -115,7 +115,7 @@ export function descriptionSubtitle(description: string): string {
 export const distinctDescriptions = () => SOHO_DESCRIPTIONS.filter((item) => !item.duplicateOf);
 
 export function timelineFor(view: DescriptionView): SourceDescription[] {
-  return distinctDescriptions().filter((item) => view === "unit" || item.group !== "Earlier occupancy");
+  return distinctDescriptions().filter((item) => view === "unit" || item.group === "Current occupancy");
 }
 
 export const SOHO_GROUPS: TimelineGroup[] = ["Earlier occupancy", "Current occupancy", "Future arrangement"];
@@ -150,5 +150,6 @@ export function interpretDescriptionQuestion(text: string): DescriptionIntent | 
     return { view: "unit", showChecks: true };
   }
   if (!/summar|describe|tell me about|current occupancy|occupancy history/.test(t)) return null;
+  if (/\bhistory\b|\bhistorical\b|\ball occupanc/.test(t)) return { view: "unit" };
   return { view: /occupancy|occupation/.test(t) && !/\bunit\b|\bproperty\b/.test(t) ? "occupancy" : "unit" };
 }

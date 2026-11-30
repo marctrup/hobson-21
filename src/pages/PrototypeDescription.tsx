@@ -6,6 +6,7 @@ import {
   ChevronDown,
   ChevronRight,
   FileText,
+  History,
   Lightbulb,
   RotateCcw,
   TriangleAlert,
@@ -17,7 +18,6 @@ import { useAutoFollowScroll } from "./prototype/useAutoFollowScroll";
 import {
   descriptionSubtitle,
   descriptionTitle,
-  distinctDescriptions,
   interpretDescriptionQuestion,
   SOHO_CHECKS,
   SOHO_GROUPS,
@@ -33,20 +33,18 @@ type Message = {
   text?: string;
   summary?: DescriptionView;
   checks?: boolean;
+  offer?: boolean;
 };
 
 type OpenDetail = { messageId: number; kind: "checks" } | null;
 
-const PAPER_COUNT = distinctDescriptions().length;
 const SEED: Message[] = [
-  { id: 1, role: "hobson", text: "Would you like me to summarise the current occupancy?" },
-  { id: 2, role: "user", text: "Summarise Unit Soho House" },
-  { id: 3, role: "hobson", summary: "unit" },
+  { id: 1, role: "hobson", offer: true },
 ];
 
 const SUGGESTIONS = [
-  { label: "Summarise the Unit", text: "Summarise Unit Soho House" },
-  { label: "Describe the current occupancy", text: "Describe the current occupancy" },
+  { label: "Summarise occupancy history", text: "Summarise occupancy history" },
+  { label: "Summarise current occupancy", text: "Summarise current occupancy" },
   { label: "Tell me about this property", text: "Tell me about this property" },
   { label: "What needs checking?", text: "What needs checking?" },
 ];
@@ -128,14 +126,14 @@ function ChatSummary({ messageId, view, detail, expandedSource, onDetail, onSour
 }) {
   const items = timelineFor(view);
   const checksOpen = detail?.messageId === messageId && detail.kind === "checks";
-  const title = view === "unit" ? "Unit timeline" : "Occupancy timeline";
+  const title = view === "unit" ? "Occupancy history timeline" : "Current occupancy timeline";
   return (
     <article aria-label={`Soho House ${title.toLowerCase()}`} className="overflow-hidden rounded-xl border border-primary/20 bg-background shadow-sm">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border bg-secondary/55 px-4 py-2.5">
         <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.12em] text-primary"><Building2 className="h-3.5 w-3.5" aria-hidden />{title}</p>
         <div role="group" aria-label="Change timeline scope" className="flex gap-1 text-xs">
-          <button type="button" aria-pressed={view === "unit"} disabled={view === "unit"} onClick={() => onScope("unit")} className="rounded-full px-2.5 py-1 text-primary disabled:bg-background disabled:font-semibold">Unit</button>
-          <button type="button" aria-pressed={view === "occupancy"} disabled={view === "occupancy"} onClick={() => onScope("occupancy")} className="rounded-full px-2.5 py-1 text-primary disabled:bg-background disabled:font-semibold">Current occupancy</button>
+          <Button type="button" variant="ghost" size="sm" aria-pressed={view === "unit"} disabled={view === "unit"} onClick={() => onScope("unit")} className="h-7 px-2 text-xs text-primary disabled:bg-background disabled:opacity-100">Occupancy history</Button>
+          <Button type="button" variant="ghost" size="sm" aria-pressed={view === "occupancy"} disabled={view === "occupancy"} onClick={() => onScope("occupancy")} className="h-7 px-2 text-xs text-primary disabled:bg-background disabled:opacity-100">Current occupancy</Button>
         </div>
       </div>
 
@@ -143,9 +141,9 @@ function ChatSummary({ messageId, view, detail, expandedSource, onDetail, onSour
         {SOHO_GROUPS.map((group) => <TimelineGroup key={group} group={group} items={items.filter((item) => item.group === group)} expanded={expandedSource} onToggle={onSource} />)}
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
           <Button type="button" variant="ghost" size="sm" aria-expanded={checksOpen} onClick={() => onDetail("checks")} className="h-8 gap-1.5 px-2.5 text-xs text-primary">
-            <TriangleAlert className="h-3.5 w-3.5" aria-hidden />{checksOpen ? "Hide checks" : "3 points to check"}{checksOpen ? <ChevronDown className="h-3 w-3" aria-hidden /> : <ChevronRight className="h-3 w-3" aria-hidden />}
+            <TriangleAlert className="h-3.5 w-3.5" aria-hidden />{checksOpen ? "Hide checks" : "3 Unit points to check"}{checksOpen ? <ChevronDown className="h-3 w-3" aria-hidden /> : <ChevronRight className="h-3 w-3" aria-hidden />}
           </Button>
-          <p className="text-[11px] leading-4 text-muted-foreground"><span>{PAPER_COUNT} distinct papers</span> · one repeated description set aside</p>
+          <p className="text-[11px] leading-4 text-muted-foreground"><span>{items.length} distinct papers</span> · one repeated description set aside</p>
         </div>
         {checksOpen && <div className="mt-3 border-t border-warning-border bg-warning-bg/35 px-3 py-3"><ChecksList /></div>}
       </div>
@@ -159,7 +157,7 @@ export default function PrototypeDescription() {
   const [detail, setDetail] = useState<OpenDetail>(null);
   const [expandedSource, setExpandedSource] = useState<string | null>(null);
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
-  const nextId = useRef(4);
+  const nextId = useRef(2);
   const conversation = useAutoFollowScroll([messages, detail, expandedSource]);
 
   const send = (raw: string) => {
@@ -169,7 +167,7 @@ export default function PrototypeDescription() {
     const intent = interpretDescriptionQuestion(text);
     let hobsonMessage: Message;
     if (!intent) {
-      hobsonMessage = { id: nextId.current++, role: "hobson", text: "Would you like me to summarise the current occupancy?" };
+      hobsonMessage = { id: nextId.current++, role: "hobson", offer: true };
     } else if (intent.showChecks) {
       hobsonMessage = { id: nextId.current++, role: "hobson", checks: true };
     } else {
@@ -188,7 +186,7 @@ export default function PrototypeDescription() {
     setDetail(null);
     setExpandedSource(null);
     setSuggestionsOpen(false);
-    nextId.current = 4;
+    nextId.current = 2;
   };
 
   return (
@@ -209,7 +207,15 @@ export default function PrototypeDescription() {
                   {message.role === "user" ? (
                     <p className="max-w-[85%] whitespace-pre-line break-words rounded-xl bg-primary px-3.5 py-2.5 text-sm leading-6 text-primary-foreground">{message.text}</p>
                   ) : message.summary ? (
-                    <div className="min-w-0 flex-1"><ChatSummary messageId={message.id} view={message.summary} detail={detail} expandedSource={expandedSource} onDetail={(kind) => setDetail((current) => current?.messageId === message.id && current.kind === kind ? null : { messageId: message.id, kind })} onSource={(id) => setExpandedSource((current) => current === id ? null : id)} onScope={(view) => send(view === "unit" ? "Summarise Unit Soho House" : "Describe the current occupancy")} /></div>
+                    <div className="min-w-0 flex-1"><ChatSummary messageId={message.id} view={message.summary} detail={detail} expandedSource={expandedSource} onDetail={(kind) => setDetail((current) => current?.messageId === message.id && current.kind === kind ? null : { messageId: message.id, kind })} onSource={(id) => setExpandedSource((current) => current === id ? null : id)} onScope={(view) => send(view === "unit" ? "Summarise occupancy history" : "Summarise current occupancy")} /></div>
+                  ) : message.offer ? (
+                    <div className="min-w-0 max-w-full px-1 py-1">
+                      <p className="text-sm leading-6">Would you like me to summarise the current occupancy or its history?</p>
+                      <div role="group" aria-label="Choose an occupancy summary" className="mt-3 flex flex-wrap gap-2">
+                        <Button variant="outline" size="sm" onClick={() => send("Summarise current occupancy")} className="gap-2 border-primary/20 text-primary"><Building2 className="h-3.5 w-3.5" aria-hidden />Current occupancy</Button>
+                        <Button variant="outline" size="sm" onClick={() => send("Summarise occupancy history")} className="gap-2 border-primary/20 text-primary"><History className="h-3.5 w-3.5" aria-hidden />Occupancy history</Button>
+                      </div>
+                    </div>
                   ) : message.checks ? (
                     <section aria-label="Points worth checking" className="min-w-0 flex-1 rounded-xl border border-warning-border bg-warning-bg/35 px-4 py-4">
                       <h2 className="mb-3 flex items-center gap-2 text-sm font-semibold"><TriangleAlert className="h-4 w-4 text-warning" aria-hidden />Three points worth checking</h2>
