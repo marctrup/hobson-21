@@ -1,5 +1,8 @@
 # Roadmap
 
+## Prototype Description — Soho House
+- [x] Show a source-grounded Unit answer at /prototype-description with a short summary, key facts, grouped timeline, expandable extraction descriptions and specific checks. Thirteen focused checks pass; the real entrance, source expansion, occupancy scope and checks were verified at desktop and phone sizes with no errors or horizontal overflow. Not published.
+
 ## Prototype Agents — delegated responsibilities
 - [x] Simplify the work entry and decision path: one attention summary, direct confirmation after opening a job, guidance for unresolved decisions, quieter optional filters and no repeated headings. Thirty-five focused checks pass; opening, Not now, approval read-back and context handed to chat verified at 412, 505 and 1280 widths using an admitted local test session, without errors or overflow. Not published.
 - [x] Demonstrate 66 agents and 206 jobs by default (44 personal, 22 shared; 122 historical accomplishments). The directory opens with folded category groups, search reveals all matching agents, and compact rows link to their scoped work. Thirty-three focused checks pass; search, expansion, scoped history and job pages verified at 412, 505 and 1280 widths without errors or overflow using an admitted local test session. Private entrance unchanged; not published.
