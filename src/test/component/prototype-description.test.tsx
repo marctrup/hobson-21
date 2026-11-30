@@ -16,16 +16,18 @@ describe("Prototype Description chat timeline", () => {
     expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
     expect(within(answer).queryByText(/current documented occupier/)).toBeNull();
     expect(within(answer).getByText("11 distinct papers")).toBeInTheDocument();
+    expect(within(answer).getByText("Supplemental Agreement dated 3 January")).toBeInTheDocument();
+    expect(within(answer).queryByText("Earlier agreement varied")).toBeNull();
     expect(within(answer).queryByText("The future term is inconsistent")).toBeNull();
     expect(screen.queryByRole("region", { name: "Soho House unit timeline" })).toBeNull();
   });
 
   it("reveals one extracted description at a time in chat", () => {
     renderPage();
-    fireEvent.click(screen.getByRole("button", { name: "Read extracted description: Current lease, 17 September 2014" }));
+    fireEvent.click(screen.getByRole("button", { name: "Read extracted description: Reversionary lease dated 17 September, 17 September 2014" }));
     expect(screen.getByText(/Term is 15 years from 1 July 2014 to 30 June 2029/)).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /Read extracted description: Original restaurant lease/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Read extracted description: Lease of restaurant unit at/ }));
     expect(screen.queryByText(/Term is 15 years from 1 July 2014 to 30 June 2029/)).toBeNull();
     expect(screen.getByText(/Basic rent £43,500/)).toBeInTheDocument();
   });

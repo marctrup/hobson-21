@@ -15,6 +15,8 @@ import owlDefault from "@/assets/prototype/owl-default.png";
 import { Button } from "@/components/ui/button";
 import { useAutoFollowScroll } from "./prototype/useAutoFollowScroll";
 import {
+  descriptionSubtitle,
+  descriptionTitle,
   distinctDescriptions,
   interpretDescriptionQuestion,
   SOHO_CHECKS,
@@ -59,14 +61,14 @@ function TimelineEntry({ item, open, onToggle }: { item: SourceDescription; open
           type="button"
           aria-expanded={open}
           aria-controls={detailsId}
-          aria-label={`${open ? "Hide" : "Read"} extracted description: ${item.title}, ${item.date}`}
+          aria-label={`${open ? "Hide" : "Read"} extracted description: ${descriptionTitle(item.description)}, ${item.date}`}
           onClick={onToggle}
           className="flex w-full items-start gap-3 px-3 py-2.5 text-left"
         >
           <span className="min-w-0 flex-1">
             <span className="block text-xs font-medium text-primary">{item.date}</span>
-            <span className="mt-0.5 block text-sm font-semibold text-foreground">{item.title}</span>
-            <span className="mt-1 block text-xs leading-5 text-muted-foreground">{item.summary}</span>
+            <span className="mt-0.5 block text-sm font-semibold text-foreground">{descriptionTitle(item.description)}</span>
+            <span className="mt-1 block text-xs leading-5 text-muted-foreground">{descriptionSubtitle(item.description)}</span>
           </span>
           {open ? <ChevronDown className="mt-1 h-4 w-4 shrink-0 text-primary" aria-hidden /> : <ChevronRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />}
         </button>

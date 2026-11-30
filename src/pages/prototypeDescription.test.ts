@@ -1,11 +1,27 @@
 import { describe, expect, it } from "vitest";
-import { distinctDescriptions, interpretDescriptionQuestion, SOHO_DESCRIPTIONS, timelineFor } from "./prototypeDescription";
+import { descriptionSubtitle, descriptionTitle, distinctDescriptions, interpretDescriptionQuestion, SOHO_DESCRIPTIONS, timelineFor } from "./prototypeDescription";
 
 describe("Prototype Description source handling", () => {
   it("keeps eleven distinct supplied papers and sets aside the repeated rent variation", () => {
     expect(SOHO_DESCRIPTIONS).toHaveLength(12);
     expect(distinctDescriptions()).toHaveLength(11);
     expect(timelineFor("unit").filter((item) => item.id.startsWith("rent-variation-2021"))).toHaveLength(1);
+  });
+
+  it("labels each entry with the first words of its own extracted description, dropping a leading date", () => {
+    const supplemental = SOHO_DESCRIPTIONS.find((item) => item.id === "supplemental-agreement-2013");
+    expect(descriptionTitle(supplemental!.description)).toBe("Supplemental Agreement dated 3 January");
+    expect(descriptionTitle("26 June 2000 Reversionary lease was agreed between the landlord and tenant")).toBe("Reversionary lease was agreed between");
+    expect(descriptionTitle("Lease of restaurant unit at 3-5 Burlington Gardens, London W1, made in 1993.")).toBe("Lease of restaurant unit at");
+  });
+
+  it("sub-labels each entry with the extracted description's first sentence, unchanged", () => {
+    const supplemental = SOHO_DESCRIPTIONS.find((item) => item.id === "supplemental-agreement-2013");
+    expect(descriptionSubtitle(supplemental!.description)).toBe(
+      "Supplemental Agreement dated 3 January 2013 between Bedell Corporate Trustees Limited and Atrium Trustees Limited, as joint trustees of the EPIC (Burlington Gardens) Unit Trust (Landlord), and Soho House UK Limited (Tenant).",
+    );
+    expect(descriptionSubtitle("Short sentence here. Second sentence.")).toBe("Short sentence here.");
+    expect(descriptionSubtitle("x".repeat(300))).toBe(`${"x".repeat(240)}…`);
   });
 
   it("keeps earlier, current and future records separate", () => {
