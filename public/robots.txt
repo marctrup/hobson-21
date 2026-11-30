@@ -78,5 +78,7 @@ Disallow: /prototype-documents
 Disallow: /prototype-agents
 Disallow: /prototype-responsibilities
 Disallow: /prototype-description
+Disallow: /prototype-descriptionunitgroup
+Disallow: /prototype-descriptionportfolio
 
 Sitemap: https://hobsonschoice.ai/sitemap.xml

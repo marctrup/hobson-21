@@ -53,6 +53,8 @@ const PrototypeNotes = lazy(() => import("../pages/PrototypeNotes"));
 const PrototypeStatus = lazy(() => import("../pages/PrototypeStatus"));
 const PrototypeResponsibilities = lazy(() => import("../pages/PrototypeResponsibilities"));
 const PrototypeDescription = lazy(() => import("../pages/PrototypeDescription"));
+const PrototypeDescriptionUnitGroup = lazy(() => import("../pages/PrototypeDescriptionUnitGroup"));
+const PrototypeDescriptionPortfolio = lazy(() => import("../pages/PrototypeDescriptionPortfolio"));
 const PrototypeBackOffice = lazy(() => import("../pages/PrototypeBackOffice"));
 const PrototypeGate = lazy(() =>
   import("../components/prototype/PrototypeGate").then((m) => ({ default: m.PrototypeGate }))
@@ -227,6 +229,8 @@ const AppContent = () => {
               <Route path="/prototype-status" element={<PrototypeGate scope="unit"><PrototypeStatus /></PrototypeGate>} />
               <Route path="/prototype-responsibilities" element={<PrototypeGate scope="unit"><PrototypeResponsibilities /></PrototypeGate>} />
               <Route path="/prototype-description" element={<PrototypeGate scope="unit"><PrototypeDescription /></PrototypeGate>} />
+              <Route path="/prototype-descriptionunitgroup" element={<PrototypeGate scope="unit"><PrototypeDescriptionUnitGroup /></PrototypeGate>} />
+              <Route path="/prototype-descriptionportfolio" element={<PrototypeGate scope="unit"><PrototypeDescriptionPortfolio /></PrototypeGate>} />
               <Route path="/prototype-agents" element={<Navigate to="/prototype-responsibilities" replace />} />
               <Route path="/prototype-back-office" element={<PrototypeGate scope="backoffice"><PrototypeBackOffice /></PrototypeGate>} />
               {/* Old prototype address — redirect, never 404 */}

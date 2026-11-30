@@ -1,5 +1,8 @@
 # Roadmap
 
+## Prototype Description — three scales
+- [x] Added chat-only Unit Group (24 Units) and Portfolio (1,248 Units across 42 groups) current-occupancy timelines at /prototype-descriptionunitgroup and /prototype-descriptionportfolio, with search, one open period, expandable detail and bounded portfolio examples/results. All scopes use the same current-occupancy offer. Twenty-four focused checks pass; desktop and phone flows verified with no errors or overflow using an admitted test session. Not published.
+
 ## Prototype Description — Soho House
 - [x] Make the timeline itself the chat answer, with no summary preamble; source expansion and checks remain optional. Thirteen focused checks pass; desktop and phone presentation verified with no errors or overflow using an admitted test session after the real entrance rate-limited repeated attempts. Not published.
 - [x] Move the answer entirely into Hobson’s conversation, with a concise default summary and optional timeline, sources and checks; remove the right-hand panel. Thirteen focused checks pass; desktop and phone flows verified with no errors or overflow using an admitted test session after the real entrance rate-limited repeated attempts. Not published.

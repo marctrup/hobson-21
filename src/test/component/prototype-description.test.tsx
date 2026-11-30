@@ -41,6 +41,13 @@ describe("Prototype Description chat timeline", () => {
     expect(within(answer).getByRole("region", { name: "Future arrangement" })).toBeInTheDocument();
   });
 
+  it("uses the same current-occupancy offer for an unrelated request", () => {
+    renderPage();
+    fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "What is the weather?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send message" }));
+    expect(screen.getAllByText("Would you like me to summarise the current occupancy?")).toHaveLength(2);
+  });
+
   it("answers a specific checks question directly with three concise findings", () => {
     renderPage();
     fireEvent.change(screen.getByLabelText("Ask Hobson"), { target: { value: "What needs checking?" } });

@@ -37,7 +37,7 @@ type OpenDetail = { messageId: number; kind: "checks" } | null;
 
 const PAPER_COUNT = distinctDescriptions().length;
 const SEED: Message[] = [
-  { id: 1, role: "hobson", text: "You’re at Soho House, 3–5 Burlington Gardens. Ask me to describe the Unit or its current occupancy." },
+  { id: 1, role: "hobson", text: "Would you like me to summarise the current occupancy?" },
   { id: 2, role: "user", text: "Summarise Unit Soho House" },
   { id: 3, role: "hobson", summary: "unit" },
 ];
@@ -167,7 +167,7 @@ export default function PrototypeDescription() {
     const intent = interpretDescriptionQuestion(text);
     let hobsonMessage: Message;
     if (!intent) {
-      hobsonMessage = { id: nextId.current++, role: "hobson", text: "I can summarise this Unit or describe its current occupancy. Which would you like?" };
+      hobsonMessage = { id: nextId.current++, role: "hobson", text: "Would you like me to summarise the current occupancy?" };
     } else if (intent.showChecks) {
       hobsonMessage = { id: nextId.current++, role: "hobson", checks: true };
     } else {
