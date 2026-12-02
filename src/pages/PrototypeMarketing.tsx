@@ -95,8 +95,8 @@ const PrototypeMarketing = () => {
 
       <main id="main-content" className="overflow-x-hidden">
         <section className="bg-wash pb-16 pt-10 sm:pt-12 lg:pb-20" aria-labelledby="marketing-title">
-          <div className="container mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-10">
-            <div>
+          <div className="container mx-auto grid max-w-[1440px] items-start gap-x-10 gap-y-7 px-4 sm:px-6 lg:grid-cols-[1fr_1fr]">
+            <div className="lg:col-start-1 lg:row-start-1">
               <p className="mb-4 inline-flex rounded-md bg-accent px-3 py-1.5 text-xs font-semibold uppercase tracking-normal text-primary">
                 Try Hobson for free
               </p>
@@ -107,8 +107,9 @@ const PrototypeMarketing = () => {
                 I read your papers. I connect them into one occupancy history. Then you can ask me anything about them.
                 <span className="mt-2 block font-medium text-foreground">Add the documents for one Unit to begin.</span>
               </p>
-
-              <div id="how-it-works" className="mt-7 scroll-mt-28 rounded-lg border bg-card p-4 shadow-sm">
+            </div>
+            <div className="lg:col-start-1 lg:row-start-2">
+              <div id="how-it-works" className="scroll-mt-28 rounded-lg border bg-card p-4 shadow-sm">
                 {emailEntryOpen ? (
                   <MarketingEmailEntry onBack={() => setEmailEntryOpen(false)} />
                 ) : (
@@ -142,7 +143,7 @@ const PrototypeMarketing = () => {
 
             </div>
 
-            <div className="relative pb-8 lg:pt-[259px]">
+            <div className="relative pb-8 lg:col-start-2 lg:row-start-2">
               <ArrowRight className="absolute -left-8 top-1/2 hidden h-6 w-6 text-primary lg:block" aria-hidden="true" />
               <MarketingWorkspace />
               <img

@@ -37,12 +37,15 @@ export function MarketingTimeline() {
 export function MarketingWorkspace() {
   return (
     <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
-      <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold">Evans House</p>
           <p className="truncate text-[11px] text-muted-foreground">3–5 Burless Gardens · Ground Floor &amp; Basement</p>
         </div>
-        <span className="shrink-0 text-[10px] font-medium text-muted-foreground"><span className="font-semibold text-primary">3 · Work</span> · illustrative preview</span>
+        <span className="flex shrink-0 items-center gap-2 text-xs font-semibold text-primary">
+          <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground" aria-hidden="true">3</span>
+          Work
+        </span>
       </div>
       <div className="grid min-h-[440px] grid-cols-[1.05fr_1fr]">
         <div className="flex min-w-0 flex-col border-r">
