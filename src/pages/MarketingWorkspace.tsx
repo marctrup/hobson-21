@@ -1,4 +1,5 @@
 import { FileText, Map as MapIcon, MessageCircle, Send, MapPin } from "lucide-react";
+import { useEffect, useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import owl from "@/assets/owl-mascot-chat.png";
 import { MAP_LAND } from "@/components/homepage/portfolioMapGeometry";
@@ -35,6 +36,14 @@ export function MarketingTimeline() {
 }
 
 export function MarketingWorkspace() {
+  const [view, setView] = useState("map");
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setView((v) => (v === "map" ? "papers" : "map")), 3500);
+    return () => window.clearInterval(id);
+  }, [auto]);
   return (
     <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
@@ -58,12 +67,12 @@ export function MarketingWorkspace() {
           </div>
           <div className="mx-3 mb-3 flex items-center gap-2 rounded-md border px-2 py-2 text-[10px] text-muted-foreground"><span className="flex-1">Ask me about this property…</span><Send className="h-3.5 w-3.5" /></div>
         </div>
-        <Tabs defaultValue="map" className="flex min-w-0 flex-col">
+        <Tabs value={view} onValueChange={(v) => { setAuto(false); setView(v); }} className="flex min-w-0 flex-col">
           <TabsList aria-label="Sample workspace" className="h-[41px] w-full shrink-0 rounded-none border-b bg-background p-1">
             <TabsTrigger value="papers" className="gap-1 px-2 text-[11px] data-[state=active]:bg-accent data-[state=active]:text-primary"><FileText className="h-3 w-3" /> Papers</TabsTrigger>
             <TabsTrigger value="map" className="gap-1 px-2 text-[11px] data-[state=active]:bg-accent data-[state=active]:text-primary"><MapIcon className="h-3 w-3" /> Map</TabsTrigger>
           </TabsList>
-          <TabsContent value="map" className="relative m-0 min-h-[400px] flex-1 overflow-hidden bg-muted">
+          <TabsContent value="map" className="relative m-0 animate-in fade-in-0 duration-500 min-h-[400px] flex-1 overflow-hidden bg-muted">
             <svg viewBox="0 0 100 125" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustrative map of Britain and Ireland with Evans House in London">
               {MAP_LAND.map((path, i) => <path key={i} d={path} className="fill-background stroke-border" strokeWidth="0.3" />)}
               <text x="53" y="36" textAnchor="middle" className="fill-muted-foreground" fontSize="3">SCOTLAND</text>
@@ -74,11 +83,17 @@ export function MarketingWorkspace() {
             </svg>
             <div className="absolute bottom-4 left-3 right-3 flex items-center gap-2 rounded-md border bg-background px-2 py-2 text-[10px] shadow-sm"><MapPin className="h-3 w-3 shrink-0 text-primary" /><span>Evans House · London</span></div>
           </TabsContent>
-          <TabsContent value="papers" className="m-0 min-h-[400px] flex-1 p-3">
+          <TabsContent value="papers" className="m-0 animate-in fade-in-0 duration-500 min-h-[400px] flex-1 p-3">
             <p className="mb-3 text-[11px] text-muted-foreground">5 documents</p>
-            <ul className="divide-y">
-              {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="py-3"><FileText className="mb-2 h-4 w-4 text-primary" /><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-[10px] text-muted-foreground">{entry.date}</p></li>)}
-            </ul>
+            <ol className="relative">
+              <span className="absolute bottom-4 left-[7px] top-4 w-px bg-primary/30" aria-hidden="true" />
+              {MARKETING_SAMPLE_ENTRIES.map((entry) => (
+                <li key={entry.title} className="relative flex gap-3 py-2.5">
+                  <span className="relative z-10 mt-0.5 h-[15px] w-[15px] shrink-0 rounded-full border-2 border-primary bg-background" aria-hidden="true" />
+                  <div className="min-w-0"><p className="flex items-center gap-1.5 text-xs font-medium"><FileText className="h-3.5 w-3.5 shrink-0 text-primary" />{entry.title}</p><p className="mt-1 text-[10px] text-muted-foreground">{entry.date}</p></div>
+                </li>
+              ))}
+            </ol>
           </TabsContent>
         </Tabs>
       </div>
