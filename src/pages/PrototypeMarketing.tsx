@@ -1,4 +1,4 @@
-import { Fragment, useState } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -26,9 +26,9 @@ const benefits = [
 ];
 
 const steps = [
-  { number: "01", label: "Add papers" },
-  { number: "02", label: "Connect the history" },
-  { number: "03", label: "Explore Hobson" },
+  { number: "1", label: "Add papers" },
+  { number: "2", label: "Connect the history" },
+  { number: "3", label: "Explore Hobson" },
 ];
 
 const PrototypeMarketing = () => {
@@ -148,19 +148,6 @@ const PrototypeMarketing = () => {
 
               <MarketingTimeline />
 
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch" role="list" aria-label="How it works">
-                {steps.map(({ number, label }, index) => (
-                  <Fragment key={number}>
-                    <div role="listitem" className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-primary/25 bg-wash px-4 py-3 shadow-sm">
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{number}</span>
-                      <span className="whitespace-nowrap text-[13px] font-semibold">{label}</span>
-                    </div>
-                    {index < steps.length - 1 && (
-                      <ArrowRight className="mx-auto h-5 w-5 shrink-0 rotate-90 self-center text-primary sm:mx-0 sm:rotate-0" aria-hidden="true" />
-                    )}
-                  </Fragment>
-                ))}
-              </div>
             </div>
 
             <div className="relative pb-8 lg:pt-16">
@@ -173,6 +160,18 @@ const PrototypeMarketing = () => {
               />
             </div>
           </div>
+          <ol aria-label="How it works" className="mx-auto mt-12 grid max-w-3xl grid-cols-3 px-4 sm:mt-14 sm:px-6">
+            {steps.map(({ number, label }, index) => (
+              <li key={number} className="relative flex min-w-0 flex-col items-center text-center">
+                {index < steps.length - 1 && (
+                  <span className="absolute left-1/2 top-6 h-0.5 w-full bg-primary/25 sm:top-7" aria-hidden="true" />
+                )}
+                <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-wash bg-primary text-xl font-semibold text-primary-foreground sm:h-14 sm:w-14 sm:text-2xl" aria-hidden="true">{number}</span>
+                <span className="sr-only">Step {number}: </span>
+                <span className="mt-3 max-w-[180px] px-2 text-sm font-semibold leading-snug sm:mt-4 sm:text-base">{label}</span>
+              </li>
+            ))}
+          </ol>
         </section>
 
         <section id="why-hobson" className="scroll-mt-24 border-t bg-background py-12 sm:py-16" aria-labelledby="why-hobson-title">
