@@ -3,7 +3,7 @@
 ## Prototype Marketing — email before documents
 - [x] Show email capture and the code-verification screen before document browsing; keep uploads locked in the page-only preview, without saving addresses or claiming to send codes.
 - [x] Remove the sitting-out licence entry from the marketing timeline only; desktop and phone email/validation/back flows checked without errors or overflow, with eleven focused checks passing.
-- [ ] Connect real email-code delivery and verification only if requested; waiting for the user's page-design versus live-verification answer.
+- [x] User confirmed page design only: no real email-code delivery, verification or uploads are required.
 
 ## Prototype Marketing — public front-end page
 - [x] Marc confirmed the page does not need working analysis for now: it is a front-end experience only, without storage or document processing.
