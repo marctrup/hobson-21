@@ -12,17 +12,17 @@ export const MARKETING_SAMPLE_ENTRIES = [
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
 ] as const;
 
-export function MarketingWorkspace({ sampleStarted }: { sampleStarted: boolean }) {
+export function MarketingWorkspace() {
   const [timelineOpen, setTimelineOpen] = useState(false);
-  const showTimeline = sampleStarted || timelineOpen;
+  const showTimeline = timelineOpen;
   return (
-    <div id="sample-unit" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
+    <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold">Evans House</p>
           <p className="truncate text-[11px] text-muted-foreground">3–5 Burless Gardens · Ground Floor &amp; Basement</p>
         </div>
-        <span className="shrink-0 text-[10px] font-medium text-muted-foreground">Illustrative sample</span>
+        <span className="shrink-0 text-[10px] font-medium text-muted-foreground">Illustrative preview</span>
       </div>
       <div className="grid min-h-[440px] grid-cols-[1.05fr_1fr]">
         <div className="flex min-w-0 flex-col border-r">
@@ -69,7 +69,7 @@ export function MarketingWorkspace({ sampleStarted }: { sampleStarted: boolean }
             <div className="absolute bottom-4 left-3 right-3 flex items-center gap-2 rounded-md border bg-background px-2 py-2 text-[10px] shadow-sm"><MapPin className="h-3 w-3 shrink-0 text-primary" /><span>Evans House · London</span></div>
           </TabsContent>
           <TabsContent value="papers" className="m-0 min-h-[400px] flex-1 p-3">
-            <p className="mb-3 text-[11px] text-muted-foreground">4 sample documents</p>
+            <p className="mb-3 text-[11px] text-muted-foreground">4 documents</p>
             <ul className="divide-y">
               {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="py-3"><FileText className="mb-2 h-4 w-4 text-primary" /><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-[10px] text-muted-foreground">{entry.date}</p></li>)}
             </ul>

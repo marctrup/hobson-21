@@ -5,10 +5,11 @@ import { renderWithProviders } from "../utils";
 import PrototypeMarketing from "@/pages/PrototypeMarketing";
 
 describe("Prototype Marketing page", () => {
-  it("keeps sample exploration independent of email admission", async () => {
+  it("keeps the workspace preview independent of email admission", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    await user.click(screen.getByRole("button", { name: "Use sample Unit" }));
+    expect(screen.queryByRole("button", { name: /sample Unit/i })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Show the occupancy timeline" }));
     expect(screen.queryByLabelText("Email address")).not.toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /^Papers$/ }));
     expect(screen.getByRole("tab", { name: /^Papers$/ })).toHaveAttribute("aria-selected", "true");

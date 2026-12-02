@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Clock3,
-  FileText,
   FileCheck2,
   Layers3,
   Menu,
@@ -16,7 +15,7 @@ import {
 import { SimpleButton } from "@/components/ui/simple-button";
 import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
 import { MarketingEmailEntry } from "./MarketingEmailEntry";
-import { MarketingWorkspace, MARKETING_SAMPLE_ENTRIES } from "./MarketingWorkspace";
+import { MarketingWorkspace } from "./MarketingWorkspace";
 
 
 const benefits = [
@@ -29,14 +28,6 @@ const benefits = [
 const PrototypeMarketing = () => {
   const [emailEntryOpen, setEmailEntryOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [sampleStarted, setSampleStarted] = useState(false);
-
-  const showSample = () => {
-    setSampleStarted(true);
-    if (window.matchMedia("(max-width: 1023px)").matches) {
-      document.getElementById("sample-unit")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -51,7 +42,7 @@ const PrototypeMarketing = () => {
         <meta property="og:site_name" content="Hobson AI" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="Try Hobson free with your property documents" />
-        <meta name="twitter:description" content="One Unit’s papers, connected into a clear occupancy story. Explore the sample and arrange a full demonstration." />
+        <meta name="twitter:description" content="One Unit’s papers, connected into a clear occupancy story. Add your own and arrange a full demonstration." />
         <link rel="canonical" href="https://hobsonschoice.ai/prototype-marketing" />
         <script type="application/ld+json">
           {JSON.stringify({
@@ -73,7 +64,7 @@ const PrototypeMarketing = () => {
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Try Hobson navigation">
             <a href="#how-it-works" className="text-sm font-medium text-foreground transition-colors hover:text-primary">How it works</a>
             <a href="#why-hobson" className="text-sm font-medium text-foreground transition-colors hover:text-primary">Why Hobson</a>
-            <a href="#sample-unit" className="text-sm font-medium text-foreground transition-colors hover:text-primary">Example</a>
+            <a href="#preview" className="text-sm font-medium text-foreground transition-colors hover:text-primary">Example</a>
           </nav>
           <div className="hidden items-center gap-3 sm:flex">
             <SimpleButton asChild variant="outline" className="rounded-xl border-primary text-primary hover:text-primary">
@@ -99,7 +90,7 @@ const PrototypeMarketing = () => {
             <div className="flex flex-col gap-4">
               <a href="#how-it-works" onClick={() => setMobileOpen(false)} className="text-base font-medium">How it works</a>
               <a href="#why-hobson" onClick={() => setMobileOpen(false)} className="text-base font-medium">Why Hobson</a>
-              <a href="#sample-unit" onClick={() => setMobileOpen(false)} className="text-base font-medium">Example</a>
+              <a href="#preview" onClick={() => setMobileOpen(false)} className="text-base font-medium">Example</a>
               <SimpleButton asChild variant="outline" className="mt-2 border-primary text-primary">
                 <Link to="/contact">Arrange a full demo</Link>
               </SimpleButton>
@@ -120,43 +111,32 @@ const PrototypeMarketing = () => {
                 Try Hobson with <span className="text-primary">a Unit’s documents.</span>
               </h1>
               <p className="mt-4 max-w-[590px] text-base leading-relaxed text-muted-foreground">
-                Your papers, connected into an occupancy timeline — then a conversation you can explore. Start with your own documents or try Evans House.
+                Your papers, connected into an occupancy timeline — then a conversation you can explore. Add the documents for one Unit to begin.
               </p>
 
               <div id="how-it-works" className="mt-7 scroll-mt-28 rounded-lg border bg-card p-4 shadow-sm">
                 {emailEntryOpen ? (
                   <MarketingEmailEntry onBack={() => setEmailEntryOpen(false)} />
                 ) : (
-                  <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
-                    <SimpleButton
-                      variant="outline"
-                      onClick={() => setEmailEntryOpen(true)}
-                      onDragOver={(event) => event.preventDefault()}
-                      onDrop={(event) => { event.preventDefault(); setEmailEntryOpen(true); }}
-                      className="flex h-auto min-h-[246px] w-full flex-col whitespace-normal rounded-lg border-dashed border-primary/40 bg-wash px-5 py-7 text-center hover:bg-accent"
-                      aria-label="Browse Unit documents"
-                    >
-                      <UploadCloud className="mb-4 h-11 w-11 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                      <span className="text-base font-semibold sm:text-lg">Drop a Unit’s documents here</span>
-                      <span className="mt-1 text-base text-primary underline underline-offset-4">Browse files <ArrowRight className="ml-1 inline h-4 w-4" /></span>
-                      <span className="mt-4 text-xs leading-relaxed text-muted-foreground">PDF, Word or scanned images<br />25 MB each · 10 files</span>
-                    </SimpleButton>
-                    <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
-                      <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <p>Verify your email before uploading. Preview only; uploads stay locked.</p>
-                    </div>
+                  <>
+                  <SimpleButton
+                    variant="outline"
+                    onClick={() => setEmailEntryOpen(true)}
+                    onDragOver={(event) => event.preventDefault()}
+                    onDrop={(event) => { event.preventDefault(); setEmailEntryOpen(true); }}
+                    className="flex h-auto min-h-[246px] w-full flex-col whitespace-normal rounded-lg border-dashed border-primary/40 bg-wash px-5 py-7 text-center hover:bg-accent"
+                    aria-label="Browse Unit documents"
+                  >
+                    <UploadCloud className="mb-4 h-11 w-11 text-primary" strokeWidth={1.5} aria-hidden="true" />
+                    <span className="text-base font-semibold sm:text-lg">Drop a Unit’s documents here</span>
+                    <span className="mt-1 text-base text-primary underline underline-offset-4">Browse files <ArrowRight className="ml-1 inline h-4 w-4" /></span>
+                    <span className="mt-4 text-xs leading-relaxed text-muted-foreground">PDF, Word or scanned images<br />25 MB each · 10 files</span>
+                  </SimpleButton>
+                  <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
+                    <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
+                    <p>Verify your email before uploading. Preview only; uploads stay locked.</p>
                   </div>
-                  <div className="relative border-t pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-                    <span className="absolute -top-3 left-1/2 bg-card px-2 text-[10px] font-semibold text-muted-foreground sm:-left-3 sm:top-1/2 sm:-translate-y-1/2 sm:px-1 sm:py-2">OR</span>
-                    <h2 className="text-sm font-semibold">Try a sample Unit</h2>
-                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Evans House, with four connected sample papers.</p>
-                    <ul className="my-4 divide-y text-xs">
-                      {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="flex items-center gap-2 py-2.5"><FileText className="h-3.5 w-3.5 shrink-0 text-primary" /><span>{entry.title}</span></li>)}
-                    </ul>
-                    <SimpleButton variant="outline" className="h-auto w-full whitespace-normal border-primary px-2 py-2 text-xs text-primary" onClick={showSample}>Use sample Unit <ArrowRight className="ml-2 h-3.5 w-3.5 shrink-0" /></SimpleButton>
-                  </div>
-                  </div>
+                  </>
                 )}
               </div>
 
@@ -167,10 +147,10 @@ const PrototypeMarketing = () => {
 
             <div className="relative pb-8 lg:pt-16">
               <ArrowRight className="absolute -left-8 top-1/2 hidden h-6 w-6 text-primary lg:block" aria-hidden="true" />
-              <MarketingWorkspace sampleStarted={sampleStarted} />
+              <MarketingWorkspace />
               <img
                 src={hobsonSaluting.url}
-                alt="Hobson welcoming you to the sample Unit"
+                alt="Hobson welcoming you"
                 className="pointer-events-none absolute -bottom-8 -left-3 w-20 object-contain sm:-left-6 sm:w-24"
               />
             </div>
