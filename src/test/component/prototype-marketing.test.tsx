@@ -72,12 +72,19 @@ describe("Prototype Marketing page", () => {
     expect(entries[review]).not.toContain("Lease of restaurant unit");
   });
 
-  it("lists both licences in place of the reversionary leases", () => {
+  it("orders the sample documents lease, licence to alter, deed of variation, rent review memorandum, licence to assign", () => {
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
     const timeline = screen.getByLabelText("Illustrative document timeline");
     const entries = within(timeline).getAllByRole("listitem").map((item) => item.textContent ?? "");
-    expect(entries.some((text) => text.includes("26 June 2000") && text.includes("Licence to Alter"))).toBe(true);
-    expect(entries.some((text) => text.includes("17 September 2014") && text.includes("Licence to Assign"))).toBe(true);
+    expect(entries).toHaveLength(5);
+    const labels = entries.map((text) => text.replace(/[^A-Za-z ]/g, "").trim());
+    expect(labels).toEqual([
+      "Lease",
+      "Licence to Alter",
+      "Deed of Variation",
+      "Rent Review Memorandum",
+      "Licence to Assign",
+    ]);
     expect(entries.join(" ")).not.toContain("Reversionary");
   });
 

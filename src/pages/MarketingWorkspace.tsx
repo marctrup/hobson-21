@@ -6,9 +6,9 @@ import { MAP_LAND } from "@/components/homepage/portfolioMapGeometry";
 export const MARKETING_SAMPLE_ENTRIES = [
   { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", label: "Lease", detail: "The original lease begins the Unit’s documented occupancy story." },
   { date: "26 June 2000", group: "Earlier occupancy", title: "Licence to Alter dated 26 June", label: "Licence to Alter", detail: "Alteration works are permitted under the lease." },
-  { date: "17 September 2014", group: "Current occupancy", title: "Licence to Assign dated 17 September", label: "Licence to Assign", detail: "The occupier’s interest is assigned with the landlord’s consent." },
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", label: "Deed of Variation", detail: "The rent review provisions and basic rent are varied." },
   { date: "25 December 2023", group: "Current occupancy", title: "Rent Review Memorandum dated 2023", label: "Rent Review Memorandum", detail: "The reviewed rent is agreed and recorded against the current occupancy." },
+  { date: "12 June 2025", group: "Current occupancy", title: "Licence to Assign dated 12 June", label: "Licence to Assign", detail: "The occupier’s interest is assigned with the landlord’s consent." },
 ] as const;
 
 export function MarketingTimeline() {
