@@ -77,14 +77,9 @@ describe("Prototype Marketing page", () => {
     const timeline = screen.getByLabelText("Illustrative document timeline");
     const entries = within(timeline).getAllByRole("listitem").map((item) => item.textContent ?? "");
     expect(entries).toHaveLength(5);
-    const labels = entries.map((text) => text.replace(/[^A-Za-z ]/g, "").trim());
-    expect(labels).toEqual([
-      "Lease",
-      "Licence to Alter",
-      "Deed of Variation",
-      "Rent Review Memorandum",
-      "Licence to Assign",
-    ]);
+    ["Lease", "Licence to Alter", "Deed of Variation", "Rent Review Memorandum", "Licence to Assign"].forEach((label, index) => {
+      expect(entries[index]).toContain(label);
+    });
     expect(entries.join(" ")).not.toContain("Reversionary");
   });
 

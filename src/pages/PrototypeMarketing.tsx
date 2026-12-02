@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
@@ -23,6 +23,12 @@ const benefits = [
   { icon: Clock3, title: "Builds the timeline", text: "Earlier, current and future arrangements become clear at a glance." },
   { icon: FileCheck2, title: "Answers with sources", text: "Every answer can lead back to the document and passage behind it." },
   { icon: MessageCircle, title: "Ready for questions", text: "Ask about the Unit, its occupancy or what needs checking next." },
+];
+
+const steps = [
+  { number: "01", label: "Add papers" },
+  { number: "02", label: "Connect the history" },
+  { number: "03", label: "Explore Hobson" },
 ];
 
 const PrototypeMarketing = () => {
@@ -142,8 +148,18 @@ const PrototypeMarketing = () => {
 
               <MarketingTimeline />
 
-              <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
-                <span>01 · Add papers</span><ArrowRight className="h-3 w-3" /><span>02 · Connect the history</span><ArrowRight className="h-3 w-3" /><span>03 · Explore Hobson</span>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-stretch" role="list" aria-label="How it works">
+                {steps.map(({ number, label }, index) => (
+                  <Fragment key={number}>
+                    <div role="listitem" className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-primary/25 bg-wash px-4 py-3 shadow-sm">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-primary-foreground">{number}</span>
+                      <span className="whitespace-nowrap text-[13px] font-semibold">{label}</span>
+                    </div>
+                    {index < steps.length - 1 && (
+                      <ArrowRight className="mx-auto h-5 w-5 shrink-0 rotate-90 self-center text-primary sm:mx-0 sm:rotate-0" aria-hidden="true" />
+                    )}
+                  </Fragment>
+                ))}
               </div>
             </div>
 
