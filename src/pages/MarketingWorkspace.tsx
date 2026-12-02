@@ -1,7 +1,5 @@
-import { useState } from "react";
 import { FileText, Map as MapIcon, MessageCircle, Send, MapPin } from "lucide-react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { SimpleButton } from "@/components/ui/simple-button";
 import owl from "@/assets/owl-mascot-chat.png";
 import { MAP_LAND } from "@/components/homepage/portfolioMapGeometry";
 
@@ -13,8 +11,6 @@ export const MARKETING_SAMPLE_ENTRIES = [
 ] as const;
 
 export function MarketingWorkspace() {
-  const [timelineOpen, setTimelineOpen] = useState(false);
-  const showTimeline = timelineOpen;
   return (
     <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
       <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
@@ -32,8 +28,7 @@ export function MarketingWorkspace() {
               <img src={owl} alt="Hobson" className="h-9 w-8 shrink-0 object-contain" />
               <p className="rounded-lg bg-accent p-2.5 text-xs leading-relaxed">You’re at Evans House. What would you like to know?</p>
             </div>
-            {showTimeline ? (
-              <div className="mt-5" aria-live="polite">
+            <div className="mt-5">
                 <p className="mb-3 text-xs font-semibold">Occupancy timeline</p>
                 <ol className="border-l border-primary/30 pl-3">
                   {MARKETING_SAMPLE_ENTRIES.map((entry) => (
@@ -46,9 +41,6 @@ export function MarketingWorkspace() {
                   ))}
                 </ol>
               </div>
-            ) : (
-              <SimpleButton variant="outline" size="sm" className="mt-5 h-auto whitespace-normal py-2 text-xs" onClick={() => setTimelineOpen(true)}>Show the occupancy timeline</SimpleButton>
-            )}
           </div>
           <div className="mx-3 mb-3 flex items-center gap-2 rounded-md border px-2 py-2 text-[10px] text-muted-foreground"><span className="flex-1">Ask me about this property…</span><Send className="h-3.5 w-3.5" /></div>
         </div>
