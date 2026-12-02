@@ -15,7 +15,8 @@ export function MarketingTimeline() {
   return (
     <div className="mt-6" aria-label="Illustrative document timeline">
       <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
-        <span className="font-semibold text-primary">2 · Knowledge</span>
+        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground" aria-hidden="true">2</span>
+        <span className="font-semibold text-primary">Knowledge</span>
         <span>Example · Evans House</span>
       </p>
       <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-5">
