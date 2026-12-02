@@ -3,11 +3,7 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Clock3,
-  FileCheck2,
-  Layers3,
   Menu,
-  MessageCircle,
   ShieldCheck,
   UploadCloud,
   X,
@@ -17,13 +13,6 @@ import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
 import { MarketingEmailEntry } from "./MarketingEmailEntry";
 import { MarketingTimeline, MarketingWorkspace } from "./MarketingWorkspace";
 
-
-const benefits = [
-  { icon: Layers3, title: "Reads papers together", text: "Leases, variations and related rights are understood as one connected history." },
-  { icon: Clock3, title: "Builds the timeline", text: "Earlier, current and future arrangements become clear at a glance." },
-  { icon: FileCheck2, title: "Answers with sources", text: "Every answer can lead back to the document and passage behind it." },
-  { icon: MessageCircle, title: "Ready for questions", text: "Ask about the Unit, its occupancy or what needs checking next." },
-];
 
 const steps = [
   { number: "1", label: "Add papers" },
@@ -69,7 +58,6 @@ const PrototypeMarketing = () => {
           </Link>
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Try Hobson navigation">
             <a href="#how-it-works" className="text-sm font-medium text-foreground transition-colors hover:text-primary">How it works</a>
-            <a href="#why-hobson" className="text-sm font-medium text-foreground transition-colors hover:text-primary">Why Hobson</a>
             <a href="#preview" className="text-sm font-medium text-foreground transition-colors hover:text-primary">Example</a>
           </nav>
           <div className="hidden items-center gap-3 sm:flex">
@@ -95,7 +83,6 @@ const PrototypeMarketing = () => {
           <nav className="border-t bg-background px-5 py-5 sm:hidden" aria-label="Mobile try Hobson navigation">
             <div className="flex flex-col gap-4">
               <a href="#how-it-works" onClick={() => setMobileOpen(false)} className="text-base font-medium">How it works</a>
-              <a href="#why-hobson" onClick={() => setMobileOpen(false)} className="text-base font-medium">Why Hobson</a>
               <a href="#preview" onClick={() => setMobileOpen(false)} className="text-base font-medium">Example</a>
               <SimpleButton asChild variant="outline" className="mt-2 border-primary text-primary">
                 <Link to="/contact">Arrange a full demo</Link>
@@ -172,23 +159,6 @@ const PrototypeMarketing = () => {
               </li>
             ))}
           </ol>
-        </section>
-
-        <section id="why-hobson" className="scroll-mt-24 border-t bg-background py-12 sm:py-16" aria-labelledby="why-hobson-title">
-          <div className="container mx-auto max-w-[1400px] px-4 sm:px-6">
-            <h2 id="why-hobson-title" className="sr-only">What Hobson does with your documents</h2>
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0">
-              {benefits.map(({ icon: Icon, title, text }, index) => (
-                <article key={title} className={`flex gap-4 lg:px-7 ${index > 0 ? "lg:border-l" : "lg:pl-0"}`}>
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent text-primary"><Icon className="h-5 w-5" strokeWidth={1.8} /></span>
-                  <div>
-                    <h3 className="text-base font-semibold">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
         </section>
 
       </main>
