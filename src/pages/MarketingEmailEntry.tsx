@@ -19,7 +19,7 @@ export function MarketingEmailEntry({ onBack }: { onBack: () => void }) {
         {step === "email" ? <Mail className="h-5 w-5" /> : <ShieldCheck className="h-5 w-5" />}
       </span>
       <p className="mb-2 text-xs font-medium text-muted-foreground">{step === "email" ? "1 · Email address" : "2 · Verification code"}</p>
-      <h2 className="text-xl font-semibold">{step === "email" ? "Your email, before your papers." : "Confirm your email address."}</h2>
+      {step === "code" && <h2 className="text-xl font-semibold">Confirm your email address.</h2>}
       {step === "email" ? (
         <form className="mt-5 space-y-4" noValidate onSubmit={(event) => {
           event.preventDefault();
