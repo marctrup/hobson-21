@@ -9,8 +9,6 @@ describe("Prototype Marketing page", () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
     expect(screen.queryByRole("button", { name: /sample Unit/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /occupancy timeline/i })).not.toBeInTheDocument();
-    expect(screen.getByText("Occupancy timeline")).toBeInTheDocument();
     await user.click(screen.getByRole("tab", { name: /^Papers$/ }));
     expect(screen.getByRole("tab", { name: /^Papers$/ })).toHaveAttribute("aria-selected", "true");
     await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));

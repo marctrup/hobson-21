@@ -10,6 +10,25 @@ export const MARKETING_SAMPLE_ENTRIES = [
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
 ] as const;
 
+export function MarketingTimeline() {
+  return (
+    <div className="mt-6" aria-label="Illustrative document timeline">
+      <p className="mb-3 text-[11px] text-muted-foreground">Example · Evans House</p>
+      <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-4">
+        {MARKETING_SAMPLE_ENTRIES.map((entry) => (
+          <li key={entry.date} className="min-w-0">
+            <div className="relative mb-2 border-t border-primary/30" aria-hidden="true">
+              <span className="absolute -top-1 h-2 w-2 rounded-full bg-primary" />
+            </div>
+            <p className="pr-3 text-[10px] text-muted-foreground">{entry.date}</p>
+            <p className="mt-1 pr-3 text-xs font-medium">{entry.title.startsWith("Reversionary") ? "Reversionary lease" : entry.title.startsWith("Deed") ? "Deed of Variation" : "Lease"}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 export function MarketingWorkspace() {
   return (
     <div id="preview" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
@@ -28,19 +47,6 @@ export function MarketingWorkspace() {
               <img src={owl} alt="Hobson" className="h-9 w-8 shrink-0 object-contain" />
               <p className="rounded-lg bg-accent p-2.5 text-xs leading-relaxed">You’re at Evans House. What would you like to know?</p>
             </div>
-            <div className="mt-5">
-                <p className="mb-3 text-xs font-semibold">Occupancy timeline</p>
-                <ol className="border-l border-primary/30 pl-3">
-                  {MARKETING_SAMPLE_ENTRIES.map((entry) => (
-                    <li key={entry.title} className="relative pb-4 last:pb-0">
-                      <span className="absolute -left-[17px] top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                      <p className="text-[10px] text-muted-foreground">{entry.date} · {entry.group}</p>
-                      <p className="mt-1 text-xs font-medium">{entry.title}</p>
-                      <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{entry.detail}</p>
-                    </li>
-                  ))}
-                </ol>
-              </div>
           </div>
           <div className="mx-3 mb-3 flex items-center gap-2 rounded-md border px-2 py-2 text-[10px] text-muted-foreground"><span className="flex-1">Ask me about this property…</span><Send className="h-3.5 w-3.5" /></div>
         </div>

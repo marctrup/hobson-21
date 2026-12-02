@@ -15,7 +15,7 @@ import {
 import { SimpleButton } from "@/components/ui/simple-button";
 import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
 import { MarketingEmailEntry } from "./MarketingEmailEntry";
-import { MarketingWorkspace } from "./MarketingWorkspace";
+import { MarketingTimeline, MarketingWorkspace } from "./MarketingWorkspace";
 
 
 const benefits = [
@@ -139,6 +139,8 @@ const PrototypeMarketing = () => {
                   </>
                 )}
               </div>
+
+              <MarketingTimeline />
 
               <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
                 <span>01 · Add papers</span><ArrowRight className="h-3 w-3" /><span>02 · Connect the history</span><ArrowRight className="h-3 w-3" /><span>03 · Explore Hobson</span>
