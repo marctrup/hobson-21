@@ -31,6 +31,7 @@ ROUTES = [
     "/blog",
     "/blog/how-ai-recognises-patterns-tenancy-agreements",
     "/contact",
+    "/prototype-marketing",
     "/press",
     "/founder",
     "/learn",

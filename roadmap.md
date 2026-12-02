@@ -1,5 +1,9 @@
 # Roadmap
 
+## Prototype Marketing — public document-analysis page
+- [ ] Replace the initial local-only selection hand-off with secure private uploads and immediate AI analysis, as chosen by Marc. Validate and rate-limit public submissions, keep originals private, delete them after processing, show source-grounded findings and retain full-demonstration calls to action.
+- [x] Build /prototype-marketing with drag-and-drop selection, validation and removal, an interactive illustrative Soho House occupancy timeline, and full-demonstration contact calls to action. Search/social metadata and crawler route lists added; end-to-end verification and publication outstanding.
+
 ## Prototype Description — three scales
 - [x] Added chat-only Unit Group (24 Units) and Portfolio (1,248 Units across 42 groups) current-occupancy timelines at /prototype-descriptionunitgroup and /prototype-descriptionportfolio, with search, one open period, expandable detail and bounded portfolio examples/results. All scopes use the same current-occupancy offer. Twenty-four focused checks pass; desktop and phone flows verified with no errors or overflow using an admitted test session. Not published.
 

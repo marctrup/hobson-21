@@ -55,6 +55,7 @@ const PrototypeResponsibilities = lazy(() => import("../pages/PrototypeResponsib
 const PrototypeDescription = lazy(() => import("../pages/PrototypeDescription"));
 const PrototypeDescriptionUnitGroup = lazy(() => import("../pages/PrototypeDescriptionUnitGroup"));
 const PrototypeDescriptionPortfolio = lazy(() => import("../pages/PrototypeDescriptionPortfolio"));
+const PrototypeMarketing = lazy(() => import("../pages/PrototypeMarketing"));
 const PrototypeBackOffice = lazy(() => import("../pages/PrototypeBackOffice"));
 const PrototypeGate = lazy(() =>
   import("../components/prototype/PrototypeGate").then((m) => ({ default: m.PrototypeGate }))
