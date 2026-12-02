@@ -4,11 +4,11 @@ import owl from "@/assets/owl-mascot-chat.png";
 import { MAP_LAND } from "@/components/homepage/portfolioMapGeometry";
 
 export const MARKETING_SAMPLE_ENTRIES = [
-  { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", detail: "The original lease begins the Unit’s documented occupancy story." },
-  { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
-  { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
-  { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
-  { date: "25 December 2023", group: "Current occupancy", title: "Rent Review Memorandum dated 2023", detail: "The reviewed rent is agreed and recorded against the current occupancy." },
+  { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", label: "Lease", detail: "The original lease begins the Unit’s documented occupancy story." },
+  { date: "26 June 2000", group: "Earlier occupancy", title: "Licence to Alter dated 26 June", label: "Licence to Alter", detail: "Alteration works are permitted under the lease." },
+  { date: "17 September 2014", group: "Current occupancy", title: "Licence to Assign dated 17 September", label: "Licence to Assign", detail: "The occupier’s interest is assigned with the landlord’s consent." },
+  { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", label: "Deed of Variation", detail: "The rent review provisions and basic rent are varied." },
+  { date: "25 December 2023", group: "Current occupancy", title: "Rent Review Memorandum dated 2023", label: "Rent Review Memorandum", detail: "The reviewed rent is agreed and recorded against the current occupancy." },
 ] as const;
 
 export function MarketingTimeline() {
@@ -22,7 +22,7 @@ export function MarketingTimeline() {
               <span className="absolute -top-1 h-2 w-2 rounded-full bg-primary" />
             </div>
             <p className="pr-3 text-[10px] text-muted-foreground">{entry.date}</p>
-            <p className="mt-1 pr-3 text-xs font-medium">{entry.title.startsWith("Reversionary") ? "Reversionary lease" : entry.title.startsWith("Deed") ? "Deed of Variation" : entry.title.startsWith("Rent") ? "Rent Review Memorandum" : "Lease"}</p>
+            <p className="mt-1 pr-3 text-xs font-medium">{entry.label}</p>
           </li>
         ))}
       </ol>

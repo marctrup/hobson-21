@@ -72,6 +72,15 @@ describe("Prototype Marketing page", () => {
     expect(entries[review]).not.toContain("Lease of restaurant unit");
   });
 
+  it("lists both licences in place of the reversionary leases", () => {
+    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
+    const timeline = screen.getByLabelText("Illustrative document timeline");
+    const entries = within(timeline).getAllByRole("listitem").map((item) => item.textContent ?? "");
+    expect(entries.some((text) => text.includes("26 June 2000") && text.includes("Licence to Alter"))).toBe(true);
+    expect(entries.some((text) => text.includes("17 September 2014") && text.includes("Licence to Assign"))).toBe(true);
+    expect(entries.join(" ")).not.toContain("Reversionary");
+  });
+
   it("counts every sample document in the papers list", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
