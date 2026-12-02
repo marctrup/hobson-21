@@ -8,20 +8,21 @@ export const MARKETING_SAMPLE_ENTRIES = [
   { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
   { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
+  { date: "25 December 2023", group: "Current occupancy", title: "Rent Review Memorandum dated 2023", detail: "The reviewed rent is agreed and recorded against the current occupancy." },
 ] as const;
 
 export function MarketingTimeline() {
   return (
     <div className="mt-6" aria-label="Illustrative document timeline">
       <p className="mb-3 text-[11px] text-muted-foreground">Example · Evans House</p>
-      <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-4">
+      <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-5">
         {MARKETING_SAMPLE_ENTRIES.map((entry) => (
           <li key={entry.date} className="min-w-0">
             <div className="relative mb-2 border-t border-primary/30" aria-hidden="true">
               <span className="absolute -top-1 h-2 w-2 rounded-full bg-primary" />
             </div>
             <p className="pr-3 text-[10px] text-muted-foreground">{entry.date}</p>
-            <p className="mt-1 pr-3 text-xs font-medium">{entry.title.startsWith("Reversionary") ? "Reversionary lease" : entry.title.startsWith("Deed") ? "Deed of Variation" : "Lease"}</p>
+            <p className="mt-1 pr-3 text-xs font-medium">{entry.title.startsWith("Reversionary") ? "Reversionary lease" : entry.title.startsWith("Deed") ? "Deed of Variation" : entry.title.startsWith("Rent") ? "Rent Review Memorandum" : "Lease"}</p>
           </li>
         ))}
       </ol>
@@ -67,7 +68,7 @@ export function MarketingWorkspace() {
             <div className="absolute bottom-4 left-3 right-3 flex items-center gap-2 rounded-md border bg-background px-2 py-2 text-[10px] shadow-sm"><MapPin className="h-3 w-3 shrink-0 text-primary" /><span>Evans House · London</span></div>
           </TabsContent>
           <TabsContent value="papers" className="m-0 min-h-[400px] flex-1 p-3">
-            <p className="mb-3 text-[11px] text-muted-foreground">4 documents</p>
+            <p className="mb-3 text-[11px] text-muted-foreground">5 documents</p>
             <ul className="divide-y">
               {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="py-3"><FileText className="mb-2 h-4 w-4 text-primary" /><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-[10px] text-muted-foreground">{entry.date}</p></li>)}
             </ul>

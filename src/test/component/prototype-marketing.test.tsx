@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { fireEvent, screen } from "@testing-library/react";
+import { fireEvent, screen, within } from "@testing-library/react";
 import { renderWithProviders } from "../utils";
 import PrototypeMarketing from "@/pages/PrototypeMarketing";
 
@@ -57,5 +57,26 @@ describe("Prototype Marketing page", () => {
     });
     expect(screen.getByLabelText("Email address")).toHaveValue("");
     expect(document.querySelector('input[type="file"]')).toBeNull();
+  });
+
+  it("places the rent review memorandum after the deed of variation", () => {
+    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
+    const timeline = screen.getByLabelText("Illustrative document timeline");
+    const entries = within(timeline).getAllByRole("listitem").map((item) => item.textContent ?? "");
+    expect(entries).toHaveLength(5);
+    const variation = entries.findIndex((text) => text.includes("Deed of Variation"));
+    const review = entries.findIndex((text) => text.includes("Rent Review Memorandum"));
+    expect(variation).toBeGreaterThanOrEqual(0);
+    expect(review).toBeGreaterThan(variation);
+    expect(entries[review]).toContain("25 December 2023");
+    expect(entries[review]).not.toContain("Lease of restaurant unit");
+  });
+
+  it("counts every sample document in the papers list", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
+    await user.click(screen.getByRole("tab", { name: /^Papers$/ }));
+    expect(screen.getByText("5 documents")).toBeInTheDocument();
+    expect(screen.getByText("Rent Review Memorandum dated 2023")).toBeInTheDocument();
   });
 });
