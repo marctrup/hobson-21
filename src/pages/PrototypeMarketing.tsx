@@ -232,25 +232,6 @@ const PrototypeMarketing = () => {
           </div>
         </section>
 
-        <section className="bg-wash py-16 sm:py-20" aria-labelledby="full-demo-title">
-          <div className="container mx-auto grid max-w-5xl items-center gap-8 px-4 sm:px-6 md:grid-cols-[1fr_auto]">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-primary">Your papers, properly connected</p>
-              <h2 id="full-demo-title" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">See Hobson with your own documents.</h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">
-                Bring the papers for one Unit or a whole portfolio. I shall show you the reading, the occupancy timeline and the evidence behind my answers.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row md:flex-col">
-              <SimpleButton asChild size="lg" className="rounded-xl">
-                <Link to="/contact">Arrange a full demonstration <ArrowRight className="ml-2 h-4 w-4" /></Link>
-              </SimpleButton>
-              <a href="mailto:rochelle.t@hobsonschoice.ai?subject=Full%20Hobson%20demonstration" className="inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-medium text-primary hover:underline">
-                Email Rochelle
-              </a>
-            </div>
-          </div>
-        </section>
       </main>
     </div>
   );
