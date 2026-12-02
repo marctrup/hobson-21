@@ -3,14 +3,12 @@ import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
-  Building2,
   Clock3,
+  FileText,
   FileCheck2,
   Layers3,
-  MapPin,
   Menu,
   MessageCircle,
-  Send,
   ShieldCheck,
   UploadCloud,
   X,
@@ -18,13 +16,8 @@ import {
 import { SimpleButton } from "@/components/ui/simple-button";
 import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
 import { MarketingEmailEntry } from "./MarketingEmailEntry";
+import { MarketingWorkspace, MARKETING_SAMPLE_ENTRIES } from "./MarketingWorkspace";
 
-const SAMPLE_ENTRIES = [
-  { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", detail: "The original lease begins the Unit’s documented occupancy story." },
-  { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
-  { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
-  { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
-] as const;
 
 const benefits = [
   { icon: Layers3, title: "Reads papers together", text: "Leases, variations and related rights are understood as one connected history." },
@@ -36,8 +29,10 @@ const benefits = [
 const PrototypeMarketing = () => {
   const [emailEntryOpen, setEmailEntryOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [sampleStarted, setSampleStarted] = useState(false);
 
   const showSample = () => {
+    setSampleStarted(true);
     if (window.matchMedia("(max-width: 1023px)").matches) {
       document.getElementById("sample-unit")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -115,101 +110,68 @@ const PrototypeMarketing = () => {
       </header>
 
       <main id="main-content" className="overflow-x-hidden">
-        <section className="bg-wash pb-24 pt-12 sm:pt-16 lg:pb-28 lg:pt-20" aria-labelledby="marketing-title">
-          <div className="container mx-auto grid max-w-[1440px] items-center gap-14 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-16">
+        <section className="bg-wash pb-16 pt-10 sm:pt-12 lg:pb-20" aria-labelledby="marketing-title">
+          <div className="container mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
             <div>
-              <p className="mb-5 inline-flex rounded-full bg-accent px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-primary">
+              <p className="mb-4 inline-flex rounded-md bg-accent px-3 py-1.5 text-xs font-semibold uppercase tracking-normal text-primary">
                 Try Hobson for free
               </p>
-              <h1 id="marketing-title" className="max-w-[650px] text-4xl font-bold leading-[1.08] tracking-[-0.035em] sm:text-5xl xl:text-[3.55rem]">
-                Upload a Unit’s documents and <span className="text-primary">see what Hobson can do.</span>
+              <h1 id="marketing-title" className="max-w-[650px] text-4xl font-bold leading-[1.12] tracking-normal xl:text-5xl">
+                Try Hobson with <span className="text-primary">a Unit’s documents.</span>
               </h1>
-              <p className="mt-6 max-w-[590px] text-lg leading-relaxed text-muted-foreground">
-                Start with the papers for one Unit. In a full demonstration, I shall read them together, connect their relationships and give you a clear occupancy story to question.
+              <p className="mt-4 max-w-[590px] text-base leading-relaxed text-muted-foreground">
+                Your papers, connected into an occupancy timeline — then a conversation you can explore. Start with your own documents or try Evans House.
               </p>
 
-              <div id="how-it-works" className="mt-9 scroll-mt-28 rounded-2xl border bg-card p-4 shadow-[0_16px_45px_-30px_hsl(var(--shadow-colour)/0.35)] sm:p-5">
+              <div id="how-it-works" className="mt-7 scroll-mt-28 rounded-lg border bg-card p-4 shadow-sm">
                 {emailEntryOpen ? (
                   <MarketingEmailEntry onBack={() => setEmailEntryOpen(false)} />
                 ) : (
-                  <>
+                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div>
                     <SimpleButton
                       variant="outline"
                       onClick={() => setEmailEntryOpen(true)}
                       onDragOver={(event) => event.preventDefault()}
                       onDrop={(event) => { event.preventDefault(); setEmailEntryOpen(true); }}
-                      className="flex h-auto min-h-[224px] w-full flex-col whitespace-normal rounded-lg border-dashed border-primary/40 bg-wash px-5 py-7 text-center hover:bg-accent"
+                      className="flex h-auto min-h-[246px] w-full flex-col whitespace-normal rounded-lg border-dashed border-primary/40 bg-wash px-5 py-7 text-center hover:bg-accent"
                       aria-label="Browse Unit documents"
                     >
                       <UploadCloud className="mb-4 h-11 w-11 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                      <span className="text-base font-semibold sm:text-lg">Upload a Unit’s documents</span>
+                      <span className="text-base font-semibold sm:text-lg">Drop a Unit’s documents here</span>
                       <span className="mt-1 text-base text-primary underline underline-offset-4">Browse files <ArrowRight className="ml-1 inline h-4 w-4" /></span>
-                      <span className="mt-4 text-xs leading-relaxed text-muted-foreground">PDF, Word or scanned images · up to 25 MB each · 10 files</span>
+                      <span className="mt-4 text-xs leading-relaxed text-muted-foreground">PDF, Word or scanned images<br />25 MB each · 10 files</span>
                     </SimpleButton>
                     <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                       <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <p>Verify your email before uploading. No documents are uploaded or read in this preview.</p>
+                      <p>Verify your email before uploading. Preview only; uploads stay locked.</p>
                     </div>
-                  </>
+                  </div>
+                  <div className="relative border-t pt-5 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+                    <span className="absolute -top-3 left-1/2 bg-card px-2 text-[10px] font-semibold text-muted-foreground sm:-left-3 sm:top-1/2 sm:-translate-y-1/2 sm:px-1 sm:py-2">OR</span>
+                    <h2 className="text-sm font-semibold">Try a sample Unit</h2>
+                    <p className="mt-2 text-xs leading-relaxed text-muted-foreground">Evans House, with four connected sample papers.</p>
+                    <ul className="my-4 divide-y text-xs">
+                      {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="flex items-center gap-2 py-2.5"><FileText className="h-3.5 w-3.5 shrink-0 text-primary" /><span>{entry.title}</span></li>)}
+                    </ul>
+                    <SimpleButton variant="outline" className="h-auto w-full whitespace-normal border-primary px-2 py-2 text-xs text-primary" onClick={showSample}>Use sample Unit <ArrowRight className="ml-2 h-3.5 w-3.5 shrink-0" /></SimpleButton>
+                  </div>
+                  </div>
                 )}
               </div>
 
-              <div className="mt-5 flex flex-col items-center justify-between gap-3 sm:flex-row">
-                <p className="text-sm text-muted-foreground">Not ready with your own papers?</p>
-                <SimpleButton variant="outline" className="w-full rounded-xl border-primary text-primary hover:text-primary sm:w-auto" onClick={showSample}>
-                  Try the sample Unit <ArrowRight className="ml-2 h-4 w-4" />
-                </SimpleButton>
+              <div className="mt-5 flex items-center gap-3 text-xs text-muted-foreground">
+                <span>01 · Add papers</span><ArrowRight className="h-3 w-3" /><span>02 · Connect the history</span><ArrowRight className="h-3 w-3" /><span>03 · Explore Hobson</span>
               </div>
             </div>
 
-            <div className="relative lg:pl-2">
-              <div id="sample-unit" className="relative scroll-mt-24 overflow-hidden rounded-2xl border bg-card shadow-[0_24px_70px_-34px_hsl(var(--shadow-colour)/0.38)]" aria-label="Interactive illustrative Evans House Unit">
-                <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"><Building2 className="h-5 w-5" /></span>
-                    <div className="min-w-0">
-                      <p className="truncate text-sm font-bold">Evans House</p>
-                      <p className="truncate text-xs text-muted-foreground">Ground Floor &amp; Basement</p>
-                    </div>
-                  </div>
-                  <span className="shrink-0 rounded-full bg-accent px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-primary">Sample Unit</span>
-                </div>
-                <div className="flex items-center gap-2 border-b px-4 py-2 text-xs text-muted-foreground sm:px-5">
-                  <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-                  <span className="truncate">3–5 Burless Gardens, London W1S 3EP</span>
-                </div>
-
-                <div className="p-4 sm:p-5">
-                  <div aria-live="polite">
-                    <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-xs font-bold uppercase tracking-[0.13em] text-muted-foreground">Occupancy timeline</h2>
-                      <span className="text-xs text-muted-foreground">{SAMPLE_ENTRIES.length} illustrative entries</span>
-                    </div>
-                    <ol className="space-y-0">
-                      {SAMPLE_ENTRIES.map((entry, index) => (
-                        <li key={`${entry.date}:${entry.title}`} className="relative grid grid-cols-[18px_1fr] gap-3 pb-4 last:pb-0">
-                          {index < SAMPLE_ENTRIES.length - 1 && <span className="absolute left-[7px] top-4 h-full w-px bg-border" aria-hidden="true" />}
-                          <span className="relative mt-1.5 h-[15px] w-[15px] rounded-full border-4 border-accent bg-primary" aria-hidden="true" />
-                          <div className="min-w-0">
-                            <p className="text-[11px] font-medium text-muted-foreground">{entry.date} · {entry.group}</p>
-                            <p className="mt-0.5 text-sm font-semibold">{entry.title}</p>
-                            <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{entry.detail}</p>
-                          </div>
-                        </li>
-                      ))}
-                    </ol>
-                  </div>
-                </div>
-                <div className="flex items-center gap-3 border-t bg-wash px-4 py-3 text-xs text-muted-foreground sm:px-5">
-                  <MessageCircle className="h-4 w-4 text-primary" />
-                  <span className="flex-1">Ask me about this property…</span>
-                  <Send className="h-4 w-4 text-primary" />
-                </div>
-              </div>
+            <div className="relative pb-8 lg:pt-16">
+              <ArrowRight className="absolute -left-8 top-1/2 hidden h-6 w-6 text-primary lg:block" aria-hidden="true" />
+              <MarketingWorkspace sampleStarted={sampleStarted} />
               <img
                 src={hobsonSaluting.url}
                 alt="Hobson welcoming you to the sample Unit"
-                className="pointer-events-none absolute -bottom-[70px] -left-7 w-24 object-contain sm:-left-9 sm:w-28 lg:-bottom-[76px] lg:w-32"
+                className="pointer-events-none absolute -bottom-8 -left-3 w-20 object-contain sm:-left-6 sm:w-24"
               />
             </div>
           </div>

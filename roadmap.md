@@ -1,5 +1,9 @@
 # Roadmap
 
+## Prototype Marketing — upload to exploration
+- [x] Place document upload and sample papers side by side, leading visually into a split Hobson conversation and Map/Papers workspace based on the supplied references.
+- [x] Keep email/code screens design-only and the invented Evans House sample; sample entry, workspace switching and email gate verified at desktop and phone sizes without errors or overflow. Twelve focused checks passed; not published.
+
 ## Prototype Marketing — email before documents
 - [x] Show email capture and the code-verification screen before document browsing; keep uploads locked in the page-only preview, without saving addresses or claiming to send codes.
 - [x] Remove the sitting-out licence entry from the marketing timeline only; desktop and phone email/validation/back flows checked without errors or overflow, with eleven focused checks passing.

@@ -1,0 +1,81 @@
+import { useState } from "react";
+import { FileText, Map as MapIcon, MessageCircle, Send, MapPin } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { SimpleButton } from "@/components/ui/simple-button";
+import owl from "@/assets/owl-mascot-chat.png";
+import { MAP_LAND } from "@/components/homepage/portfolioMapGeometry";
+
+export const MARKETING_SAMPLE_ENTRIES = [
+  { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", detail: "The original lease begins the Unit’s documented occupancy story." },
+  { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
+  { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
+  { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
+] as const;
+
+export function MarketingWorkspace({ sampleStarted }: { sampleStarted: boolean }) {
+  const [timelineOpen, setTimelineOpen] = useState(false);
+  const showTimeline = sampleStarted || timelineOpen;
+  return (
+    <div id="sample-unit" className="scroll-mt-24 overflow-hidden rounded-lg border bg-card shadow-xl" aria-label="Illustrative Evans House workspace">
+      <div className="flex items-center justify-between gap-3 border-b px-4 py-3">
+        <div className="min-w-0">
+          <p className="text-sm font-semibold">Evans House</p>
+          <p className="truncate text-[11px] text-muted-foreground">3–5 Burless Gardens · Ground Floor &amp; Basement</p>
+        </div>
+        <span className="shrink-0 text-[10px] font-medium text-muted-foreground">Illustrative sample</span>
+      </div>
+      <div className="grid min-h-[440px] grid-cols-[1.05fr_1fr]">
+        <div className="flex min-w-0 flex-col border-r">
+          <div className="flex items-center gap-2 border-b px-3 py-3 text-xs font-medium text-primary"><MessageCircle className="h-3.5 w-3.5" /> Conversation</div>
+          <div className="flex-1 overflow-y-auto p-3">
+            <div className="flex items-start gap-2">
+              <img src={owl} alt="Hobson" className="h-9 w-8 shrink-0 object-contain" />
+              <p className="rounded-lg bg-accent p-2.5 text-xs leading-relaxed">You’re at Evans House. What would you like to know?</p>
+            </div>
+            {showTimeline ? (
+              <div className="mt-5" aria-live="polite">
+                <p className="mb-3 text-xs font-semibold">Occupancy timeline</p>
+                <ol className="border-l border-primary/30 pl-3">
+                  {MARKETING_SAMPLE_ENTRIES.map((entry) => (
+                    <li key={entry.title} className="relative pb-4 last:pb-0">
+                      <span className="absolute -left-[17px] top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                      <p className="text-[10px] text-muted-foreground">{entry.date} · {entry.group}</p>
+                      <p className="mt-1 text-xs font-medium">{entry.title}</p>
+                      <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{entry.detail}</p>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            ) : (
+              <SimpleButton variant="outline" size="sm" className="mt-5 h-auto whitespace-normal py-2 text-xs" onClick={() => setTimelineOpen(true)}>Show the occupancy timeline</SimpleButton>
+            )}
+          </div>
+          <div className="mx-3 mb-3 flex items-center gap-2 rounded-md border px-2 py-2 text-[10px] text-muted-foreground"><span className="flex-1">Ask me about this property…</span><Send className="h-3.5 w-3.5" /></div>
+        </div>
+        <Tabs defaultValue="map" className="flex min-w-0 flex-col">
+          <TabsList aria-label="Sample workspace" className="h-[41px] w-full shrink-0 rounded-none border-b bg-background p-1">
+            <TabsTrigger value="papers" className="gap-1 px-2 text-[11px] data-[state=active]:bg-accent data-[state=active]:text-primary"><FileText className="h-3 w-3" /> Papers</TabsTrigger>
+            <TabsTrigger value="map" className="gap-1 px-2 text-[11px] data-[state=active]:bg-accent data-[state=active]:text-primary"><MapIcon className="h-3 w-3" /> Map</TabsTrigger>
+          </TabsList>
+          <TabsContent value="map" className="relative m-0 min-h-[400px] flex-1 overflow-hidden bg-muted">
+            <svg viewBox="0 0 100 125" className="absolute inset-0 h-full w-full" role="img" aria-label="Illustrative map of Britain and Ireland with Evans House in London">
+              {MAP_LAND.map((path, i) => <path key={i} d={path} className="fill-background stroke-border" strokeWidth="0.3" />)}
+              <text x="53" y="36" textAnchor="middle" className="fill-muted-foreground" fontSize="3">SCOTLAND</text>
+              <text x="23" y="78" textAnchor="middle" className="fill-muted-foreground" fontSize="3">IRELAND</text>
+              <text x="73" y="81" textAnchor="middle" className="fill-muted-foreground" fontSize="3">ENGLAND</text>
+              <circle cx="80.5" cy="101" r="4" className="fill-primary stroke-background" strokeWidth="1" />
+              <circle cx="80.5" cy="101" r="1" className="fill-primary-foreground" />
+            </svg>
+            <div className="absolute bottom-4 left-3 right-3 flex items-center gap-2 rounded-md border bg-background px-2 py-2 text-[10px] shadow-sm"><MapPin className="h-3 w-3 shrink-0 text-primary" /><span>Evans House · London</span></div>
+          </TabsContent>
+          <TabsContent value="papers" className="m-0 min-h-[400px] flex-1 p-3">
+            <p className="mb-3 text-[11px] text-muted-foreground">4 sample documents</p>
+            <ul className="divide-y">
+              {MARKETING_SAMPLE_ENTRIES.map((entry) => <li key={entry.title} className="py-3"><FileText className="mb-2 h-4 w-4 text-primary" /><p className="text-xs font-medium">{entry.title}</p><p className="mt-1 text-[10px] text-muted-foreground">{entry.date}</p></li>)}
+            </ul>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+}

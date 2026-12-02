@@ -5,6 +5,17 @@ import { renderWithProviders } from "../utils";
 import PrototypeMarketing from "@/pages/PrototypeMarketing";
 
 describe("Prototype Marketing page", () => {
+  it("keeps sample exploration independent of email admission", async () => {
+    const user = userEvent.setup();
+    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
+    await user.click(screen.getByRole("button", { name: "Use sample Unit" }));
+    expect(screen.queryByLabelText("Email address")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: /^Papers$/ }));
+    expect(screen.getByRole("tab", { name: /^Papers$/ })).toHaveAttribute("aria-selected", "true");
+    await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));
+    expect(screen.getByLabelText("Email address")).toHaveValue("");
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+  });
   it("requires email entry before document browsing", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
