@@ -14,7 +14,10 @@ export const MARKETING_SAMPLE_ENTRIES = [
 export function MarketingTimeline() {
   return (
     <div className="mt-6" aria-label="Illustrative document timeline">
-      <p className="mb-3 text-[11px] text-muted-foreground">Example · Evans House</p>
+      <p className="mb-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-muted-foreground">
+        <span className="font-semibold text-primary">2 · Knowledge</span>
+        <span>Example · Evans House</span>
+      </p>
       <ol className="grid grid-cols-2 gap-y-4 sm:grid-cols-5">
         {MARKETING_SAMPLE_ENTRIES.map((entry) => (
           <li key={entry.date} className="min-w-0">
@@ -38,7 +41,7 @@ export function MarketingWorkspace() {
           <p className="text-sm font-semibold">Evans House</p>
           <p className="truncate text-[11px] text-muted-foreground">3–5 Burless Gardens · Ground Floor &amp; Basement</p>
         </div>
-        <span className="shrink-0 text-[10px] font-medium text-muted-foreground">Illustrative preview</span>
+        <span className="shrink-0 text-[10px] font-medium text-muted-foreground"><span className="font-semibold text-primary">3 · Work</span> · illustrative preview</span>
       </div>
       <div className="grid min-h-[440px] grid-cols-[1.05fr_1fr]">
         <div className="flex min-w-0 flex-col border-r">

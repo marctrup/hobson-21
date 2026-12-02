@@ -14,10 +14,10 @@ import { MarketingEmailEntry } from "./MarketingEmailEntry";
 import { MarketingTimeline, MarketingWorkspace } from "./MarketingWorkspace";
 
 
-const steps = [
-  { number: "1", label: "Add papers" },
-  { number: "2", label: "Connect the history" },
-  { number: "3", label: "Explore Hobson" },
+const stages = [
+  { number: "1", name: "Reading", line: "I read every paper for one Unit together." },
+  { number: "2", name: "Knowledge", line: "They become one connected occupancy history." },
+  { number: "3", name: "Work", line: "Ask me anything, and see what needs checking." },
 ];
 
 const PrototypeMarketing = () => {
@@ -104,7 +104,8 @@ const PrototypeMarketing = () => {
                 Try Hobson with <span className="text-primary">an occupational history.</span>
               </h1>
               <p className="mt-4 max-w-[590px] text-base leading-relaxed text-muted-foreground">
-                Your papers, connected into an occupancy timeline — then a conversation you can explore. Add the documents for one Unit to begin.
+                I read your papers. I connect them into one occupancy history. Then you can ask me anything about them.
+                <span className="mt-2 block font-medium text-foreground">Add the documents for one Unit to begin.</span>
               </p>
 
               <div id="how-it-works" className="mt-7 scroll-mt-28 rounded-lg border bg-card p-4 shadow-sm">
@@ -112,6 +113,10 @@ const PrototypeMarketing = () => {
                   <MarketingEmailEntry onBack={() => setEmailEntryOpen(false)} />
                 ) : (
                   <>
+                  <p className="mb-2 flex items-center gap-2 text-xs font-semibold text-primary">
+                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-[11px] font-semibold text-primary-foreground" aria-hidden="true">1</span>
+                    Begin here · Reading
+                  </p>
                   <SimpleButton
                     variant="outline"
                     onClick={() => setEmailEntryOpen(true)}
@@ -148,14 +153,15 @@ const PrototypeMarketing = () => {
             </div>
           </div>
           <ol aria-label="How it works" className="mx-auto mt-12 grid max-w-3xl grid-cols-3 px-4 sm:mt-14 sm:px-6">
-            {steps.map(({ number, label }, index) => (
+            {stages.map(({ number, name, line }, index) => (
               <li key={number} className="relative flex min-w-0 flex-col items-center text-center">
-                {index < steps.length - 1 && (
-                  <span className="absolute left-1/2 top-6 h-0.5 w-full bg-primary/25 sm:top-7" aria-hidden="true" />
+                {index < stages.length - 1 && (
+                  <span className="absolute left-1/2 top-6 h-0.5 w-full bg-gradient-to-r from-primary/25 to-primary/60 sm:top-7" aria-hidden="true" />
                 )}
                 <span className="relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border-4 border-wash bg-primary text-xl font-semibold text-primary-foreground sm:h-14 sm:w-14 sm:text-2xl" aria-hidden="true">{number}</span>
-                <span className="sr-only">Step {number}: </span>
-                <span className="mt-3 max-w-[180px] px-2 text-sm font-semibold leading-snug sm:mt-4 sm:text-base">{label}</span>
+                <span className="sr-only">Stage {number}: </span>
+                <span className="mt-3 max-w-[200px] px-2 text-sm font-semibold leading-snug sm:mt-4 sm:text-base">{name}</span>
+                <span className="mt-1 max-w-[210px] px-2 text-xs leading-relaxed text-muted-foreground sm:text-[13px]">{line}</span>
               </li>
             ))}
           </ol>
