@@ -1,11 +1,22 @@
 import { describe, expect, it } from "vitest";
 import {
   formatMarketingFileSize,
+  isMarketingEmailValid,
   MARKETING_MAX_FILE_BYTES,
   selectMarketingFiles,
 } from "./prototypeMarketing";
 
 const file = (name: string, size = 1024) => ({ name, size });
+
+describe("Marketing email syntax", () => {
+  it("requires a complete email address before the code screen", () => {
+    expect(isMarketingEmailValid("")).toBe(false);
+    expect(isMarketingEmailValid("reader")).toBe(false);
+    expect(isMarketingEmailValid("reader@" )).toBe(false);
+    expect(isMarketingEmailValid("reader@example.org")).toBe(true);
+    expect(isMarketingEmailValid(" reader@example.org ")).toBe(true);
+  });
+});
 
 describe("Prototype Marketing document selection", () => {
   it("accepts property PDFs, Word documents and scanned images", () => {

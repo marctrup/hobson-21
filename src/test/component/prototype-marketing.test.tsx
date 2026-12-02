@@ -5,56 +5,47 @@ import { renderWithProviders } from "../utils";
 import PrototypeMarketing from "@/pages/PrototypeMarketing";
 
 describe("Prototype Marketing page", () => {
-  it("selects a document locally and leads to the full demonstration", async () => {
+  it("requires email entry before document browsing", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    const lease = new File(["lease"], "evans-house-lease.pdf", { type: "application/pdf" });
-
-    await user.upload(screen.getByLabelText("Choose Unit documents"), lease);
-    expect(screen.getByText("evans-house-lease.pdf")).toBeInTheDocument();
-    expect(screen.getByText("Preview only: your files stay in this browser. They are not uploaded or read.")).toBeInTheDocument();
-
-    await user.click(screen.getByRole("button", { name: "Continue with 1 document" }));
-    expect(screen.getByText("Your documents are ready for a full demonstration.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Arrange my full demonstration" })).toHaveAttribute("href", "/contact");
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));
+    expect(screen.getByRole("textbox", { name: "Email address" })).toHaveValue("");
+    expect(document.querySelector('input[type="file"]')).toBeNull();
   });
 
-  it("removes a selected document", async () => {
+  it("rejects invalid email input without advancing to verification", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    await user.upload(screen.getByLabelText("Choose Unit documents"), new File(["lease"], "lease.pdf", { type: "application/pdf" }));
-
-    await user.click(screen.getByRole("button", { name: "Remove lease.pdf" }));
-    expect(screen.queryByText("lease.pdf")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: /Continue with/ })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));
+    await user.type(screen.getByLabelText("Email address"), "not-an-email");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByLabelText("Email address")).toHaveAttribute("aria-invalid", "true");
+    expect(screen.queryByLabelText("Verification code")).not.toBeInTheDocument();
   });
 
-  it("shows an error for an unsupported document", async () => {
+  it("does not treat valid email syntax as verified mailbox ownership", async () => {
+    const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    const dropzone = screen.getByText("Drop a Unit’s documents here").closest("label");
-    expect(dropzone).not.toBeNull();
-    fireEvent.drop(dropzone!, { dataTransfer: { files: [new File(["sheet"], "rent-roll.xlsx", { type: "application/vnd.ms-excel" })] } });
-
-    expect(screen.getByRole("alert")).toHaveTextContent("rent-roll.xlsx: choose a PDF, Word document or scanned image.");
-    expect(screen.queryByText("1 document selected")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));
+    await user.type(screen.getByLabelText("Email address"), "reader@example.org");
+    await user.click(screen.getByRole("button", { name: "Continue" }));
+    expect(screen.getByLabelText("Verification code")).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Verify and upload" })).toBeDisabled();
+    expect(document.querySelector('input[type="file"]')).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Change email" }));
+    expect(screen.getByLabelText("Email address")).toHaveValue("reader@example.org");
+    await user.click(screen.getByRole("button", { name: /^Back$/ }));
+    await user.click(screen.getByRole("button", { name: "Browse Unit documents" }));
+    expect(screen.getByLabelText("Email address")).toHaveValue("");
   });
 
-  it("shows the whole illustrative timeline without a summary-scope prompt", () => {
+  it("cannot bypass email entry by dropping a file", () => {
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-
-    expect(screen.queryByText("What would you like me to summarise?")).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Occupancy history" })).not.toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Current occupancy" })).not.toBeInTheDocument();
-    expect(screen.getByText("5 illustrative entries")).toBeInTheDocument();
-    expect(screen.getByText("Lease of restaurant unit")).toBeInTheDocument();
-  });
-
-  it("names the sample Unit Evans House at 3-5 Burless Gardens and no real names", () => {
-    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-
-    expect(screen.getByText("Evans House")).toBeInTheDocument();
-    expect(screen.getByText("3–5 Burless Gardens, London W1S 3EP")).toBeInTheDocument();
-    expect(screen.queryByText(/soho/i)).not.toBeInTheDocument();
-    expect(screen.queryByText(/burlington/i)).not.toBeInTheDocument();
+    fireEvent.drop(screen.getByRole("button", { name: "Browse Unit documents" }), {
+      dataTransfer: { files: [new File(["lease"], "lease.pdf", { type: "application/pdf" })] },
+    });
+    expect(screen.getByLabelText("Email address")).toHaveValue("");
+    expect(document.querySelector('input[type="file"]')).toBeNull();
   });
 });

@@ -1,3 +1,10 @@
+import { z } from "zod";
+
+/** Syntax validation is not proof of mailbox ownership. */
+export function isMarketingEmailValid(email: string): boolean {
+  return z.string().email().safeParse(email.trim()).success;
+}
+
 export const MARKETING_MAX_FILES = 10;
 export const MARKETING_MAX_FILE_BYTES = 25 * 1024 * 1024;
 export const MARKETING_FILE_ACCEPT = ".pdf,.doc,.docx,.png,.jpg,.jpeg,.tif,.tiff";

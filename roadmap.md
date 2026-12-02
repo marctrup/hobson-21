@@ -1,5 +1,10 @@
 # Roadmap
 
+## Prototype Marketing — email before documents
+- [x] Show email capture and the code-verification screen before document browsing; keep uploads locked in the page-only preview, without saving addresses or claiming to send codes.
+- [x] Remove the sitting-out licence entry from the marketing timeline only; desktop and phone email/validation/back flows checked without errors or overflow, with eleven focused checks passing.
+- [ ] Connect real email-code delivery and verification only if requested; waiting for the user's page-design versus live-verification answer.
+
 ## Prototype Marketing — public front-end page
 - [x] Marc confirmed the page does not need working analysis for now: it is a front-end experience only, without storage or document processing.
 - [x] Build /prototype-marketing with local drag-and-drop selection, validation and removal, an interactive illustrative Soho House occupancy timeline, and full-demonstration contact calls to action. Files are neither uploaded nor read. Search/social metadata and crawler route lists added. Ten focused checks pass; desktop and phone selection, timeline and menu flows verified with no browser errors or overflow. Not published.

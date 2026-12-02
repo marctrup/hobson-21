@@ -1,13 +1,11 @@
-import { useRef, useState, type DragEvent } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
-  CheckCircle2,
   Clock3,
   FileCheck2,
-  FileText,
   Layers3,
   MapPin,
   Menu,
@@ -19,18 +17,13 @@ import {
 } from "lucide-react";
 import { SimpleButton } from "@/components/ui/simple-button";
 import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
-import {
-  formatMarketingFileSize,
-  MARKETING_FILE_ACCEPT,
-  selectMarketingFiles,
-} from "./prototypeMarketing";
+import { MarketingEmailEntry } from "./MarketingEmailEntry";
 
 const SAMPLE_ENTRIES = [
   { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", detail: "The original lease begins the Unit’s documented occupancy story." },
   { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
   { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
-  { date: "4 August 2021", group: "Current occupancy", title: "Sitting-out licence dated 4 August", detail: "A related right for outdoor seating sits alongside the lease." },
 ] as const;
 
 const benefits = [
@@ -41,25 +34,8 @@ const benefits = [
 ];
 
 const PrototypeMarketing = () => {
-  const inputRef = useRef<HTMLInputElement>(null);
-  const [files, setFiles] = useState<File[]>([]);
-  const [errors, setErrors] = useState<string[]>([]);
-  const [dragging, setDragging] = useState(false);
-  const [readyForDemo, setReadyForDemo] = useState(false);
+  const [emailEntryOpen, setEmailEntryOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-
-  const addFiles = (incoming: File[]) => {
-    const selection = selectMarketingFiles(incoming, files);
-    setFiles((current) => [...current, ...selection.accepted]);
-    setErrors(selection.errors);
-    setReadyForDemo(false);
-  };
-
-  const onDrop = (event: DragEvent<HTMLLabelElement>) => {
-    event.preventDefault();
-    setDragging(false);
-    addFiles(Array.from(event.dataTransfer.files));
-  };
 
   const showSample = () => {
     if (window.matchMedia("(max-width: 1023px)").matches) {
@@ -153,95 +129,28 @@ const PrototypeMarketing = () => {
               </p>
 
               <div id="how-it-works" className="mt-9 scroll-mt-28 rounded-2xl border bg-card p-4 shadow-[0_16px_45px_-30px_hsl(var(--shadow-colour)/0.35)] sm:p-5">
-                {!readyForDemo ? (
+                {emailEntryOpen ? (
+                  <MarketingEmailEntry onBack={() => setEmailEntryOpen(false)} />
+                ) : (
                   <>
-                    <label
-                      htmlFor="unit-documents"
-                      onDragEnter={(event) => { event.preventDefault(); setDragging(true); }}
+                    <SimpleButton
+                      variant="outline"
+                      onClick={() => setEmailEntryOpen(true)}
                       onDragOver={(event) => event.preventDefault()}
-                      onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) setDragging(false); }}
-                      onDrop={onDrop}
-                      className={`flex min-h-[224px] cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed px-5 py-7 text-center transition-colors ${dragging ? "border-primary bg-accent" : "border-primary/40 bg-wash hover:bg-accent"}`}
+                      onDrop={(event) => { event.preventDefault(); setEmailEntryOpen(true); }}
+                      className="flex h-auto min-h-[224px] w-full flex-col whitespace-normal rounded-lg border-dashed border-primary/40 bg-wash px-5 py-7 text-center hover:bg-accent"
+                      aria-label="Browse Unit documents"
                     >
                       <UploadCloud className="mb-4 h-11 w-11 text-primary" strokeWidth={1.5} aria-hidden="true" />
-                      <span className="text-base font-semibold sm:text-lg">Drop a Unit’s documents here</span>
-                      <span className="mt-1 text-base text-primary underline underline-offset-4">or browse files</span>
+                      <span className="text-base font-semibold sm:text-lg">Upload a Unit’s documents</span>
+                      <span className="mt-1 text-base text-primary underline underline-offset-4">Browse files <ArrowRight className="ml-1 inline h-4 w-4" /></span>
                       <span className="mt-4 text-xs leading-relaxed text-muted-foreground">PDF, Word or scanned images · up to 25 MB each · 10 files</span>
-                    </label>
-                    <input
-                      ref={inputRef}
-                      id="unit-documents"
-                      type="file"
-                      className="sr-only"
-                      multiple
-                      accept={MARKETING_FILE_ACCEPT}
-                      aria-label="Choose Unit documents"
-                      onChange={(event) => {
-                        addFiles(Array.from(event.target.files ?? []));
-                        event.target.value = "";
-                      }}
-                    />
-
-                    {files.length > 0 && (
-                      <div className="mt-4">
-                        <div className="mb-2 flex items-center justify-between gap-4">
-                          <h2 className="text-sm font-semibold">{files.length} {files.length === 1 ? "document" : "documents"} selected</h2>
-                          <button type="button" className="text-xs font-medium text-primary hover:underline" onClick={() => inputRef.current?.click()}>Add more</button>
-                        </div>
-                        <ul className="max-h-44 space-y-2 overflow-y-auto pr-1" aria-label="Selected documents">
-                          {files.map((file) => (
-                            <li key={`${file.name}:${file.size}`} className="flex items-center gap-3 rounded-lg border bg-background px-3 py-2.5">
-                              <FileText className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                              <span className="min-w-0 flex-1 truncate text-sm font-medium" title={file.name}>{file.name}</span>
-                              <span className="shrink-0 text-xs text-muted-foreground">{formatMarketingFileSize(file.size)}</span>
-                              <button
-                                type="button"
-                                className="rounded p-1 text-muted-foreground hover:bg-accent hover:text-foreground"
-                                aria-label={`Remove ${file.name}`}
-                                onClick={() => { setFiles((current) => current.filter((item) => item !== file)); setReadyForDemo(false); }}
-                              >
-                                <X className="h-4 w-4" />
-                              </button>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    )}
-
-                    {errors.length > 0 && (
-                      <div className="mt-3 space-y-1 text-sm text-destructive" role="alert">
-                        {errors.map((error) => <p key={error}>{error}</p>)}
-                      </div>
-                    )}
-
+                    </SimpleButton>
                     <div className="mt-4 flex items-start gap-2 text-xs leading-relaxed text-muted-foreground">
                       <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
-                      <p>Preview only: your files stay in this browser. They are not uploaded or read.</p>
+                      <p>Verify your email before uploading. No documents are uploaded or read in this preview.</p>
                     </div>
-
-                    {files.length > 0 && (
-                      <SimpleButton className="mt-4 w-full rounded-xl" size="lg" onClick={() => setReadyForDemo(true)}>
-                        Continue with {files.length} {files.length === 1 ? "document" : "documents"}
-                        <ArrowRight className="ml-2 h-4 w-4" />
-                      </SimpleButton>
-                    )}
                   </>
-                ) : (
-                  <div className="px-2 py-6 text-center" role="status">
-                    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-accent text-primary">
-                      <CheckCircle2 className="h-7 w-7" aria-hidden="true" />
-                    </span>
-                    <h2 className="mt-4 text-xl font-semibold">Your documents are ready for a full demonstration.</h2>
-                    <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
-                      They have stayed in this browser and have not been read. Arrange a demonstration and I shall show you how I turn papers like these into connected, source-backed answers.
-                    </p>
-                    <SimpleButton asChild size="lg" className="mt-6 w-full rounded-xl">
-                      <Link to="/contact">Arrange my full demonstration <ArrowRight className="ml-2 h-4 w-4" /></Link>
-                    </SimpleButton>
-                    <button type="button" className="mt-4 text-sm font-medium text-primary hover:underline" onClick={() => setReadyForDemo(false)}>
-                      Back to my selected documents
-                    </button>
-                  </div>
                 )}
               </div>
 
