@@ -101,7 +101,7 @@ const PrototypeMarketing = () => {
                 Try Hobson for free
               </p>
               <h1 id="marketing-title" className="max-w-[650px] text-4xl font-bold leading-[1.12] tracking-normal xl:text-5xl">
-                Try Hobson with <span className="text-primary">a Unit’s documents.</span>
+                Try Hobson with <span className="text-primary">an occupational history.</span>
               </h1>
               <p className="mt-4 max-w-[590px] text-base leading-relaxed text-muted-foreground">
                 Your papers, connected into an occupancy timeline — then a conversation you can explore. Add the documents for one Unit to begin.
