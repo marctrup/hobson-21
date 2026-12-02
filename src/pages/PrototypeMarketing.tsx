@@ -4,7 +4,6 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   Building2,
-  Check,
   CheckCircle2,
   Clock3,
   FileCheck2,

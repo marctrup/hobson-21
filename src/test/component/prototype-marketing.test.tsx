@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import userEvent from "@testing-library/user-event";
-import { screen } from "@testing-library/react";
+import { fireEvent, screen } from "@testing-library/react";
 import { renderWithProviders } from "../utils";
 import PrototypeMarketing from "@/pages/PrototypeMarketing";
 
@@ -30,9 +30,10 @@ describe("Prototype Marketing page", () => {
   });
 
   it("shows an error for an unsupported document", async () => {
-    const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    await user.upload(screen.getByLabelText("Choose Unit documents"), new File(["sheet"], "rent-roll.xlsx", { type: "application/vnd.ms-excel" }));
+    const dropzone = screen.getByText("Drop a Unit’s documents here").closest("label");
+    expect(dropzone).not.toBeNull();
+    fireEvent.drop(dropzone!, { dataTransfer: { files: [new File(["sheet"], "rent-roll.xlsx", { type: "application/vnd.ms-excel" })] } });
 
     expect(screen.getByRole("alert")).toHaveTextContent("rent-roll.xlsx: choose a PDF, Word document or scanned image.");
     expect(screen.queryByText("1 document selected")).not.toBeInTheDocument();
