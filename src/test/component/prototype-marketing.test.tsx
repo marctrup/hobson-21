@@ -8,10 +8,10 @@ describe("Prototype Marketing page", () => {
   it("selects a document locally and leads to the full demonstration", async () => {
     const user = userEvent.setup();
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
-    const lease = new File(["lease"], "soho-lease.pdf", { type: "application/pdf" });
+    const lease = new File(["lease"], "evans-house-lease.pdf", { type: "application/pdf" });
 
     await user.upload(screen.getByLabelText("Choose Unit documents"), lease);
-    expect(screen.getByText("soho-lease.pdf")).toBeInTheDocument();
+    expect(screen.getByText("evans-house-lease.pdf")).toBeInTheDocument();
     expect(screen.getByText("Preview only: your files stay in this browser. They are not uploaded or read.")).toBeInTheDocument();
 
     await user.click(screen.getByRole("button", { name: "Continue with 1 document" }));
@@ -39,15 +39,22 @@ describe("Prototype Marketing page", () => {
     expect(screen.queryByText("1 document selected")).not.toBeInTheDocument();
   });
 
-  it("switches the sample between current occupancy and full history", async () => {
-    const user = userEvent.setup();
+  it("shows the whole illustrative timeline without a summary-scope prompt", () => {
     renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
 
-    expect(screen.getByText("3 illustrative entries")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Occupancy history" }));
+    expect(screen.queryByText("What would you like me to summarise?")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Occupancy history" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Current occupancy" })).not.toBeInTheDocument();
     expect(screen.getByText("5 illustrative entries")).toBeInTheDocument();
     expect(screen.getByText("Lease of restaurant unit")).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Current occupancy" }));
-    expect(screen.queryByText("Lease of restaurant unit")).not.toBeInTheDocument();
+  });
+
+  it("names the sample Unit Evans House at 3-5 Burless Gardens and no real names", () => {
+    renderWithProviders(<PrototypeMarketing />, { route: "/prototype-marketing" });
+
+    expect(screen.getByText("Evans House")).toBeInTheDocument();
+    expect(screen.getByText("3–5 Burless Gardens, London W1S 3EP")).toBeInTheDocument();
+    expect(screen.queryByText(/soho/i)).not.toBeInTheDocument();
+    expect(screen.queryByText(/burlington/i)).not.toBeInTheDocument();
   });
 });

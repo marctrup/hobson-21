@@ -25,12 +25,10 @@ import {
   selectMarketingFiles,
 } from "./prototypeMarketing";
 
-type SampleScope = "current" | "history";
-
 const SAMPLE_ENTRIES = [
   { date: "1993", group: "Earlier occupancy", title: "Lease of restaurant unit", detail: "The original lease begins the Unit’s documented occupancy story." },
   { date: "26 June 2000", group: "Earlier occupancy", title: "Reversionary lease dated 26 June", detail: "A future lease is agreed, connecting the next part of the chain." },
-  { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "Soho House UK Limited’s current documented term begins." },
+  { date: "17 September 2014", group: "Current occupancy", title: "Reversionary lease dated 17 September", detail: "The current occupier’s documented term begins." },
   { date: "4 August 2021", group: "Current occupancy", title: "Deed of Variation dated 2021", detail: "The rent review provisions and basic rent are varied." },
   { date: "4 August 2021", group: "Current occupancy", title: "Sitting-out licence dated 4 August", detail: "A related right for outdoor seating sits alongside the lease." },
 ] as const;
@@ -48,7 +46,6 @@ const PrototypeMarketing = () => {
   const [errors, setErrors] = useState<string[]>([]);
   const [dragging, setDragging] = useState(false);
   const [readyForDemo, setReadyForDemo] = useState(false);
-  const [sampleScope, setSampleScope] = useState<SampleScope>("current");
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const addFiles = (incoming: File[]) => {
@@ -64,12 +61,7 @@ const PrototypeMarketing = () => {
     addFiles(Array.from(event.dataTransfer.files));
   };
 
-  const visibleEntries = SAMPLE_ENTRIES.filter(
-    (entry) => sampleScope === "history" || entry.group === "Current occupancy",
-  );
-
   const showSample = () => {
-    setSampleScope("current");
     if (window.matchMedia("(max-width: 1023px)").matches) {
       document.getElementById("sample-unit")?.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -262,12 +254,12 @@ const PrototypeMarketing = () => {
             </div>
 
             <div className="relative lg:pl-2">
-              <div id="sample-unit" className="relative scroll-mt-24 overflow-hidden rounded-2xl border bg-card shadow-[0_24px_70px_-34px_hsl(var(--shadow-colour)/0.38)]" aria-label="Interactive illustrative Soho House Unit">
+              <div id="sample-unit" className="relative scroll-mt-24 overflow-hidden rounded-2xl border bg-card shadow-[0_24px_70px_-34px_hsl(var(--shadow-colour)/0.38)]" aria-label="Interactive illustrative Evans House Unit">
                 <div className="flex items-center justify-between gap-3 border-b px-4 py-3 sm:px-5">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary"><Building2 className="h-5 w-5" /></span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold">Soho House</p>
+                      <p className="truncate text-sm font-bold">Evans House</p>
                       <p className="truncate text-xs text-muted-foreground">Ground Floor &amp; Basement</p>
                     </div>
                   </div>
@@ -275,44 +267,19 @@ const PrototypeMarketing = () => {
                 </div>
                 <div className="flex items-center gap-2 border-b px-4 py-2 text-xs text-muted-foreground sm:px-5">
                   <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-                  <span className="truncate">3–5 Burlington Gardens, London W1S 3EP</span>
+                  <span className="truncate">3–5 Burless Gardens, London W1S 3EP</span>
                 </div>
 
                 <div className="p-4 sm:p-5">
-                  <div className="flex items-start gap-3">
-                    <img src={hobsonSaluting.url} alt="Hobson the owl" className="h-10 w-10 shrink-0 object-contain" />
-                    <div className="rounded-xl rounded-tl-sm bg-wash px-4 py-3 text-sm font-medium">
-                      What would you like me to summarise?
-                    </div>
-                  </div>
-                  <div className="mt-4 flex flex-wrap gap-2 pl-0 sm:pl-[52px]" aria-label="Sample summary scope">
-                    <button
-                      type="button"
-                      aria-pressed={sampleScope === "current"}
-                      onClick={() => setSampleScope("current")}
-                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${sampleScope === "current" ? "border-primary bg-primary text-primary-foreground" : "bg-background text-foreground hover:bg-accent"}`}
-                    >
-                      Current occupancy
-                    </button>
-                    <button
-                      type="button"
-                      aria-pressed={sampleScope === "history"}
-                      onClick={() => setSampleScope("history")}
-                      className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${sampleScope === "history" ? "border-primary bg-primary text-primary-foreground" : "bg-background text-foreground hover:bg-accent"}`}
-                    >
-                      Occupancy history
-                    </button>
-                  </div>
-
-                  <div className="mt-5 border-t pt-4" aria-live="polite">
+                  <div aria-live="polite">
                     <div className="mb-3 flex items-center justify-between">
-                      <h2 className="text-xs font-bold uppercase tracking-[0.13em] text-muted-foreground">{sampleScope === "current" ? "Current occupancy" : "Occupancy history"}</h2>
-                      <span className="text-xs text-muted-foreground">{visibleEntries.length} illustrative entries</span>
+                      <h2 className="text-xs font-bold uppercase tracking-[0.13em] text-muted-foreground">Occupancy timeline</h2>
+                      <span className="text-xs text-muted-foreground">{SAMPLE_ENTRIES.length} illustrative entries</span>
                     </div>
                     <ol className="space-y-0">
-                      {visibleEntries.map((entry, index) => (
+                      {SAMPLE_ENTRIES.map((entry, index) => (
                         <li key={`${entry.date}:${entry.title}`} className="relative grid grid-cols-[18px_1fr] gap-3 pb-4 last:pb-0">
-                          {index < visibleEntries.length - 1 && <span className="absolute left-[7px] top-4 h-full w-px bg-border" aria-hidden="true" />}
+                          {index < SAMPLE_ENTRIES.length - 1 && <span className="absolute left-[7px] top-4 h-full w-px bg-border" aria-hidden="true" />}
                           <span className="relative mt-1.5 h-[15px] w-[15px] rounded-full border-4 border-accent bg-primary" aria-hidden="true" />
                           <div className="min-w-0">
                             <p className="text-[11px] font-medium text-muted-foreground">{entry.date} · {entry.group}</p>
