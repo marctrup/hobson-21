@@ -95,7 +95,7 @@ const PrototypeMarketing = () => {
 
       <main id="main-content" className="overflow-x-hidden">
         <section className="bg-wash pb-16 pt-10 sm:pt-12 lg:pb-20" aria-labelledby="marketing-title">
-          <div className="container mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:gap-10">
+          <div className="container mx-auto grid max-w-[1440px] items-center gap-10 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:items-start lg:gap-10">
             <div>
               <p className="mb-4 inline-flex rounded-md bg-accent px-3 py-1.5 text-xs font-semibold uppercase tracking-normal text-primary">
                 Try Hobson for free
@@ -142,7 +142,7 @@ const PrototypeMarketing = () => {
 
             </div>
 
-            <div className="relative pb-8 lg:pt-16">
+            <div className="relative pb-8 lg:pt-[259px]">
               <ArrowRight className="absolute -left-8 top-1/2 hidden h-6 w-6 text-primary lg:block" aria-hidden="true" />
               <MarketingWorkspace />
               <img
