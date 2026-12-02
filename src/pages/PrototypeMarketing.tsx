@@ -9,7 +9,6 @@ import {
   X,
 } from "lucide-react";
 import { SimpleButton } from "@/components/ui/simple-button";
-import hobsonSaluting from "@/assets/hobson-saluting.png.asset.json";
 import { MarketingEmailEntry } from "./MarketingEmailEntry";
 import { MarketingTimeline, MarketingWorkspace } from "./MarketingWorkspace";
 
@@ -143,14 +142,9 @@ const PrototypeMarketing = () => {
 
             </div>
 
-            <div className="relative pb-8 lg:col-start-2 lg:row-start-2">
+            <div className="relative lg:col-start-2 lg:row-start-2">
               <ArrowRight className="absolute -left-8 top-1/2 hidden h-6 w-6 text-primary lg:block" aria-hidden="true" />
               <MarketingWorkspace />
-              <img
-                src={hobsonSaluting.url}
-                alt="Hobson welcoming you"
-                className="pointer-events-none absolute -bottom-8 -left-3 w-20 object-contain sm:-left-6 sm:w-24"
-              />
             </div>
           </div>
           <ol aria-label="How it works" className="mx-auto mt-12 grid max-w-3xl grid-cols-3 px-4 sm:mt-14 sm:px-6">
