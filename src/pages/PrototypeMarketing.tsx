@@ -104,7 +104,7 @@ const PrototypeMarketing = () => {
               </h1>
               <p className="mt-4 max-w-[590px] text-base leading-relaxed text-muted-foreground">
                 I read your papers. I connect them into one occupancy history. Then you can ask me anything about them.
-                <span className="mt-2 block font-medium text-foreground">Add the documents for one Unit to begin.</span>
+                <span className="mt-2 block font-medium text-foreground">Add your unit papers to begin.</span>
               </p>
             </div>
             <div className="lg:col-start-1 lg:row-start-2">
