@@ -89,6 +89,40 @@ function PapersPanel({ view, onOpenUnit, onReturn, onClose }: {
   );
 }
 
+function RailItem({ icon, label, active }: { icon: "pin" | "doc" | "clock" | "chat"; label: string; active?: boolean }) {
+  return (
+    <button type="button" aria-label={label} aria-current={active ? "page" : undefined}
+      className={`flex w-12 flex-col items-center gap-0.5 rounded-lg py-2 transition focus:outline-none focus:ring-2 focus:ring-primary/40 ${active ? "bg-secondary" : "hover:bg-secondary/60"}`}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-foreground" aria-hidden>
+        {icon === "pin" && (<><path d="M12 22s-7-6.5-7-12a7 7 0 1114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></>)}
+        {icon === "doc" && (<><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></>)}
+        {icon === "clock" && (<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>)}
+        {icon === "chat" && (<path d="M21 12a8 8 0 11-3-6.2L21 3v6h-6"/>)}
+      </svg>
+      <span className={`text-center text-[10px] leading-tight ${active ? "font-medium text-primary" : "text-muted-foreground"}`}>{label}</span>
+    </button>
+  );
+}
+
+function LeftRail() {
+  return (
+    <aside aria-label="Main menu" className="hidden w-[68px] shrink-0 flex-col items-center gap-2 border-r border-border bg-background py-4 md:flex">
+      <img src={owlDefault} alt="Hobson" className="mb-2 h-10 w-10 object-contain" />
+      <RailItem icon="pin" label="Portfolio" active />
+      <RailItem icon="doc" label="Documents" />
+      <RailItem icon="clock" label={"What I'm Up To"} />
+      <RailItem icon="chat" label="Chat History" />
+      <div className="mt-auto flex flex-col items-center gap-3 pb-2">
+        <span className="grid h-11 w-11 place-items-center rounded-full bg-primary text-primary-foreground shadow-md" aria-hidden>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M12 5v14M5 12h14"/></svg>
+        </span>
+        <span className="text-center text-[10px] leading-tight text-muted-foreground">A new conversation</span>
+        <div className="grid h-9 w-9 place-items-center rounded-full bg-secondary text-xs font-semibold">MT</div>
+      </div>
+    </aside>
+  );
+}
+
 export default function PrototypePortfolioPapers() {
   const [messages, setMessages] = useState<Message[]>(seed);
   const [input, setInput] = useState("");
@@ -113,6 +147,7 @@ export default function PrototypePortfolioPapers() {
     <>
       <Helmet><title>Portfolio papers prototype | Hobson</title><meta name="description" content="Viewing a Unit's papers without leaving portfolio scope." /><meta name="robots" content="noindex, nofollow" /></Helmet>
       <main id="main-content" className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+        <LeftRail />
         <section aria-label="Chat with Hobson" className="flex h-full min-w-0 flex-1 flex-col border-r border-border">
           <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border px-4 sm:px-6">
             <div className="flex min-w-0 items-center gap-2">
