@@ -52,6 +52,7 @@ const PrototypeSecurity = lazy(() => import("../pages/PrototypeSecurity"));
 const PrototypeNotes = lazy(() => import("../pages/PrototypeNotes"));
 const PrototypeStatus = lazy(() => import("../pages/PrototypeStatus"));
 const PrototypeResponsibilities = lazy(() => import("../pages/PrototypeResponsibilities"));
+const PrototypePortfolioPapers = lazy(() => import("../pages/PrototypePortfolioPapers"));
 const PrototypeDescription = lazy(() => import("../pages/PrototypeDescription"));
 const PrototypeDescriptionUnitGroup = lazy(() => import("../pages/PrototypeDescriptionUnitGroup"));
 const PrototypeDescriptionPortfolio = lazy(() => import("../pages/PrototypeDescriptionPortfolio"));
@@ -230,6 +231,7 @@ const AppContent = () => {
               <Route path="/prototype-notes" element={<PrototypeGate scope="unit"><PrototypeNotes /></PrototypeGate>} />
               <Route path="/prototype-status" element={<PrototypeGate scope="unit"><PrototypeStatus /></PrototypeGate>} />
               <Route path="/prototype-responsibilities" element={<PrototypeGate scope="unit"><PrototypeResponsibilities /></PrototypeGate>} />
+              <Route path="/prototype-portfolio-papers" element={<PrototypeGate scope="unit"><PrototypePortfolioPapers /></PrototypeGate>} />
               <Route path="/prototype-description" element={<PrototypeGate scope="unit"><PrototypeDescription /></PrototypeGate>} />
               <Route path="/prototype-descriptionunitgroup" element={<PrototypeGate scope="unit"><PrototypeDescriptionUnitGroup /></PrototypeGate>} />
               <Route path="/prototype-descriptionportfolio" element={<PrototypeGate scope="unit"><PrototypeDescriptionPortfolio /></PrototypeGate>} />
