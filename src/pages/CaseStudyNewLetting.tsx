@@ -219,19 +219,19 @@ const CaseStudyNewLetting = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: PAPER }}>
       <Helmet>
-        <title>A new lease. Less administration. — Hobson case study</title>
+        <title>A new let. Less administration. — Hobson case study</title>
         <meta name="description" content={DESCRIPTION} />
         <link rel="canonical" href={URL} />
-        <meta property="og:title" content="A new lease. Less administration. — Hobson case study" />
+        <meta property="og:title" content="A new let. Less administration. — Hobson case study" />
         <meta property="og:description" content={DESCRIPTION} />
         <meta property="og:url" content={URL} />
         <meta property="og:type" content="article" />
         <meta name="twitter:card" content="summary" />
-        <meta name="twitter:title" content="A new lease. Less administration. — Hobson case study" />
+        <meta name="twitter:title" content="A new let. Less administration. — Hobson case study" />
         <meta name="twitter:description" content={DESCRIPTION} />
         <script type="application/ld+json">
           {JSON.stringify(getCaseStudyStructuredData({
-            headline: "A new lease. Less administration.",
+            headline: "A new let. Less administration.",
             path: PATH,
             description: DESCRIPTION,
             datePublished: "2026-12-07",
@@ -252,7 +252,7 @@ const CaseStudyNewLetting = () => {
                   Case study · Commercial property asset management
                 </p>
                 <h1 className="mt-5 font-serif text-4xl font-normal leading-[1.08] tracking-tight sm:text-5xl md:text-6xl" style={{ color: INK }}>
-                  A new lease.<br />Less administration.
+                  A new let.<br />Less administration.
                 </h1>
                 <p className="mt-6 max-w-3xl text-lg leading-8" style={{ color: MUTED }}>
                   How Hobson transforms a manual new letting process into an intelligent, coordinated workflow — working alongside the client's existing property management software, QUBE.

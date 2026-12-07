@@ -26,7 +26,7 @@ Hobson organises everything around a simple hierarchy: Portfolio > Unit Group > 
 - [Glossary](https://hobsonschoice.ai/learn/glossary): Plain-English definitions of property and Hobson terminology.
 - [FAQ](https://hobsonschoice.ai/learn/faq): Answers about documents, evidence, security and pricing.
 - [Case studies](https://hobsonschoice.ai/learn/case-studies): Property workflow stories and implementation designs.
-- [A new lease. Less administration.](https://hobsonschoice.ai/learn/case-studies/new-letting-less-administration): A proposed commercial-letting workflow coordinated around QUBE, existing spreadsheets and human approvals.
+- [A new let. Less administration.](https://hobsonschoice.ai/learn/case-studies/new-letting-less-administration): A proposed commercial-letting workflow coordinated around QUBE, existing spreadsheets and human approvals.
 - [What is lease management software](https://hobsonschoice.ai/learn/what-is-lease-management-software): Introduction for buyers.
 - [How much does property management software cost](https://hobsonschoice.ai/learn/how-much-does-property-management-software-cost): Pricing guidance for the UK market.
 - [Best property management software UK](https://hobsonschoice.ai/learn/best-property-management-software-uk): How to compare options.

@@ -51,7 +51,7 @@ const CaseStudies = () => {
           <Link
             to="/learn/case-studies/new-letting-less-administration"
             className="group block overflow-hidden rounded-[24px] border border-bone bg-background shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
-            aria-label="Read A new lease. Less administration."
+            aria-label="Read A new let. Less administration."
           >
             <div className="grid lg:grid-cols-[1.25fr_0.75fr]">
               <div className="p-7 sm:p-10">
@@ -64,7 +64,7 @@ const CaseStudies = () => {
                   </span>
                 </div>
                 <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-normal leading-tight tracking-tight" style={{ color: INK }}>
-                  A new lease.<br />Less administration.
+                  A new let.<br />Less administration.
                 </h2>
                 <p className="mt-5 max-w-xl text-[15px] leading-7" style={{ color: MUTED }}>
                   How a commercial property asset management business could turn a manual new letting process into one coordinated workflow — without replacing QUBE.
