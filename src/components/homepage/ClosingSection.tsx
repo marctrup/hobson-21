@@ -18,7 +18,7 @@ export const ClosingSection = () => (
           className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition hover:bg-secondary"
           style={{ background: "var(--paper)", border: "1px solid var(--brass)", color: "var(--ink)" }}
         >
-          Talk to me
+          Talk to us
         </Link>
       </div>
     </div>

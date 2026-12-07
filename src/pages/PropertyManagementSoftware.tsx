@@ -150,7 +150,7 @@ const PropertyManagementSoftware = () => {
                 style={{ backgroundColor: INK, color: PAPER }}
               >
                 <Link to="/contact">
-                  Talk to me
+                  Talk to us
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
@@ -385,7 +385,7 @@ const PropertyManagementSoftware = () => {
                 style={{ backgroundColor: INK, color: PAPER }}
               >
                 <Link to="/contact">
-                  Talk to me
+                  Talk to us
                   <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>

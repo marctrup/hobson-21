@@ -417,7 +417,7 @@ export const CONTENT = {
       { to: "/blog", label: "Blog", title: "Property Management Insights", voice: "Notes from my desk" },
     ],
     secondary: [
-      { to: "/contact", label: "Contact", title: "Contact Real Estate Software Support", voice: "Talk to me" },
+      { to: "/contact", label: "Contact", title: "Contact Real Estate Software Support", voice: "Talk to us" },
     ],
   },
 

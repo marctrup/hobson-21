@@ -163,7 +163,7 @@ export const HomepageABTest = () => {
                     id="homepage-hero-pricing-cta"
                   >
                     <div className="inline-flex items-center gap-3 text-charcoal hover:text-charcoal font-medium text-base">
-                      Talk to me
+                      Talk to us
                       <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                     </div>
                   </Link>

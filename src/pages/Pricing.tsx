@@ -1091,7 +1091,7 @@ export default function Pricing() {
                   If your portfolio is large, your structure complex, your team above twenty, or your requirements particular, the calculator will only take us so far. I am happy to understand your organisation properly and design something around it. The complete Hobson, fitted to you.
                 </p>
                 <div>
-                  <a href="mailto:info@hobsonschoice.ai" className="hp-btn hp-btn-brass">Talk to me</a>
+                  <a href="mailto:info@hobsonschoice.ai" className="hp-btn hp-btn-brass">Talk to us</a>
                 </div>
               </div>
             </div>
