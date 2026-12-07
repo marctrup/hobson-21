@@ -472,7 +472,7 @@ const CaseStudyNewLetting = () => {
                 Every property business operates differently. Hobson adapts to your established workflows, helping automate the administrative work that connects your people, documents and systems.
               </p>
               <Button asChild size="lg" className="mt-8 h-auto max-w-full whitespace-normal rounded-full px-6 py-3 text-center font-semibold">
-                <a href="mailto:rochelle.t@hobsonschoice.ai?subject=What%20Hobson%20could%20automate%20for%20my%20business">
+                <a href="mailto:info@hobsonschoice.ai?subject=What%20Hobson%20could%20automate%20for%20my%20business">
                   Discover what Hobson could automate for your business <ArrowRight className="ml-2 h-4 w-4" />
                 </a>
               </Button>
