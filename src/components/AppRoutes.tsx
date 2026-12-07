@@ -30,6 +30,7 @@ const LearnFaq = lazy(() => import("../pages/LearnFaq"));
 const LearnGlossary = lazy(() => import("../pages/LearnGlossary"));
 const LearnTutorials = lazy(() => import("../pages/LearnTutorials"));
 const CaseStudies = lazy(() => import("../pages/CaseStudies"));
+const CaseStudyNewLetting = lazy(() => import("../pages/CaseStudyNewLetting"));
 
 const Status = lazy(() => import("../pages/Status"));
 const Announcements = lazy(() => import("../pages/Announcements"));
@@ -184,6 +185,7 @@ const AppContent = () => {
                 <Route path="/learn/glossary" element={<LearnGlossary />} />
                 <Route path="/learn/tutorials" element={<LearnTutorials />} />
                 <Route path="/learn/case-studies" element={<CaseStudies />} />
+                <Route path="/learn/case-studies/new-letting-less-administration" element={<CaseStudyNewLetting />} />
                 <Route path="/learn/*" element={<Navigate to="/learn" replace />} />
 
                 <Route path="/status" element={<Status />} />

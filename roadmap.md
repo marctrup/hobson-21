@@ -1,5 +1,9 @@
 # Roadmap
 
+## First case study — new lettings
+- [x] Build the supplied anonymous commercial-property story as a visual article, with estimated savings, connected before/after workflows, separate human approvals and no implied direct QUBE integration; desktop and phone verified without errors or overflow, and six public-route checks pass.
+- [ ] Refresh crawler copies and publish when Marc asks.
+
 ## Prototype Marketing — upload to exploration
 - [x] Place document upload and sample papers side by side, leading visually into a split Hobson conversation and Map/Papers workspace based on the supplied references.
 - [x] Keep email/code screens design-only and the invented Evans House sample; sample entry, workspace switching and email gate verified at desktop and phone sizes without errors or overflow. Twelve focused checks passed; not published.

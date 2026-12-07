@@ -39,6 +39,7 @@ ROUTES = [
     "/learn/glossary",
     "/learn/tutorials",
     "/learn/case-studies",
+    "/learn/case-studies/new-letting-less-administration",
     "/learn/what-is-lease-management-software",
     "/learn/how-much-does-property-management-software-cost",
     "/learn/best-property-management-software-uk",
