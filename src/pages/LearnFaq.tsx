@@ -80,30 +80,6 @@ In a smaller business, one person covers the lease, the gas safety certificate, 
 
 The document library is the same in both cases. The smaller the team, the more Hobson has to cover; the larger the team, the deeper it has to go.`,
       },
-      {
-        q: "Do I need to be a property expert to use Hobson?",
-        a: `No. Ask in plain language and you get a plain-language answer. Where a property term is unavoidable, Hobson explains it rather than leaving you to look it up.
-
-You also don't need to know which document holds the answer. A finance analyst can ask which units have index-linked reviews rather than open market; an operations manager can ask which EPCs expire this quarter. Same document library, different questions, each answered with the clause cited.`,
-      },
-    ],
-  },
-
-  {
-    name: "Using Hobson",
-    items: [
-      {
-        q: "What's Hobson like to work with?",
-        a: `Direct and low-effort. It gets to the point rather than padding answers, and it won't bury a simple answer in advice you didn't ask for.
-
-It tells you plainly where things stand — including when something is uncertain or missing — and takes responsibility for its answers rather than hedging.`,
-      },
-      {
-        q: "Will Hobson tell me things I didn't think to ask?",
-        a: `Where it genuinely helps, yes. If a deadline is approaching or a consequence follows from your answer, Hobson mentions it briefly.
-
-It won't lecture, speculate, or invent a worry to look useful. When your answer is simply the answer, that's all you get.`,
-      },
     ],
   },
 
@@ -135,32 +111,6 @@ Where something is missing, it tells you what it can answer, what it can't, and 
 
 Rent is a good example. A lease may set the figure payable now and a rule that changes it later — a review, an index-linked uplift, a fixed step. Where that rule hasn't yet produced a number, Hobson says the future figure isn't established rather than quietly carrying today's forward.`,
       },
-      {
-        q: "What happens if documents contradict each other?",
-        a: `It shows you both sides. Property documents disagree more often than you'd expect: a lease sets one break date and a later deed sets another; a figure is stated one way in one place and differently in another.
-
-Hobson sets out both positions plainly, each with the document and wording it came from, and tells you they conflict. Where one is the safer position to rely on until the matter is settled, it will say so — but it never quietly picks a winner or splits the difference.`,
-      },
-      {
-        q: "When Hobson works out a figure, can I see how it reached it?",
-        a: `Always. Any number Hobson calculates — a reviewed rent, a deadline, a notice date — arrives with its workings: the figures it started from and when they applied, the rule it followed, any cap or floor that changed the result, and the figure that came out.
-
-Calculations are done in one place using fixed rules, so the same inputs produce the same result. If the workings can't be shown for some reason, Hobson tells you rather than handing you a bare figure.`,
-      },
-      {
-        q: "How do you know Hobson is accurate?",
-        a: `Because it's measured rather than assumed. AI that sounds sure of itself is easy to build, and it fails quietly — a wrong figure arrives looking exactly like a right one. So Hobson is tested against a library of real property documents that property experts have gone through by hand to establish the correct answer for every detail, from a simple residential tenancy to long commercial leases with formula-driven rents.
-
-The testing covers the whole journey, not just the reading. Each step is checked in its own right: did it go to the right unit and pull the right documents, was each fact extracted correctly, is every statement actually supported by wording that exists, were the figures produced by the fixed rules, and does the final answer say only what the documents support.
-
-When something does go wrong, the record of how the answer was reached shows which step failed, so it can be fixed precisely — and anything your team flags becomes a permanent test case.`,
-      },
-      {
-        q: "How do you stop an update breaking something that already worked?",
-        a: `Before any change goes live, Hobson is run over the whole test library again and compared question by question with the current version — accuracy, sourcing, completeness, cost and speed.
-
-Anything that got worse has to be explained and accepted before release, rather than discovered by you three weeks later. That's how Hobson improves without the "fixed one thing, broke another" problem.`,
-      },
     ],
   },
 
@@ -174,16 +124,6 @@ Anything that got worse has to be explained and accepted before release, rather 
 When it spots something urgent and says "tell them today", it prepares the message — but the send button is yours. It isn't asked to hold back from consequential actions; it's simply never given the ability to take them.
 
 Hobson also separates "nothing to report" from "I couldn't check". A green light means it looked and you're clear, never that it quietly gave up.`,
-      },
-      {
-        q: "How does Hobson know when to follow a fixed rule and when to use judgment?",
-        a: `Three kinds of work, treated differently.
-
-**Answering** reports what your documents establish, with figures from fixed rules. AI helps understand the question and write the reply — never to decide what's true.
-
-**Recording** changes the record, and only after a person decides. Nothing is erased: the old position is kept and dated, so you can always ask what was true earlier.
-
-**Noticing and proposing** is where Hobson behaves like a co-worker — spotting what's missing, judging what matters, recommending what to do next. It still changes nothing without you.`,
       },
       {
         q: "What happens to what I share with Hobson?",
@@ -237,20 +177,6 @@ That's the difference between reading the lease yourself and asking Hobson: the 
 A notice doesn't settle it either — a notice records an intention, not an outcome.
 
 So Hobson reports a tenancy as ended, or a unit as empty, only when something confirms it. Where nothing does, it marks the position unconfirmed and says so.`,
-      },
-      {
-        q: "How does Hobson think about the different kinds of money in a lease?",
-        a: `It keeps four things apart, because treating one as another is a classic source of wrong numbers:
-
-**The price of being there** — rent or a licence fee, recurring.
-
-**Reimbursing the landlord's costs** — service charge and insurance, kept separate from rent.
-
-**One-off deal money** — a premium, a fit-out contribution, a surrender payment.
-
-**Money that may never be paid** — overage, clawback, profit share, due only if a future event happens.
-
-So a one-off premium is never reported as recurring rent, and a contingent overage is never presented as a certain liability.`,
       },
     ],
   },
