@@ -87,7 +87,7 @@ export const Homepage = () => {
                   { to: "/founder", label: "Founders", title: "Meet the Founders of Hobson AI", voice: "How I came to be" },
                   { to: "/blog", label: "Blog", title: "Property Management Insights", voice: "Notes from my desk" },
                   { to: "/learn", label: "Learn", title: "Hobson AI FAQ", voice: "Where I keep my notes" },
-                  { to: "/contact", label: "Contact", title: "Contact Real Estate Software Support", voice: "Talk to me" },
+                  { to: "/contact", label: "Contact", title: "Contact Real Estate Software Support", voice: "Talk to us" },
                 ].map((link) => (
                   <Link
                     key={link.to}
@@ -129,7 +129,7 @@ export const Homepage = () => {
                     { to: "/founder", label: "Founders", voice: "How I came to be" },
                     { to: "/blog", label: "Blog", voice: "Notes from my desk" },
                     { to: "/learn", label: "Learn", voice: "Where I keep my notes" },
-                    { to: "/contact", label: "Contact", voice: "Talk to me" },
+                    { to: "/contact", label: "Contact", voice: "Talk to us" },
                   ].map((link) => (
                     <Link
                       key={link.to}
