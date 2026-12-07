@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
-import { ArrowRight, Clock3, Workflow } from "lucide-react";
+import { ArrowRight, CalendarDays, Clock3, Workflow } from "lucide-react";
 import { GlobalHeader } from "@/components/GlobalHeader";
 
 const BRASS = "var(--brass)";
@@ -83,6 +83,12 @@ const CaseStudies = () => {
                   <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <p className="text-sm leading-6" style={{ color: INK }}>
                     <strong>78 hours</strong> of potential annual time saving, subject to pilot validation.
+                  </p>
+                </div>
+                <div className="mt-3 flex items-start gap-3">
+                  <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                  <p className="text-sm leading-6" style={{ color: INK }}>
+                    <strong>10 working days</strong> of potential annual savings.
                   </p>
                 </div>
               </div>

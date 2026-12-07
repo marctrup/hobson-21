@@ -41,7 +41,7 @@ const BORDER = "var(--bone)";
 const stats = [
   { value: "45 minutes", label: "Existing administrative time per new letting" },
   { value: "78 hours", label: "Potential annual time saving at two new lettings per week" },
-  { value: "10+ working days", label: "Potential administrative time recovered annually" },
+  { value: "10 working days", label: "of potential annual savings" },
 ];
 
 const beforeSteps = [
