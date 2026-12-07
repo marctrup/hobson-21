@@ -58,14 +58,6 @@ Hobson is measured against real property documents where experts have establishe
 
 So the difference is simple: ChatGPT and Claude are general-purpose AI tools that can read property documents. Hobson is a specialist property system that turns those documents into a structured, permanent and up-to-date property record.`,
       },
-      {
-        q: "Will Hobson give me the same answer twice?",
-        a: `The facts and figures, yes. Once your documents are read, the recorded facts stay as they are unless the record itself changes, and any calculation follows fixed rules — so the same question gives the same figure, with the same workings.
-
-The wording of the reply may vary slightly, because AI is used to write the response. What it isn't used for is deciding what's true.
-
-So the answer and the evidence behind it stay stable, even if the sentence around them reads a little differently.`,
-      },
     ],
   },
 
