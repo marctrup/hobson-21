@@ -14,7 +14,6 @@ import { HomepageFooter } from "@/components/homepage/HomepageFooter";
 
 import { PilotApplicationForm } from "@/components/homepage/PilotApplicationForm";
 
-import { AudienceStrip } from "@/components/homepage/AudienceStrip";
 import { TrustStrip } from "@/components/homepage/TrustStrip";
 import { TestimonialSection } from "@/components/homepage/TestimonialSection";
 import { ClosingInvite } from "@/components/homepage/ClosingInvite";
@@ -181,7 +180,12 @@ export const Homepage = () => {
                   <p className="text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-tight pt-4 sm:pt-6">
                     <span className="text-muted-foreground">Claude reads your documents.</span>{" "}
                     <span className="text-foreground">I understand your business.</span>
-
+                  </p>
+                  <p
+                    className="text-sm sm:text-base lg:text-lg italic text-muted-foreground -mt-3 sm:-mt-2"
+                    style={serifStack}
+                  >
+                    Operators, occupiers and owners of real estate.
                   </p>
                   
                   
@@ -195,9 +199,6 @@ export const Homepage = () => {
               </div>
             </div>
           </section>
-
-          {/* Who I work for: visitors place themselves before the longer demonstration */}
-          <AudienceStrip />
 
           {/* Ongoing care for the shared drive */}
           <SharedDriveCare />
