@@ -47,8 +47,6 @@ const STEPS = [
 
 const DRIVE_FILES = [
   { name: "Checkin.pdf" },
-  { name: "Inspection - 109070.pdf" },
-  { name: "JobProforma - 109070.pdf" },
   { name: "rent increase 2024.docx", duplicate: true },
   { name: "rent increase 2024.pdf", duplicate: true },
   { name: "rent increase 2024-2025.docx", duplicate: true },
@@ -238,7 +236,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               </span>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Before · your shared drive</p>
-                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 12 files</p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 10 files</p>
               </div>
             </div>
             <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-medium text-muted-foreground">
@@ -271,9 +269,6 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 rounded-lg border border-border/60 bg-background px-3 py-2.5 font-sans text-[11px] leading-relaxed text-foreground">
-              Which is current? Which are duplicates? <span className="text-muted-foreground">You would have to open them to find out.</span>
-            </p>
           </div>
         </div>
 
