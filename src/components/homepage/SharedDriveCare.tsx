@@ -417,9 +417,21 @@ export const SharedDriveCare = () => {
             <h2 id="shared-care-heading" className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Your shared drive.
             </h2>
-            <div className="mt-6 space-y-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              <p>Years of property documents, inconsistent folders, duplicates, misplaced agreements and missing Papers.</p>
-              <p className="font-medium text-foreground">Let me get to work on the drive you already use — and keep your papers read, understood and in order from then on.</p>
+            <div className="mt-6">
+              <p className="mx-auto max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <span className="whitespace-nowrap">Years of documents</span>
+                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">inconsistent folders</span>
+                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">duplicates</span>
+                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">misplaced agreements</span>
+                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">missing Papers</span>
+              </p>
+              <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-medium leading-snug text-foreground sm:text-xl">
+                Let me get to work on the drive you already use — and keep your papers read, understood and in order from then on.
+              </p>
             </div>
           </div>
 
