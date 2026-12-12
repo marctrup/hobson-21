@@ -181,18 +181,25 @@ export const Homepage = () => {
                     <span className="text-muted-foreground">Claude reads your documents.</span>{" "}
                     <span className="text-foreground">I understand your business.</span>
                   </p>
-                  <div className="flex flex-col items-center gap-3 pt-2 sm:pt-3 lg:flex-row lg:items-center lg:gap-4">
-                    <span aria-hidden="true" className="h-px w-10 shrink-0 bg-bone-strong lg:w-12" />
-                    <p
-                      className="text-center text-base italic leading-snug text-ink sm:text-lg lg:text-left"
+                  <div className="flex flex-wrap items-center justify-center gap-2 pt-3 sm:gap-2.5 lg:justify-start">
+                    <span
+                      className="rounded-full border border-success-border bg-success-bg px-3.5 py-1.5 text-sm font-medium text-success sm:text-base"
                       style={serifStack}
                     >
-                      <span>Operators</span>
-                      <span className="mx-2 not-italic text-brass-text" aria-hidden="true">·</span>
-                      <span>Occupiers</span>
-                      <span className="mx-2 not-italic text-brass-text" aria-hidden="true">·</span>
-                      <span>Owners of real estate</span>
-                    </p>
+                      Operators
+                    </span>
+                    <span
+                      className="rounded-full border border-warning-border bg-warning-bg px-3.5 py-1.5 text-sm font-medium text-warning sm:text-base"
+                      style={serifStack}
+                    >
+                      Occupiers
+                    </span>
+                    <span
+                      className="rounded-full border border-primary/25 bg-lavender-highlight px-3.5 py-1.5 text-sm font-medium text-primary sm:text-base"
+                      style={serifStack}
+                    >
+                      Owners of real estate
+                    </span>
                   </div>
                   
                   
