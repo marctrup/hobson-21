@@ -153,7 +153,7 @@ export const Homepage = () => {
 
         <main id="main-content" className="min-h-screen bg-background overflow-x-hidden" role="main">
           {/* Hero Section - Two Column Layout */}
-          <section className="relative pt-12 sm:pt-16 pb-4 overflow-hidden bg-wash" aria-labelledby="hero-heading">
+          <section className="relative pt-12 sm:pt-16 pb-4 overflow-hidden bg-background" aria-labelledby="hero-heading">
             <div className="container mx-auto px-4 relative">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 lg:gap-12 items-center py-6 sm:py-8 lg:py-12">
                 {/* Left Container - H1 and Strap Line */}
@@ -183,7 +183,7 @@ export const Homepage = () => {
                   </p>
                   <div className="flex justify-center lg:justify-start pt-1 sm:pt-2">
                     <p
-                      className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl sm:rounded-full border border-bone bg-paper px-4 sm:px-5 py-2.5 text-base sm:text-lg leading-snug text-ink shadow-sm"
+                      className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl sm:rounded-full border border-bone bg-wash px-4 sm:px-5 py-2.5 text-base sm:text-lg leading-snug text-ink shadow-sm"
                       style={serifStack}
                     >
                       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brass-text" aria-hidden="true" />
