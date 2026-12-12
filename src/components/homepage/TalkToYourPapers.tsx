@@ -43,13 +43,6 @@ const STEPS = [
   },
 ];
 
-const WHO = [
-  "Asset managers who inherit decades of papers with every acquisition",
-  "Operators who need the lease terms before a landlord meeting, not after",
-  "Family offices whose deeds sit in three different filing cabinets",
-  "Agents asked a question on site, with the file back at the office",
-];
-
 const TIMELINE = [
   { type: "Deed of release", title: "Release of guarantor", date: "7 Aug 2025", summary: "Releases the former guarantor from all future obligations under the current lease." },
   { type: "Deed of surrender", title: "Surrender of earlier lease", date: "20 Mar 2023", summary: "Records the surrender of the 2021 lease to the landlord, with the management company consenting." },
@@ -301,22 +294,6 @@ export const TalkToYourPapers = () => {
             <div className="lg:col-span-7 order-1 lg:order-2">
               <PhoneScreen stage={stage} />
             </div>
-          </div>
-
-          {/* Who it's for */}
-          <div className="mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-2 gap-10 items-start">
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight" style={{ color: "var(--ink)" }}>Who would like their papers read for them?</h3>
-              <p className="mt-3 text-base text-muted-foreground leading-relaxed">Anyone who has ever hunted through a folder for one clause.</p>
-            </div>
-            <ul className="space-y-3">
-              {WHO.map((w) => (
-                <li key={w} className="flex gap-3 text-base" style={{ color: "var(--charcoal)" }}>
-                  <span className="mt-2 w-1.5 h-1.5 rounded-full shrink-0" style={{ background: "var(--brass)" }} />
-                  {w}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Foundation */}
