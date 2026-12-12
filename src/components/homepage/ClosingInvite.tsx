@@ -9,7 +9,7 @@ export const ClosingInvite = () => (
         Day one on the job is your papers.
       </h2>
       <p className="mx-auto mt-4 max-w-xl text-pretty text-sm leading-relaxed text-muted-foreground sm:text-base">
-        There are many jobs after that. Tell me which one you would like first.
+        After that is up to you.
       </p>
       <Button asChild size="lg" className="mt-6">
         <Link to="/contact">Talk to us</Link>
