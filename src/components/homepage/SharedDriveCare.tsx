@@ -63,40 +63,45 @@ const DRIVE_FILES = [
   { name: "Tenancy Agreement for 32 Hamilton Gardens 26-27.pdf" },
 ];
 
-const TIMELINE = [
+type Paper = {
+  label: string;
+  name: string;
+  date: string;
+  sources: string;
+};
+
+const CURRENT_PAPERS: Paper[] = [
   {
-    date: "20 Aug 2026",
-    label: "Current tenancy",
+    label: "Common Law Tenancy Agreement",
     name: "Tenancy Agreement for 32 Hamilton Gardens 26–27",
-    summary: "The current agreement for the 2026–27 tenancy.",
+    date: "20 Aug 2026",
     sources: "1 original file",
   },
+];
+
+const PAST_PAPERS: Paper[] = [
   {
-    date: "20 Oct 2023",
-    label: "Previous tenancy",
+    label: "Common Law Tenancy Agreement",
     name: "Tenancy agreement 32H",
-    summary: "The earlier tenancy, clearly marked as no longer current.",
+    date: "20 Oct 2023",
     sources: "1 original file",
   },
   {
-    date: "2024",
-    label: "Notice of rent change",
-    name: "Rent increase 2024",
-    summary: "Word and PDF versions recognised as the same notice.",
-    sources: "2 original files · Word + PDF",
+    label: "Check-in Report",
+    name: "Checkin HG",
+    date: "20 Oct 2023",
+    sources: "1 original file",
   },
   {
+    label: "Notice of Rent Change",
+    name: "rent increase HG 2024–2025",
     date: "20 Oct 2024",
-    label: "Notice of rent change",
-    name: "Rent increase 2024–2025",
-    summary: "The 2024–25 notice, with both source versions linked.",
     sources: "2 original files · Word + PDF",
   },
   {
+    label: "Notice of Rent Change",
+    name: "rent increase HG 2025–2026",
     date: "20 Oct 2025",
-    label: "Notice of rent change",
-    name: "Rent increase 2025–2026",
-    summary: "The following year’s notice, placed in sequence.",
     sources: "2 original files · Word + PDF",
   },
 ];
@@ -108,6 +113,75 @@ const STATUS = [
   "Ready to review each new Paper as it arrives",
 ];
 
+const OccupationCard = ({
+  title,
+  status,
+  tone,
+  papers,
+  activeStep,
+  arrival,
+}: {
+  title: string;
+  status: string;
+  tone: "current" | "past";
+  papers: Paper[];
+  activeStep: number;
+  arrival?: boolean;
+}) => {
+  const current = tone === "current";
+  return (
+    <div className={`rounded-xl border bg-background p-3 ${current ? "border-success-border/70" : "border-border/60"}`}>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-xs font-semibold text-foreground">{title}</p>
+        <span
+          className={`flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] ${
+            current ? "border-success-border bg-success-bg text-success" : "border-border bg-muted text-muted-foreground"
+          }`}
+        >
+          <span className={`h-1.5 w-1.5 rounded-full ${current ? "bg-success" : "bg-muted-foreground"}`} aria-hidden="true" />
+          {status}
+        </span>
+      </div>
+      <ol className="relative mt-2.5 space-y-1.5 before:absolute before:bottom-4 before:left-[11px] before:top-4 before:w-px before:bg-border">
+        {arrival && (
+          <li className="shared-care-arrival relative flex items-center gap-2.5 rounded-lg border border-success-border bg-success-bg/60 p-2">
+            <span className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-success ring-4 ring-background" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-success">Just added</p>
+              <p className="truncate text-[11px] font-semibold text-foreground">New rent notice</p>
+            </div>
+            <RefreshCw className="h-3 w-3 shrink-0 text-success" />
+          </li>
+        )}
+        {papers.map((paper, index) => (
+          <li
+            key={paper.name}
+            className="relative flex items-start gap-2.5 rounded-lg border border-border/50 bg-wash p-2 transition-transform duration-500"
+            style={{ transform: activeStep >= 1 ? "translateX(0)" : `translateX(${index % 2 ? 3 : -2}px)` }}
+          >
+            <span
+              className={`relative z-10 mt-1 h-2 w-2 shrink-0 rounded-full ring-4 ring-background ${current ? "bg-success" : "bg-muted-foreground/45"}`}
+              aria-hidden="true"
+            />
+            <div className="min-w-0 flex-1">
+              <span className="inline-block rounded-full bg-primary/10 px-1.5 py-0.5 text-[8px] font-semibold uppercase tracking-[0.1em] text-primary">
+                {paper.label}
+              </span>
+              <p className="mt-1 flex min-w-0 items-start gap-1.5 text-[11px] font-semibold text-foreground" title={paper.name}>
+                <FileText className="mt-0.5 h-3 w-3 shrink-0 text-primary" />
+                <span className="min-w-0 flex-1 break-words leading-snug lg:truncate">{paper.name}</span>
+              </p>
+              <p className="mt-0.5 text-[9px] text-muted-foreground">
+                {paper.date} · {paper.sources}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+};
+
 const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
   const investigating = activeStep === 2;
   const maintaining = activeStep === 3;
@@ -116,7 +190,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
     <div
       className="mt-8 rounded-3xl border border-border/70 bg-background p-4 shadow-lg sm:p-6 lg:p-8"
       role="group"
-      aria-label="Before and after: Hobson turns a poorly labelled shared directory into an organised occupational timeline with an AI summary"
+      aria-label="Before and after: Hobson turns a poorly labelled shared directory into two occupational timelines, current and no longer current, with an AI summary"
     >
       <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_130px_minmax(0,1fr)] lg:gap-3">
         <div className="overflow-hidden rounded-2xl border border-border/70 bg-wash">
@@ -202,38 +276,23 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Occupation history</p>
               <p className="text-[10px] text-muted-foreground">5 of 7 Papers shown</p>
             </div>
-            <ol className="relative space-y-2 before:absolute before:bottom-5 before:left-[15px] before:top-5 before:w-px before:bg-border">
-              {maintaining && (
-                <li className="shared-care-arrival relative flex items-center gap-3 rounded-lg border border-primary/25 bg-primary/5 p-2.5">
-                  <span className="relative z-10 h-2.5 w-2.5 shrink-0 rounded-full bg-primary ring-4 ring-background" />
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-medium text-primary">Just added</p>
-                    <p className="truncate text-xs font-semibold text-foreground">New rent notice</p>
-                  </div>
-                  <RefreshCw className="h-3.5 w-3.5 text-primary" />
-                </li>
-              )}
-              {TIMELINE.map((paper, index) => (
-                <li
-                  key={paper.name}
-                  className="relative flex items-start gap-3 rounded-lg border border-border/50 bg-wash p-2.5 transition-transform duration-500"
-                  style={{ transform: activeStep >= 1 ? "translateX(0)" : `translateX(${index % 2 ? 3 : -2}px)` }}
-                >
-                  <span className={`relative z-10 mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ring-background ${index === 0 ? "bg-primary" : "bg-primary/60"}`} aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <p className="text-[9px] font-semibold uppercase tracking-wider text-primary">{paper.label}</p>
-                      <span className="text-[9px] text-muted-foreground">{paper.date}</span>
-                    </div>
-                    <p className="mt-0.5 truncate text-xs font-semibold text-foreground" title={paper.name}>{paper.name}</p>
-                    <p className="mt-1 text-[10px] leading-snug text-muted-foreground">{paper.summary}</p>
-                    <p className="mt-1 flex items-center gap-1 text-[9px] text-muted-foreground">
-                      <Link2 className="h-2.5 w-2.5 text-primary/60" /> {paper.sources}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <div className="space-y-2.5">
+              <OccupationCard
+                title="Current occupancy"
+                status="Current"
+                tone="current"
+                papers={CURRENT_PAPERS}
+                activeStep={activeStep}
+                arrival={maintaining}
+              />
+              <OccupationCard
+                title="Earlier occupancy"
+                status="No longer current"
+                tone="past"
+                papers={PAST_PAPERS}
+                activeStep={activeStep}
+              />
+            </div>
 
             <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
               <div className="flex items-center gap-2">
@@ -266,7 +325,6 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
                 8 Papers read · 7 belong here · 1 flagged for another address · originals untouched
               </p>
             </div>
-            <div className="shared-care-scan pointer-events-none absolute inset-x-4 top-4 h-px bg-primary/30" aria-hidden="true" />
           </div>
         </div>
       </div>
