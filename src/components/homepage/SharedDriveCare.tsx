@@ -484,25 +484,6 @@ export const SharedDriveCare = () => {
             <p className="text-2xl sm:text-3xl font-bold tracking-tight max-w-3xl mx-auto" style={{ color: "var(--paper)" }}>
               Well-read, well-ordered papers are the foundation for everything I do next.
             </p>
-            <div
-              className="mx-auto mt-7 max-w-2xl border-t pt-5"
-              style={{ borderColor: "hsl(var(--inverse-muted) / 0.25)" }}
-            >
-              <p className="text-xs uppercase tracking-[0.18em]" style={{ color: "hsl(var(--inverse-muted))" }}>
-                From there, the work follows
-              </p>
-              <p className="mt-3 text-sm leading-relaxed sm:text-base" style={{ color: "var(--paper)" }}>
-                <span className="whitespace-nowrap">
-                  Watch your dates{" "}
-                  <span style={{ color: "var(--brass)" }} aria-hidden="true">·</span>
-                </span>{" "}
-                <span className="whitespace-nowrap">
-                  Prepare your renewals{" "}
-                  <span style={{ color: "var(--brass)" }} aria-hidden="true">·</span>
-                </span>{" "}
-                <span className="whitespace-nowrap">Keep your compliance in hand</span>
-              </p>
-            </div>
           </div>
         </div>
       </div>
