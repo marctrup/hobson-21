@@ -292,11 +292,7 @@ const JourneyVisual = () => {
               {DRIVE_FILES.map((file) => (
                 <li
                   key={file.name}
-                  className={`grid grid-cols-1 gap-1 rounded-md border px-2 py-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2 ${
-                    file.duplicate
-                      ? "border-primary/30 bg-primary/5 text-foreground"
-                      : "border-transparent bg-background/70 text-muted-foreground"
-                  }`}
+                  className="grid grid-cols-1 gap-1 rounded-md border border-transparent bg-background/70 px-2 py-1.5 text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2"
                 >
                   <span className="flex min-w-0 items-start gap-2">
                     <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
