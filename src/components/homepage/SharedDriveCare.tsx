@@ -332,11 +332,6 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
             </div>
 
             <MisplacedPaperCard
-              title="Inventory report · not added to 32 HG"
-              detail="Flat 2 Golders Green Road · occupant Paul Smith"
-              note="From 2nd December 2025 · original remains in your drive"
-            />
-            <MisplacedPaperCard
               title="Check-in Report · not added to 32 HG"
               detail="Checkin HG · 20 Oct 2023 · 1 original file"
               note="This document is for Flat 2 Nugent Terrace, occupant Paul Smith."
