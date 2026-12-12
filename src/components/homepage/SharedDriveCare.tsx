@@ -46,7 +46,11 @@ const STEPS = [
 ];
 
 const DRIVE_FILES = [
+  { name: "basaement pump comisioning _report.pdf" },
   { name: "Checkin.pdf" },
+  { name: "EnvelopePDF.aspx" },
+  { name: "Inspection - 109070.pdf" },
+  { name: "JobProforma - 109070.pdf" },
   { name: "rent increase 2024.docx", duplicate: true },
   { name: "rent increase 2024.pdf", duplicate: true },
   { name: "rent increase 2024-2025.docx", duplicate: true },
@@ -54,6 +58,7 @@ const DRIVE_FILES = [
   { name: "rent increase 2025-2026.docx", duplicate: true },
   { name: "rent increase HG 2025-2026.pdf", duplicate: true },
   { name: "Rent review .txt" },
+  { name: "SDAC2209A2 - 32 hamilton gardens quote.pdf" },
   { name: "Tenancy agreement 32H.pdf" },
   { name: "Tenancy Agreement for 32 Hamilton Gardens 26-27.pdf" },
 ];
@@ -236,7 +241,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               </span>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Before · your shared drive</p>
-                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 10 files</p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 15 files</p>
               </div>
             </div>
             <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-medium text-muted-foreground">
