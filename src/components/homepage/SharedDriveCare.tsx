@@ -443,22 +443,31 @@ export const SharedDriveCare = () => {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
-            <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map((step, index) => {
-                const Icon = step.icon;
-                const active = activeStep === index;
-                return (
-                  <li key={step.title} className="relative">
-                    <button
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setActiveStep(index)}
-                      className={`h-full w-full rounded-2xl border p-4 text-left transition-all duration-300 ${
-                        active
-                          ? "border-primary/25 bg-background shadow-md"
-                          : "border-transparent bg-transparent hover:border-border/60 hover:bg-background/60"
-                      }`}
-                    >
+            <div className="relative">
+              <ol className="grid grid-cols-1 gap-x-2 gap-y-6 sm:grid-cols-2 sm:gap-y-2 lg:grid-cols-4 lg:gap-x-14">
+                {STEPS.map((step, index) => {
+                  const Icon = step.icon;
+                  const active = activeStep === index;
+                  return (
+                    <li key={step.title} className="relative">
+                      {index < STEPS.length - 1 && (
+                        <>
+                          <span
+                            aria-hidden="true"
+                            className="shared-care-steps-flow-x absolute left-full top-1/2 hidden h-[2px] w-14 -translate-y-1/2 lg:block"
+                          />
+                          <span
+                            aria-hidden="true"
+                            className="shared-care-steps-flow-y absolute -bottom-[40px] left-[34px] top-[52px] w-[2px] sm:hidden"
+                          />
+                        </>
+                      )}
+                      <button
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => setActiveStep(index)}
+                        className="h-full w-full rounded-2xl border border-transparent p-4 text-left transition-colors duration-300 hover:bg-background/60"
+                      >
                       <span className="flex items-center gap-3">
                         <span
                           className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
@@ -476,7 +485,8 @@ export const SharedDriveCare = () => {
                   </li>
                 );
               })}
-            </ol>
+              </ol>
+            </div>
 
             <JourneyVisual activeStep={activeStep} />
           </div>

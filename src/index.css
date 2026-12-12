@@ -536,6 +536,22 @@ html { caret-color: var(--ink); }
 .shared-care-watch { animation: shared-care-watch 3.2s ease-out infinite; }
 @keyframes shared-care-arrival { from { transform: translateY(-8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .shared-care-arrival { animation: shared-care-arrival .5s ease-out both; }
+/* The four steps read as one continuing cycle: a dotted line marches between them. */
+@keyframes shared-care-steps-flow-x { to { background-position-x: 8px; } }
+@keyframes shared-care-steps-flow-y { to { background-position-y: 8px; } }
+.shared-care-steps-flow-x {
+  background-image: linear-gradient(90deg, hsl(var(--primary) / .4) 0 2px, transparent 2px 8px);
+  background-size: 8px 100%;
+  background-repeat: repeat-x;
+  animation: shared-care-steps-flow-x .8s linear infinite;
+}
+.shared-care-steps-flow-y {
+  background-image: linear-gradient(180deg, hsl(var(--primary) / .4) 0 2px, transparent 2px 8px);
+  background-size: 100% 8px;
+  background-repeat: repeat-y;
+  animation: shared-care-steps-flow-y .8s linear infinite;
+}
 @media (prefers-reduced-motion: reduce) {
-  .shared-care-flow, .shared-care-watch, .shared-care-arrival { animation: none; }
+  .shared-care-flow, .shared-care-watch, .shared-care-arrival,
+  .shared-care-steps-flow-x, .shared-care-steps-flow-y { animation: none; }
 }
