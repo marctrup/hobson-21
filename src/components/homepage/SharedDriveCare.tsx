@@ -424,7 +424,6 @@ export const SharedDriveCare = () => {
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
               <p>My first responsibility begins where your papers already are: years of property documents, inconsistent folder structures, duplicate files, misplaced agreements and missing Papers.</p>
               <p className="font-medium text-foreground">Connect me to your existing shared drive and let your AI co-worker get to work.</p>
-              <p>I read your property documents, understand how they relate to one another and continuously bring order to your property information.</p>
             </div>
           </div>
 
