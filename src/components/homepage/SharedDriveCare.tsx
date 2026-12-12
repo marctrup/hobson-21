@@ -417,10 +417,9 @@ export const SharedDriveCare = () => {
             <h2 id="shared-care-heading" className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Your shared drive.
             </h2>
-            <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              <p>My first responsibility begins where your papers already are: years of property documents, inconsistent folder structures, duplicate files, misplaced agreements and missing Papers.</p>
-              <p className="font-medium text-foreground">Connect me to your existing shared drive and let your AI co-worker get to work.</p>
-              <p className="font-medium text-foreground">The first read is the beginning, not the finish: from then on I keep looking after your papers as new ones arrive, so what you have stays understood and in order.</p>
+            <div className="mt-6 space-y-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              <p>Years of property documents, inconsistent folders, duplicates, misplaced agreements and missing Papers.</p>
+              <p className="font-medium text-foreground">Let me get to work on the drive you already use — and keep your papers read, understood and in order from then on.</p>
             </div>
           </div>
 
