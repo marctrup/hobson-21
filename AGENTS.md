@@ -1,6 +1,7 @@
 # Architecture rules
 
 - Colour roles live in global CSS and Tailwind aliases reference those tokens; legacy palette names remain compatible aliases so page colours cannot drift between shared controls and inline styles.
+- Homepage shared-drive decisions use independent per-file local acknowledgement state; they never mutate originals or the illustrative occupancy chains, so the public demonstration cannot imply real file operations.
 
 - Privileged Edge Functions must validate the caller's JWT in code and require the database-backed admin role; platform JWT checks are defence in depth.
 - Anonymous submissions must pass through validated, rate-limited Edge Functions; browsers never write sensitive tables directly.

@@ -63,6 +63,12 @@ const DRIVE_FILES = [
   { name: "Tenancy Agreement for 32 Hamilton Gardens 26-27.pdf" },
 ];
 
+const UNRELATED_FILES = [
+  "SDAC2209A2 - 32 hamilton gardens quote.pdf",
+  "EnvelopePDF.aspx",
+  "basaement pump comisioning _report.pdf",
+];
+
 type Paper = {
   label: string;
   name: string;
@@ -222,6 +228,33 @@ const MisplacedPaperCard = ({
   );
 };
 
+const UnrelatedPaperDecision = ({ name }: { name: string }) => {
+  const [decision, setDecision] = useState<"ignored" | "confirmed" | null>(null);
+
+  return (
+    <li className="rounded-lg border border-border/60 bg-background p-3" aria-label={name}>
+      <p className="break-words text-[11px] font-semibold leading-snug text-foreground">{name}</p>
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[10px] text-muted-foreground">Appears unrelated to this occupancy.</p>
+        {decision ? (
+          <p role="status" className="text-[10px] font-semibold text-foreground">
+            {decision === "ignored" ? "Ignored in this demonstration" : "Confirmed as unrelated in this demonstration"}
+          </p>
+        ) : (
+          <div className="flex gap-2">
+            <Button type="button" variant="outline" size="sm" className="h-7 px-2.5 text-[11px]" onClick={() => setDecision("ignored")}>
+              Ignore
+            </Button>
+            <Button type="button" variant="outline" size="sm" className="h-7 border-primary/25 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/15 hover:text-primary" onClick={() => setDecision("confirmed")}>
+              Confirm
+            </Button>
+          </div>
+        )}
+      </div>
+    </li>
+  );
+};
+
 const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
   const investigating = activeStep === 2;
   const maintaining = activeStep === 3;
@@ -337,6 +370,17 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               note="This document is for Flat 2 Nugent Terrace, occupant Paul Smith."
               move={{ label: "Move", noted: "Move noted · Flat 2 Nugent Terrace" }}
             />
+
+            <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
+              <div className="flex items-center gap-2">
+                <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
+                <p className="text-xs font-semibold text-foreground">Needs your decision · apparently unrelated Papers</p>
+              </div>
+              <ul className="mt-3 space-y-2">
+                {UNRELATED_FILES.map((name) => <UnrelatedPaperDecision key={name} name={name} />)}
+              </ul>
+              <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Confirm that a Paper is unrelated, or ignore the suggestion. Demonstration only — originals remain in your drive.</p>
+            </div>
 
             {investigating && (
               <div className="shared-care-arrival mt-3 flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-[11px] text-foreground">
