@@ -7,7 +7,6 @@ import {
   Check,
   Copy,
   Eye,
-  FileQuestion,
   FileText,
   FolderOpen,
   FolderSearch,
@@ -46,9 +45,7 @@ const STEPS = [
 ];
 
 const DRIVE_FILES = [
-  { name: "basaement pump comisioning _report.pdf" },
   { name: "Checkin.pdf" },
-  { name: "EnvelopePDF.aspx" },
   { name: "Inspection - 109070.pdf" },
   { name: "JobProforma - 109070.pdf" },
   { name: "rent increase 2024.docx", duplicate: true },
@@ -58,7 +55,6 @@ const DRIVE_FILES = [
   { name: "rent increase 2025-2026.docx", duplicate: true },
   { name: "rent increase HG 2025-2026.pdf", duplicate: true },
   { name: "Rent review .txt" },
-  { name: "SDAC2209A2 - 32 hamilton gardens quote.pdf" },
   { name: "Tenancy agreement 32H.pdf" },
   { name: "Tenancy Agreement for 32 Hamilton Gardens 26-27.pdf" },
 ];
@@ -201,7 +197,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               </span>
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">Before · your shared drive</p>
-                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 15 files</p>
+                <p className="mt-0.5 text-sm font-semibold text-foreground">32 HG · 12 files</p>
               </div>
             </div>
             <span className="flex items-center gap-1 whitespace-nowrap text-[10px] font-medium text-muted-foreground">
@@ -210,25 +206,25 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
           </div>
 
           <div className="px-3 pb-3 pt-2 font-mono text-[10px] sm:text-[11px]">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 border-b border-border/50 px-2 pb-2 text-[9px] uppercase tracking-wider text-muted-foreground">
+            <div className="grid grid-cols-1 gap-2 border-b border-border/50 px-2 pb-2 text-[9px] uppercase tracking-wider text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto]">
               <span>Name</span>
-              <span>To identify it</span>
+              <span className="hidden sm:block">To identify it</span>
             </div>
             <ul className="mt-1 space-y-1">
               {DRIVE_FILES.map((file) => (
                 <li
                   key={file.name}
-                  className={`grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 rounded-md border px-2 py-1.5 transition-colors duration-500 ${
+                  className={`grid grid-cols-1 gap-1 rounded-md border px-2 py-1.5 transition-colors duration-500 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2 ${
                     investigating && file.duplicate
                       ? "border-primary/30 bg-primary/5 text-foreground"
                       : "border-transparent bg-background/70 text-muted-foreground"
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2">
-                    <FileText className="h-3.5 w-3.5 shrink-0 text-muted-foreground" />
-                    <span className="truncate">{file.name}</span>
+                  <span className="flex min-w-0 items-start gap-2">
+                    <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
+                    <span className="min-w-0 flex-1 break-words leading-snug sm:truncate">{file.name}</span>
                   </span>
-                  <span className={`flex items-center gap-1 whitespace-nowrap font-sans text-[9px] ${file.duplicate ? "font-medium text-foreground" : "text-muted-foreground"}`}>
+                  <span className={`flex items-center gap-1 whitespace-nowrap font-sans text-[9px] sm:justify-self-end ${file.duplicate ? "font-medium text-foreground" : "text-muted-foreground"}`}>
                     <Eye className="h-3 w-3" /> {file.duplicate ? "Open & compare" : "Open"}
                   </span>
                 </li>
@@ -369,13 +365,6 @@ export const SharedDriveCare = () => {
             onFocus={() => setPaused(true)}
             onBlur={() => setPaused(false)}
           >
-            <div className="mb-5 flex items-center justify-between gap-4 px-1">
-              <p className="text-sm font-semibold text-foreground">From scattered Papers to shared understanding</p>
-              <span className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
-                <RefreshCw className="shared-care-cycle h-3.5 w-3.5 text-primary" /> A continuous cycle
-              </span>
-            </div>
-
             <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
               {STEPS.map((step, index) => {
                 const Icon = step.icon;
@@ -415,50 +404,6 @@ export const SharedDriveCare = () => {
             </ol>
 
             <JourneyVisual activeStep={activeStep} />
-          </div>
-
-          <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-            <article className="rounded-3xl border border-border/70 bg-background p-6 shadow-lg sm:p-8 lg:col-span-7">
-              <header className="flex items-center gap-3 border-b border-border/60 pb-5">
-                <img src={hobsonOwl} alt="" className="h-12 w-12 shrink-0 object-contain" />
-                <div>
-                  <h3 className="font-semibold text-foreground">Hobson</h3>
-                  <p className="mt-0.5 text-xs text-muted-foreground">Keeping an eye on your property information</p>
-                </div>
-              </header>
-              <div className="pt-5 text-sm leading-relaxed text-foreground sm:text-base">
-                <p>I've reviewed the Papers for your property and identified three matters that may require your attention.</p>
-                <ul className="mt-5 space-y-3">
-                  <li className="flex gap-3 rounded-xl bg-wash p-3.5">
-                    <FileQuestion className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>A lease refers to a Licence to Alter that I cannot locate.</span>
-                  </li>
-                  <li className="flex gap-3 rounded-xl bg-wash p-3.5">
-                    <FolderSearch className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>A Deed of Assignment appears to be filed under another property.</span>
-                  </li>
-                  <li className="flex gap-3 rounded-xl bg-wash p-3.5">
-                    <Copy className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                    <span>I've identified three copies of the same lease.</span>
-                  </li>
-                </ul>
-                <p className="mt-5 border-t border-border/60 pt-5 text-muted-foreground">
-                  Your occupational timelines are now organised and up to date. I'll continue reviewing new Papers as they are added.
-                </p>
-              </div>
-            </article>
-
-            <div className="flex flex-col justify-center rounded-3xl border border-border/60 bg-wash p-7 sm:p-9 lg:col-span-5">
-              <span className="mb-6 flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <RefreshCw className="h-5 w-5" />
-              </span>
-              <h3 className="text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-                Not another system to maintain. A co-worker that helps maintain it for you.
-              </h3>
-              <p className="mt-5 text-base leading-relaxed text-muted-foreground">
-                Your documents remain where they are. Hobson works alongside your existing systems, continuously understanding, connecting and maintaining your property information.
-              </p>
-            </div>
           </div>
         </div>
       </div>

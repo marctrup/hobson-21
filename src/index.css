@@ -536,8 +536,6 @@ html { caret-color: var(--ink); }
 .shared-care-watch { animation: shared-care-watch 3.2s ease-out infinite; }
 @keyframes shared-care-arrival { from { transform: translateY(-8px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
 .shared-care-arrival { animation: shared-care-arrival .5s ease-out both; }
-@keyframes shared-care-cycle { to { transform: rotate(360deg); } }
-.shared-care-cycle { animation: shared-care-cycle 14s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
-  .shared-care-flow, .shared-care-watch, .shared-care-arrival, .shared-care-cycle { animation: none; }
+  .shared-care-flow, .shared-care-watch, .shared-care-arrival { animation: none; }
 }
