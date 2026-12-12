@@ -22,26 +22,18 @@ const STEPS = [
   {
     title: "Connect",
     icon: Link2,
-    description:
-      "Hobson works with your existing shared drive. No document migration or folder restructuring required.",
   },
   {
     title: "Understand",
     icon: Network,
-    description:
-      "Hobson reads your Papers, identifies properties, establishes occupational relationships and builds document timelines.",
   },
   {
     title: "Investigate",
     icon: ScanSearch,
-    description:
-      "Hobson identifies duplicate documents, potentially misplaced Papers and referenced agreements that cannot be located.",
   },
   {
     title: "Maintain",
     icon: RefreshCw,
-    description:
-      "As new documents are added, Hobson reviews them, updates the property information and brings matters requiring attention to your team.",
   },
 ];
 
@@ -479,9 +471,6 @@ export const SharedDriveCare = () => {
                           <span className="mr-1.5 text-xs text-muted-foreground">{index + 1}</span>
                           {step.title}
                         </span>
-                      </span>
-                      <span className={`mt-3 text-xs leading-relaxed text-muted-foreground transition-opacity sm:block ${active ? "block opacity-100" : "hidden opacity-80"}`}>
-                        {step.description}
                       </span>
                     </button>
                   </li>
