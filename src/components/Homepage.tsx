@@ -18,6 +18,7 @@ import { AudienceStrip } from "@/components/homepage/AudienceStrip";
 import { TalkToYourPapers } from "@/components/homepage/TalkToYourPapers";
 import { TrustStrip } from "@/components/homepage/TrustStrip";
 import { TestimonialSection } from "@/components/homepage/TestimonialSection";
+import { SharedDriveCare } from "@/components/homepage/SharedDriveCare";
 
 
 
@@ -194,6 +195,9 @@ export const Homepage = () => {
               </div>
             </div>
           </section>
+
+          {/* Ongoing care for the shared drive, directly beneath the introduction */}
+          <SharedDriveCare />
 
           {/* Audience Strip */}
           <AudienceStrip />
