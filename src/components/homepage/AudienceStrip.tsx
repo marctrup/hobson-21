@@ -88,17 +88,6 @@ export const AudienceStrip = () => {
               );
             })}
           </div>
-
-          <div className="mt-10 sm:mt-14 max-w-3xl mx-auto text-center">
-            <span
-              aria-hidden="true"
-              className="mx-auto mb-4 block h-px w-12 bg-primary/50 sm:mb-5"
-            />
-            <p className="text-base sm:text-lg leading-relaxed font-normal tracking-tight text-muted-foreground max-w-2xl mx-auto">
-              If you have a filing&nbsp;cabinet of property-related papers, I'll read them all, lay them
-              out in a visual timeline, and set you up so you can talk to them from anywhere.
-            </p>
-          </div>
         </div>
       </div>
     </section>
