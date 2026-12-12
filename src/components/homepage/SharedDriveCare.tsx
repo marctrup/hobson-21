@@ -229,7 +229,13 @@ const MisplacedPaperCard = ({
 };
 
 const UnrelatedPaperDecision = ({ name }: { name: string }) => {
-  const [decision, setDecision] = useState<"ignored" | "confirmed" | null>(null);
+  const [decision, setDecision] = useState<"ignored" | "confirmed" | "moved" | null>(null);
+  const status =
+    decision === "ignored"
+      ? "Ignored in this demonstration"
+      : decision === "confirmed"
+        ? "Confirmed as unrelated in this demonstration"
+        : "Move noted in this demonstration · original remains in your drive";
 
   return (
     <li className="rounded-lg border border-border/60 bg-background p-3" aria-label={name}>
@@ -238,16 +244,28 @@ const UnrelatedPaperDecision = ({ name }: { name: string }) => {
         <p className="text-[10px] text-muted-foreground">Appears unrelated to this occupancy.</p>
         {decision ? (
           <p role="status" className="text-[10px] font-semibold text-foreground">
-            {decision === "ignored" ? "Ignored in this demonstration" : "Confirmed as unrelated in this demonstration"}
+            {status}
           </p>
         ) : (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Button type="button" variant="outline" size="sm" className="h-7 px-2.5 text-[11px]" onClick={() => setDecision("ignored")}>
               Ignore
             </Button>
             <Button type="button" variant="outline" size="sm" className="h-7 border-primary/25 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/15 hover:text-primary" onClick={() => setDecision("confirmed")}>
               Confirm
             </Button>
+            <span className="flex items-center gap-1.5">
+              <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground">optional</span>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="h-7 gap-1.5 border-border px-2.5 text-[11px] text-foreground hover:bg-muted"
+                onClick={() => setDecision("moved")}
+              >
+                <MoveRight className="h-3 w-3" /> Move
+              </Button>
+            </span>
           </div>
         )}
       </div>
@@ -379,7 +397,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               <ul className="mt-3 space-y-2">
                 {UNRELATED_FILES.map((name) => <UnrelatedPaperDecision key={name} name={name} />)}
               </ul>
-              <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Confirm that a Paper is unrelated, or ignore the suggestion. Demonstration only — originals remain in your drive.</p>
+              <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only — originals remain in your drive.</p>
             </div>
 
             {investigating && (
