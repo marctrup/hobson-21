@@ -55,11 +55,16 @@ describe("Homepage", () => {
     expect(quotes[1].className).toBe(quotes[2].className);
   });
 
-  it("places the remarks after the benefits and before the closing invitation", () => {
+  it("places the remarks after the benefits and before the footer", () => {
     const { container } = renderWithProviders(<Homepage />);
     const text = container.textContent ?? "";
     const practical = text.indexOf("It saves time.");
     expect(text.indexOf("Evidence you can trust")).toBeLessThan(practical);
-    expect(practical).toBeLessThan(text.indexOf("Unlimited capabilities."));
+    const footerContact = Array.from(container.querySelectorAll('a[href="/contact"]')).pop()!;
+    const remarks = container.querySelectorAll("blockquote");
+    const lastRemark = remarks[remarks.length - 1];
+    expect(
+      !!(footerContact.compareDocumentPosition(lastRemark) & Node.DOCUMENT_POSITION_PRECEDING),
+    ).toBe(true);
   });
 });
