@@ -181,12 +181,19 @@ export const Homepage = () => {
                     <span className="text-muted-foreground">Claude reads your documents.</span>{" "}
                     <span className="text-foreground">I understand your business.</span>
                   </p>
-                  <p
-                    className="text-sm sm:text-base lg:text-lg italic text-muted-foreground -mt-3 sm:-mt-2"
-                    style={serifStack}
-                  >
-                    Operators, occupiers and owners of real estate.
-                  </p>
+                  <div className="flex justify-center lg:justify-start pt-1 sm:pt-2">
+                    <p
+                      className="inline-flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 rounded-2xl sm:rounded-full border border-bone bg-paper px-4 sm:px-5 py-2.5 text-base sm:text-lg leading-snug text-ink shadow-sm"
+                      style={serifStack}
+                    >
+                      <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brass-text" aria-hidden="true" />
+                      <span>Operators<span className="sm:hidden">,</span></span>
+                      <span className="hidden text-brass-text sm:inline" aria-hidden="true">·</span>
+                      <span>Occupiers<span className="sm:hidden">,</span></span>
+                      <span className="hidden text-brass-text sm:inline" aria-hidden="true">·</span>
+                      <span>Owners of real estate</span>
+                    </p>
+                  </div>
                   
                   
                 </div>
