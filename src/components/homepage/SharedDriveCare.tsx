@@ -419,14 +419,14 @@ export const SharedDriveCare = () => {
             </h2>
             <div className="mt-6">
               <p className="mx-auto max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-                <span className="whitespace-nowrap">Years of documents</span>
-                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
-                <span className="whitespace-nowrap">inconsistent folders</span>
-                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
-                <span className="whitespace-nowrap">duplicates</span>
-                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
-                <span className="whitespace-nowrap">misplaced agreements</span>
-                <span className="mx-2 text-brass-text" aria-hidden="true">·</span>
+                <span className="whitespace-nowrap">Years of documents</span>{" "}
+                <span className="mx-1 text-brass-text" aria-hidden="true">·</span>{" "}
+                <span className="whitespace-nowrap">inconsistent folders</span>{" "}
+                <span className="mx-1 text-brass-text" aria-hidden="true">·</span>{" "}
+                <span className="whitespace-nowrap">duplicates</span>{" "}
+                <span className="mx-1 text-brass-text" aria-hidden="true">·</span>{" "}
+                <span className="whitespace-nowrap">misplaced agreements</span>{" "}
+                <span className="mx-1 text-brass-text" aria-hidden="true">·</span>{" "}
                 <span className="whitespace-nowrap">missing Papers</span>
               </p>
               <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-medium leading-snug text-foreground sm:text-xl">
