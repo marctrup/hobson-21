@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -11,6 +11,7 @@ import {
   FolderSearch,
   Link2,
   MoveRight,
+  ChevronDown,
   Network,
   RefreshCw,
   ScanSearch,
@@ -98,27 +99,19 @@ const PAST_PAPERS: Paper[] = [
   },
 ];
 
-const STATUS = [
-  "Connected — your originals stay where they are",
-  "Reading, relating and ordering your Papers",
-  "Three matters found for your attention",
-  "Ready to review each new Paper as it arrives",
-];
 
 const OccupationCard = ({
   title,
   status,
   tone,
   papers,
-  activeStep,
   arrival,
 }: {
   title: string;
   status: string;
   tone: "current" | "past";
   papers: Paper[];
-  activeStep: number;
-  arrival?: boolean;
+    arrival?: boolean;
 }) => {
   const current = tone === "current";
   return (
@@ -138,8 +131,7 @@ const OccupationCard = ({
         {papers.map((paper, index) => (
           <li
             key={paper.name}
-            className="relative flex items-start gap-2.5 rounded-lg border border-border/50 bg-wash p-2 transition-transform duration-500"
-            style={{ transform: activeStep >= 1 ? "translateX(0)" : `translateX(${index % 2 ? 3 : -2}px)` }}
+            className="relative flex items-start gap-2.5 rounded-lg border border-border/50 bg-wash p-2"
           >
             <span
               className={`relative z-10 mt-1 h-2 w-2 shrink-0 rounded-full ring-4 ring-background ${current ? "bg-success" : "bg-muted-foreground/45"}`}
@@ -160,7 +152,7 @@ const OccupationCard = ({
           </li>
         ))}
         {arrival && (
-          <li className="shared-care-arrival relative flex items-center gap-2.5 rounded-lg border border-success-border bg-success-bg/60 p-2">
+          <li className="relative flex items-center gap-2.5 rounded-lg border border-success-border bg-success-bg/60 p-2">
             <span className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-success ring-4 ring-background" aria-hidden="true" />
             <div className="min-w-0 flex-1">
               <p className="text-[9px] font-semibold uppercase tracking-wider text-success">Just added</p>
@@ -265,9 +257,8 @@ const UnrelatedPaperDecision = ({ name }: { name: string }) => {
   );
 };
 
-const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
-  const investigating = activeStep === 2;
-  const maintaining = activeStep === 3;
+const JourneyVisual = () => {
+  const [attentionOpen, setAttentionOpen] = useState(false);
 
   return (
     <div
@@ -301,8 +292,8 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               {DRIVE_FILES.map((file) => (
                 <li
                   key={file.name}
-                  className={`grid grid-cols-1 gap-1 rounded-md border px-2 py-1.5 transition-colors duration-500 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2 ${
-                    investigating && file.duplicate
+                  className={`grid grid-cols-1 gap-1 rounded-md border px-2 py-1.5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2 ${
+                    file.duplicate
                       ? "border-primary/30 bg-primary/5 text-foreground"
                       : "border-transparent bg-background/70 text-muted-foreground"
                   }`}
@@ -322,10 +313,9 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
 
         <div className="relative flex min-h-28 items-center justify-center gap-5 lg:min-h-0 lg:flex-col lg:gap-3">
           <svg className="absolute left-[12%] right-[12%] top-1/2 hidden h-8 -translate-y-1/2 text-primary/40 lg:block" viewBox="0 0 130 32" fill="none" aria-hidden="true">
-            <path d="M2 16H128" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 7" className="shared-care-flow" />
+            <path d="M2 16H128" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 7" />
           </svg>
           <div className="relative z-10 flex h-20 w-20 shrink-0 items-center justify-center rounded-full border border-primary/15 bg-background shadow-sm">
-            <span className="shared-care-watch absolute inset-0 rounded-full border border-primary/20" aria-hidden="true" />
             <img src={hobsonOwl} alt="" className="h-14 w-14 object-contain" />
           </div>
           <div className="relative z-10 max-w-40 lg:text-center">
@@ -335,7 +325,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
             </div>
             <ArrowRight className="mx-auto mb-2 hidden h-4 w-4 text-primary lg:block" />
             <p className="hidden text-xs font-semibold text-foreground lg:block">Hobson at work</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{STATUS[activeStep]}</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Reads, relates and orders every Paper — then keeps watch</p>
           </div>
         </div>
 
@@ -362,18 +352,35 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
                 status="Current"
                 tone="current"
                 papers={CURRENT_PAPERS}
-                activeStep={activeStep}
-                arrival={maintaining}
+                arrival
               />
               <OccupationCard
                 title="Earlier occupancy"
                 status="No longer current"
                 tone="past"
                 papers={PAST_PAPERS}
-                activeStep={activeStep}
               />
             </div>
 
+            <div className="mt-3 flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-[11px] text-foreground">
+              <Copy className="h-3.5 w-3.5 shrink-0 text-primary" />
+              <span><strong>Duplicates understood:</strong> six files matched to three rent notices.</span>
+            </div>
+
+            <div className="mt-3 rounded-xl border border-border/60 bg-wash">
+              <button
+                type="button"
+                aria-expanded={attentionOpen}
+                aria-controls="shared-care-attention"
+                onClick={() => setAttentionOpen((open) => !open)}
+                className="flex w-full items-center gap-2 rounded-xl px-3.5 py-3 text-left hover:bg-muted/60"
+              >
+                <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
+                <span className="flex-1 text-xs font-semibold text-foreground">Needs your attention</span>
+                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">4 Papers</span>
+                <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${attentionOpen ? "rotate-180" : ""}`} />
+              </button>
+              <div id="shared-care-attention" hidden={!attentionOpen} className="border-t border-border/60 px-3.5 pb-3.5">
             <MisplacedPaperCard
               title="Check-in Report · not added to 32 HG"
               detail="Checkin HG · 20 Oct 2023 · 1 original file"
@@ -392,13 +399,8 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only — originals remain in your drive.</p>
             </div>
 
-            {investigating && (
-              <div className="shared-care-arrival mt-3 flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-[11px] text-foreground">
-                <Copy className="h-3.5 w-3.5 shrink-0 text-primary" />
-                <span><strong>Duplicates understood:</strong> six files matched to three rent notices.</span>
               </div>
-            )}
-
+            </div>
           </div>
         </div>
       </div>
@@ -407,16 +409,6 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
 };
 
 export const SharedDriveCare = () => {
-  const [activeStep, setActiveStep] = useState(0);
-  const [paused, setPaused] = useState(false);
-
-  useEffect(() => {
-    if (paused || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setInterval(() => {
-      setActiveStep((current) => (current + 1) % STEPS.length);
-    }, 5200);
-    return () => window.clearInterval(timer);
-  }, [paused]);
 
   return (
     <section className="overflow-hidden border-b border-border/60 bg-background py-16 sm:py-20 md:py-24" aria-labelledby="shared-care-heading">
@@ -438,16 +430,11 @@ export const SharedDriveCare = () => {
 
           <div
             className="mt-12 rounded-[2rem] border border-border/60 bg-wash p-4 sm:p-6 md:mt-16 lg:p-8"
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={() => setPaused(false)}
           >
             <div className="relative">
               <ol className="grid grid-cols-1 gap-x-2 gap-y-6 sm:grid-cols-2 sm:gap-y-2 lg:grid-cols-4 lg:gap-x-14">
                 {STEPS.map((step, index) => {
                   const Icon = step.icon;
-                  const active = activeStep === index;
                   return (
                     <li key={step.title} className="relative">
                       {index < STEPS.length - 1 && (
@@ -462,17 +449,10 @@ export const SharedDriveCare = () => {
                           />
                         </>
                       )}
-                      <button
-                        type="button"
-                        aria-pressed={active}
-                        onClick={() => setActiveStep(index)}
-                        className="h-full w-full rounded-2xl border border-transparent p-4 text-left transition-colors duration-300 hover:bg-background/60"
-                      >
+                      <div className="h-full w-full p-4">
                       <span className="flex items-center gap-3">
                         <span
-                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors ${
-                            active ? "bg-primary text-primary-foreground" : "bg-primary/10 text-primary"
-                          }`}
+                          className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors bg-primary text-primary-foreground`}
                         >
                           <Icon className="h-4 w-4" />
                         </span>
@@ -481,14 +461,14 @@ export const SharedDriveCare = () => {
                           {step.title}
                         </span>
                       </span>
-                    </button>
+                    </div>
                   </li>
                 );
               })}
               </ol>
             </div>
 
-            <JourneyVisual activeStep={activeStep} />
+            <JourneyVisual />
           </div>
 
           {/* The start, not the end */}

@@ -21,6 +21,7 @@ describe("Shared-drive illustrative file decisions", () => {
     for (const action of Object.keys(outcomes)) {
       it(`${action} records only the decision for ${name}`, () => {
         render(<SharedDriveCare />);
+        fireEvent.click(screen.getByRole("button", { name: /Needs your attention/ }));
         const row = within(screen.getByRole("listitem", { name }));
         fireEvent.click(row.getByRole("button", { name: action }));
         expect(row.getByRole("status")).toHaveTextContent(outcomes[action]);
