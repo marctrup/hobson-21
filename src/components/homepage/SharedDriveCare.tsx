@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowDown,
   ArrowRight,
-  BookOpen,
   Building2,
   Check,
   Copy,
@@ -11,10 +10,12 @@ import {
   FolderOpen,
   FolderSearch,
   Link2,
+  MoveRight,
   Network,
   RefreshCw,
   ScanSearch,
 } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import hobsonOwl from "@/assets/owl-mascot.png";
 
 const STEPS = [
@@ -79,12 +80,6 @@ const PAST_PAPERS: Paper[] = [
   {
     label: "Common Law Tenancy Agreement",
     name: "Tenancy agreement 32H",
-    date: "20 Oct 2023",
-    sources: "1 original file",
-  },
-  {
-    label: "Check-in Report",
-    name: "Checkin HG",
     date: "20 Oct 2023",
     sources: "1 original file",
   },
@@ -178,6 +173,52 @@ const OccupationCard = ({
   );
 };
 
+const MisplacedPaperCard = ({
+  title,
+  detail,
+  note,
+  move,
+}: {
+  title: string;
+  detail: string;
+  note: string;
+  move?: { label: string; noted: string };
+}) => {
+  const [moved, setMoved] = useState(false);
+
+  return (
+    <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
+      <div className="flex items-center gap-2">
+        <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
+        <p className="text-xs font-semibold text-foreground">Needs your decision · misplaced Paper</p>
+      </div>
+      <p className="mt-2 text-xs font-semibold text-foreground">{title}</p>
+      <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{detail}</p>
+      <p className="mt-2 text-[11px] leading-relaxed text-foreground">{note}</p>
+      {move && (
+        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+          {moved ? (
+            <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-success-border bg-success-bg px-2.5 py-1 text-[10px] font-semibold text-success">
+              <Check className="h-3 w-3" /> {move.noted}
+            </span>
+          ) : (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="h-7 gap-1.5 rounded-md border-primary/25 bg-primary/10 px-2.5 text-[11px] font-semibold text-primary hover:bg-primary/15 hover:text-primary"
+              onClick={() => setMoved(true)}
+            >
+              <MoveRight className="h-3 w-3" /> {move.label}
+            </Button>
+          )}
+          <span className="text-[10px] text-muted-foreground">Original remains in your drive.</span>
+        </div>
+      )}
+    </div>
+  );
+};
+
 const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
   const investigating = activeStep === 2;
   const maintaining = activeStep === 3;
@@ -186,7 +227,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
     <div
       className="mt-8 rounded-3xl border border-border/70 bg-background p-4 shadow-lg sm:p-6 lg:p-8"
       role="group"
-      aria-label="Before and after: Hobson turns a poorly labelled shared directory into two occupational timelines, current and no longer current, with an AI summary"
+      aria-label="Before and after: Hobson turns a poorly labelled shared directory into two occupational timelines, current and no longer current, with misplaced Papers flagged for your decision"
     >
       <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_130px_minmax(0,1fr)] lg:gap-3">
         <div className="overflow-hidden rounded-2xl border border-border/70 bg-wash">
@@ -270,7 +311,7 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
           <div className="relative p-3.5">
             <div className="mb-2.5 flex items-center justify-between gap-3 px-1">
               <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Occupation history</p>
-              <p className="text-[10px] text-muted-foreground">5 of 7 Papers shown</p>
+              <p className="text-[10px] text-muted-foreground">4 of 7 Papers shown</p>
             </div>
             <div className="space-y-2.5">
               <OccupationCard
@@ -290,17 +331,17 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               />
             </div>
 
-            <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
-              <div className="flex items-center gap-2">
-                <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
-                <p className="text-xs font-semibold text-foreground">Needs your decision · misplaced Paper</p>
-              </div>
-              <p className="mt-2 text-xs font-semibold text-foreground">Inventory report · not added to 32 HG</p>
-              <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">
-                Flat 2 Golders Green Road · occupant Paul Smith<br />
-                From 2nd December 2025 · original remains in your drive
-              </p>
-            </div>
+            <MisplacedPaperCard
+              title="Inventory report · not added to 32 HG"
+              detail="Flat 2 Golders Green Road · occupant Paul Smith"
+              note="From 2nd December 2025 · original remains in your drive"
+            />
+            <MisplacedPaperCard
+              title="Check-in Report · not added to 32 HG"
+              detail="Checkin HG · 20 Oct 2023 · 1 original file"
+              note="This document is for Flat 2 Nugent Terrace, occupant Paul Smith."
+              move={{ label: "Move", noted: "Move noted · Flat 2 Nugent Terrace" }}
+            />
 
             {investigating && (
               <div className="shared-care-arrival mt-3 flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-[11px] text-foreground">
@@ -309,18 +350,6 @@ const JourneyVisual = ({ activeStep }: { activeStep: number }) => {
               </div>
             )}
 
-            <div className="mt-3 rounded-xl border border-primary/20 bg-primary/5 p-3.5">
-              <div className="flex items-center gap-2">
-                <BookOpen className="h-4 w-4 shrink-0 text-primary" />
-                <p className="text-xs font-semibold text-foreground">AI summary · In brief</p>
-              </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-foreground">
-                I’ve removed duplicates from your organised view and noticed that the inventory report does not belong in this folder. It is for Flat 2 Golders Green Road, for occupant Paul Smith from 2nd December 2025.
-              </p>
-              <p className="mt-2.5 border-t border-primary/15 pt-2 text-[9px] font-medium text-muted-foreground">
-                8 Papers read · 7 belong here · 1 flagged for another address · originals untouched
-              </p>
-            </div>
           </div>
         </div>
       </div>
