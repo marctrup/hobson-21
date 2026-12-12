@@ -1,5 +1,9 @@
 # Roadmap
 
+## Homepage — shared-drive before and after
+- [x] Show the supplied 32 HG directory as fifteen poorly labelled files, including six rent-notice duplicates requiring opening and comparison, then eight Papers read: seven on 32 HG’s timeline and one misplaced report flagged separately.
+- [x] Add the supplied AI finding: duplicates removed from the organised view only, and an inventory report belonging to Flat 2 Golders Green Road for occupant Paul Smith from 2nd December 2025 kept out of 32 HG for the user’s decision.
+
 ## First case study — new lettings
 - [x] Build the supplied anonymous commercial-property story as a visual article, with estimated savings, connected before/after workflows, separate human approvals and no implied direct QUBE integration; desktop and phone verified without errors or overflow, and six public-route checks pass.
 - [ ] Refresh crawler copies and publish when Marc asks.
