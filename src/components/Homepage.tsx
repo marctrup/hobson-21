@@ -17,6 +17,7 @@ import { PilotApplicationForm } from "@/components/homepage/PilotApplicationForm
 import { AudienceStrip } from "@/components/homepage/AudienceStrip";
 import { TrustStrip } from "@/components/homepage/TrustStrip";
 import { TestimonialSection } from "@/components/homepage/TestimonialSection";
+import { ClosingInvite } from "@/components/homepage/ClosingInvite";
 import { SharedDriveCare } from "@/components/homepage/SharedDriveCare";
 
 
@@ -195,14 +196,17 @@ export const Homepage = () => {
             </div>
           </section>
 
-          {/* Ongoing care for the shared drive, directly beneath the introduction */}
-          <SharedDriveCare />
-
-          {/* Audience Strip */}
+          {/* Who I work for: visitors place themselves before the longer demonstration */}
           <AudienceStrip />
+
+          {/* Ongoing care for the shared drive */}
+          <SharedDriveCare />
 
           {/* Remarks from visitors, above the assistant section */}
           <TestimonialSection />
+
+          {/* Short closing invitation */}
+          <ClosingInvite />
 
           {/* Trust Strip */}
           <TrustStrip />

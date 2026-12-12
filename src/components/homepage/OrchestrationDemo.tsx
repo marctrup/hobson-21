@@ -52,8 +52,9 @@ export const OrchestrationDemo: React.FC = () => {
     stickToBottomRef.current = distanceFromBottom < 48;
   };
 
-  const [introPhase, setIntroPhase] = useState(0);
-  const [introProactiveIdx, setIntroProactiveIdx] = useState(0);
+  const [introPhase, setIntroPhase] = useState(1);
+  // Opens with Hobson's first message already written so the box never looks empty
+  const [introProactiveIdx, setIntroProactiveIdx] = useState(HOBSON_PROACTIVE.length);
   const [introUserIdx, setIntroUserIdx] = useState(0);
   const [introHobsonIdx, setIntroHobsonIdx] = useState(0);
 
@@ -170,7 +171,7 @@ export const OrchestrationDemo: React.FC = () => {
           <img src={hobsonOwl} alt="Hobson" className="w-10 h-10 object-contain" />
           <div className="rounded-2xl rounded-tl-sm px-4 py-3 text-sm max-w-[85%]" style={{ background: 'var(--bone-wash)', color: 'var(--ink)', border: '1px solid var(--bone)' }}>
             {HOBSON_PROACTIVE.slice(0, introProactiveIdx)}
-            {introPhase === 1 && <span className="animate-pulse">|</span>}
+            {introPhase === 1 && introProactiveIdx < HOBSON_PROACTIVE.length && <span className="animate-pulse">|</span>}
           </div>
         </div>
 
