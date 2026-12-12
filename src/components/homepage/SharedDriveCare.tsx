@@ -424,15 +424,15 @@ export const SharedDriveCare = () => {
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="mb-4 inline-block text-xs font-semibold uppercase tracking-[0.2em] text-charcoal">
-              Ongoing responsibility
+              First day on the job
             </span>
             <h2 id="shared-care-heading" className="text-balance text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
               Your shared drive. Now with someone looking after it.
             </h2>
             <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              <p>Years of property documents, inconsistent folder structures, duplicate files, misplaced agreements and missing Papers.</p>
-              <p className="font-medium text-foreground">Connect Hobson to your existing shared drive and let your AI co-worker get to work.</p>
-              <p>Hobson reads your property documents, understands how they relate to one another and continuously brings order to your property information.</p>
+              <p>My first responsibility begins where your papers already are: years of property documents, inconsistent folder structures, duplicate files, misplaced agreements and missing Papers.</p>
+              <p className="font-medium text-foreground">Connect me to your existing shared drive and let your AI co-worker get to work.</p>
+              <p>I read your property documents, understand how they relate to one another and continuously bring order to your property information.</p>
             </div>
           </div>
 
