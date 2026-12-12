@@ -15,7 +15,6 @@ import { HomepageFooter } from "@/components/homepage/HomepageFooter";
 import { PilotApplicationForm } from "@/components/homepage/PilotApplicationForm";
 
 import { AudienceStrip } from "@/components/homepage/AudienceStrip";
-import { TalkToYourPapers } from "@/components/homepage/TalkToYourPapers";
 import { TrustStrip } from "@/components/homepage/TrustStrip";
 import { TestimonialSection } from "@/components/homepage/TestimonialSection";
 import { SharedDriveCare } from "@/components/homepage/SharedDriveCare";
@@ -204,9 +203,6 @@ export const Homepage = () => {
 
           {/* Remarks from visitors, above the assistant section */}
           <TestimonialSection />
-
-          {/* Talk to your papers */}
-          <TalkToYourPapers />
 
           {/* Trust Strip */}
           <TrustStrip />
