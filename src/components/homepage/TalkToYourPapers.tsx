@@ -296,16 +296,6 @@ export const TalkToYourPapers = () => {
             </div>
           </div>
 
-          {/* Foundation */}
-          <div className="mt-14 rounded-3xl p-8 sm:p-10 text-center" style={{ background: "var(--ink)" }}>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: "var(--bone)" }}>The start, not the end</p>
-            <p className="text-2xl sm:text-3xl font-bold tracking-tight max-w-3xl mx-auto" style={{ color: "var(--paper)" }}>
-              Well-read, well-ordered papers are the foundation for everything I do next.
-            </p>
-            <p className="mt-4 text-base max-w-2xl mx-auto leading-relaxed" style={{ color: "hsl(var(--inverse-muted))" }}>
-              Once I truly know what your papers say, I can watch your dates, prepare your renewals and keep your compliance in hand — always from the source.
-            </p>
-          </div>
         </div>
       </div>
     </section>
