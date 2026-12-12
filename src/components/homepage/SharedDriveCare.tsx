@@ -134,16 +134,6 @@ const OccupationCard = ({
         </span>
       </div>
       <ol className="relative mt-2.5 space-y-1.5 before:absolute before:bottom-4 before:left-[11px] before:top-4 before:w-px before:bg-border">
-        {arrival && (
-          <li className="shared-care-arrival relative flex items-center gap-2.5 rounded-lg border border-success-border bg-success-bg/60 p-2">
-            <span className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-success ring-4 ring-background" aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <p className="text-[9px] font-semibold uppercase tracking-wider text-success">Just added</p>
-              <p className="truncate text-[11px] font-semibold text-foreground">New rent notice</p>
-            </div>
-            <RefreshCw className="h-3 w-3 shrink-0 text-success" />
-          </li>
-        )}
         {papers.map((paper, index) => (
           <li
             key={paper.name}
@@ -168,6 +158,16 @@ const OccupationCard = ({
             </div>
           </li>
         ))}
+        {arrival && (
+          <li className="shared-care-arrival relative flex items-center gap-2.5 rounded-lg border border-success-border bg-success-bg/60 p-2">
+            <span className="relative z-10 h-2 w-2 shrink-0 rounded-full bg-success ring-4 ring-background" aria-hidden="true" />
+            <div className="min-w-0 flex-1">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-success">Just added</p>
+              <p className="truncate text-[11px] font-semibold text-foreground">New rent notice</p>
+            </div>
+            <RefreshCw className="h-3 w-3 shrink-0 text-success" />
+          </li>
+        )}
       </ol>
     </div>
   );
