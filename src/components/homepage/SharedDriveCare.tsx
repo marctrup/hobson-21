@@ -131,7 +131,7 @@ const OccupationCard = ({
         {papers.map((paper, index) => (
           <li
             key={paper.name}
-            className="relative flex items-start gap-2.5 rounded-lg border border-border/50 bg-wash p-2"
+            className="relative flex items-start gap-2.5 rounded-lg border border-border/50 bg-background p-2"
           >
             <span
               className={`relative z-10 mt-1 h-2 w-2 shrink-0 rounded-full ring-4 ring-background ${current ? "bg-success" : "bg-muted-foreground/45"}`}
@@ -180,7 +180,7 @@ const MisplacedPaperCard = ({
   const [moved, setMoved] = useState(false);
 
   return (
-    <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
+    <div className="mt-3 rounded-xl border border-border/60 bg-background p-3.5">
       <div className="flex items-center gap-2">
         <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
         <p className="text-xs font-semibold text-foreground">Needs your decision · misplaced Paper</p>
@@ -267,7 +267,7 @@ const JourneyVisual = () => {
       aria-label="Before and after: Hobson turns a poorly labelled shared directory into two occupational timelines, current and no longer current, with misplaced Papers flagged for your decision"
     >
       <div className="grid items-stretch gap-5 lg:grid-cols-[minmax(0,1fr)_130px_minmax(0,1fr)] lg:gap-3">
-        <div className="overflow-hidden rounded-2xl border border-border/70 bg-wash">
+        <div className="overflow-hidden rounded-2xl border border-border/70 bg-background">
           <div className="flex flex-col gap-2 border-b border-border/60 bg-background px-4 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
@@ -367,7 +367,7 @@ const JourneyVisual = () => {
               <span><strong>Duplicates understood:</strong> six files matched to three rent notices.</span>
             </div>
 
-            <div className="mt-3 rounded-xl border border-border/60 bg-wash">
+            <div className="mt-3 rounded-xl border border-border/60 bg-background">
               <button
                 type="button"
                 aria-expanded={attentionOpen}
@@ -388,7 +388,7 @@ const JourneyVisual = () => {
               move={{ label: "Move", noted: "Move noted · Flat 2 Nugent Terrace" }}
             />
 
-            <div className="mt-3 rounded-xl border border-border/60 bg-wash p-3.5">
+            <div className="mt-3 rounded-xl border border-border/60 bg-background p-3.5">
               <div className="flex items-center gap-2">
                 <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
                 <p className="text-xs font-semibold text-foreground">Needs your decision · apparently unrelated Papers</p>
@@ -411,7 +411,7 @@ const JourneyVisual = () => {
 export const SharedDriveCare = () => {
 
   return (
-    <section className="overflow-hidden border-b border-border/60 bg-background py-16 sm:py-20 md:py-24" aria-labelledby="shared-care-heading">
+    <section className="overflow-hidden border-b border-border/60 bg-wash py-16 sm:py-20 md:py-24" aria-labelledby="shared-care-heading">
       <div className="container mx-auto px-4">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
@@ -429,7 +429,7 @@ export const SharedDriveCare = () => {
           </div>
 
           <div
-            className="mt-12 rounded-[2rem] border border-border/60 bg-wash p-4 sm:p-6 md:mt-16 lg:p-8"
+            className="mt-12 rounded-[2rem] border border-border/60 bg-background p-4 sm:p-6 md:mt-16 lg:p-8"
           >
             <div className="relative">
               <ol className="grid grid-cols-1 gap-x-2 gap-y-6 sm:grid-cols-2 sm:gap-y-2 lg:grid-cols-4 lg:gap-x-14">
