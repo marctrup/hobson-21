@@ -485,7 +485,10 @@ export const SharedDriveCare = () => {
               Well-read, well-ordered papers are the foundation for the work that follows.
             </p>
             <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "hsl(var(--inverse-muted))" }}>
-              Renewals, dates and compliance all begin from here.
+              My responsibilities can grow with the work you need me to do.
+            </p>
+            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed" style={{ color: "hsl(var(--inverse-muted))" }}>
+              Customers can extend Hobson’s responsibilities by purchasing additional skills from a growing library of reusable property workflows, including lease termination, yielding up, key date management, rent reviews and compliance management.
             </p>
           </div>
         </div>
