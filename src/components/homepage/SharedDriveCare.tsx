@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Building2,
   Check,
-  Copy,
   FileText,
   FolderOpen,
   FolderSearch,
@@ -351,11 +350,6 @@ const JourneyVisual = () => {
                 tone="past"
                 papers={PAST_PAPERS}
               />
-            </div>
-
-            <div className="mt-3 flex items-center gap-2 rounded-lg border border-primary/25 bg-primary/5 px-3 py-2 text-[11px] text-foreground">
-              <Copy className="h-3.5 w-3.5 shrink-0 text-primary" />
-              <span><strong>Duplicates understood:</strong> six files matched to three rent notices.</span>
             </div>
 
             <div className="mt-3 rounded-xl border border-border/60 bg-background">
