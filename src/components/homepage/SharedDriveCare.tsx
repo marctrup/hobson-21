@@ -488,7 +488,7 @@ export const SharedDriveCare = () => {
               My responsibilities can grow with the work you need me to do.
             </p>
             <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed" style={{ color: "hsl(var(--inverse-muted))" }}>
-              Customers can extend Hobson’s responsibilities with additional skills from a growing library of reusable property workflows, including lease termination, yielding up, key date management, rent reviews and compliance management.
+              Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including lease termination, yielding up, key date management, rent reviews and compliance management.
             </p>
           </div>
         </div>
