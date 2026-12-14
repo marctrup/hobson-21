@@ -5,7 +5,6 @@ import {
   Building2,
   Check,
   Copy,
-  Eye,
   FileText,
   FolderOpen,
   FolderSearch,
@@ -284,22 +283,18 @@ const JourneyVisual = () => {
           </div>
 
           <div className="px-3 pb-3 pt-2 font-mono text-[10px] sm:text-[11px]">
-            <div className="grid grid-cols-1 gap-2 border-b border-border/50 px-2 pb-2 text-[9px] uppercase tracking-wider text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="border-b border-border/50 px-2 pb-2 text-[9px] uppercase tracking-wider text-muted-foreground">
               <span>Name</span>
-              <span className="hidden sm:block">To identify it</span>
             </div>
             <ul className="mt-1 space-y-1">
               {DRIVE_FILES.map((file) => (
                 <li
                   key={file.name}
-                  className="grid grid-cols-1 gap-1 rounded-md border border-transparent bg-background/70 px-2 py-1.5 text-muted-foreground sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-2"
+                  className="rounded-md border border-transparent bg-background/70 px-2 py-1.5 text-muted-foreground"
                 >
                   <span className="flex min-w-0 items-start gap-2">
                     <FileText className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground" />
                     <span className="min-w-0 flex-1 break-words leading-snug sm:truncate">{file.name}</span>
-                  </span>
-                  <span className={`flex items-center gap-1 whitespace-nowrap font-sans text-[9px] sm:justify-self-end ${file.duplicate ? "font-medium text-foreground" : "text-muted-foreground"}`}>
-                    <Eye className="h-3 w-3" /> {file.duplicate ? "Open & compare" : "Open"}
                   </span>
                 </li>
               ))}
