@@ -419,7 +419,7 @@ export const SharedDriveCare = () => {
                 <span className="whitespace-nowrap">missing Papers</span>
               </p>
               <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-medium leading-snug text-foreground sm:text-xl">
-                Let me get to work on the shared drive you already use — reading your papers, connecting them into clear timelines, flagging what is missing or misfiled, and keeping everything in order from then on.
+                Let me get to work on the shared drive you already use — reading your papers, connecting them into visually appealing timelines, keeping everything in order from then on.
               </p>
             </div>
           </div>
