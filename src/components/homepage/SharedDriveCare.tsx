@@ -54,10 +54,48 @@ const DRIVE_FILES = [
   { name: "Tenancy Agreement for 32 Hamilton Gardens 26-27.pdf" },
 ];
 
-const UNRELATED_FILES = [
-  "SDAC2209A2 - 32 hamilton gardens quote.pdf",
-  "EnvelopePDF.aspx",
-  "basaement pump comisioning _report.pdf",
+type AttentionPaper = {
+  name: string;
+  meta: string;
+  warning: string;
+  note: string;
+  kind: "misplaced" | "unrelated";
+  movedNote: string;
+};
+
+const ATTENTION_PAPERS: AttentionPaper[] = [
+  {
+    name: "Checkin.pdf",
+    meta: "20 Oct 2023 · 1 original file",
+    warning: "Belongs to another address",
+    note: "This document is for Flat 2 Nugent Terrace, occupant Paul Smith.",
+    kind: "misplaced",
+    movedNote: "Move noted · Flat 2 Nugent Terrace",
+  },
+  {
+    name: "SDAC2209A2 - 32 hamilton gardens quote.pdf",
+    meta: "Quotation",
+    warning: "Couldn't tell which lease",
+    note: "A quotation for work at 32 Hamilton Gardens. I couldn't connect it to any tenancy here.",
+    kind: "unrelated",
+    movedNote: "Move noted in this demonstration · original remains in your drive",
+  },
+  {
+    name: "EnvelopePDF.aspx",
+    meta: "Email envelope",
+    warning: "Couldn't tell which lease",
+    note: "An email envelope with no occupancy details. I couldn't connect it to any tenancy here.",
+    kind: "unrelated",
+    movedNote: "Move noted in this demonstration · original remains in your drive",
+  },
+  {
+    name: "basaement pump comisioning _report.pdf",
+    meta: "Commissioning report",
+    warning: "Couldn't tell which lease",
+    note: "A commissioning report for plant. I couldn't connect it to any tenancy here.",
+    kind: "unrelated",
+    movedNote: "Move noted in this demonstration · original remains in your drive",
+  },
 ];
 
 type Paper = {
@@ -164,92 +202,94 @@ const OccupationCard = ({
   );
 };
 
-const MisplacedPaperCard = ({
-  title,
-  detail,
-  note,
-  move,
-}: {
-  title: string;
-  detail: string;
-  note: string;
-  move?: { label: string; noted: string };
-}) => {
-  const [moved, setMoved] = useState(false);
-
-  return (
-    <div className="mt-3 rounded-xl border border-border/60 bg-background p-3.5">
-      <div className="flex items-center gap-2">
-        <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
-        <p className="text-xs font-semibold text-foreground">Needs your decision · misplaced Paper</p>
-      </div>
-      <p className="mt-2 text-xs font-semibold text-foreground">{title}</p>
-      <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">{detail}</p>
-      <p className="mt-2 text-[11px] leading-relaxed text-foreground">{note}</p>
-      {move && (
-        <div className="mt-2.5 flex flex-wrap items-center gap-2">
-          {moved ? (
-            <span className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-success-border bg-success-bg px-2.5 py-1 text-[10px] font-semibold text-success">
-              <Check className="h-3 w-3" /> {move.noted}
-            </span>
-          ) : (
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              className="h-7 gap-1.5 rounded-md border-primary/25 bg-primary/10 px-2.5 text-[11px] font-semibold text-primary hover:bg-primary/15 hover:text-primary"
-              onClick={() => setMoved(true)}
-            >
-              <MoveRight className="h-3 w-3" /> {move.label}
-            </Button>
-          )}
-          <span className="text-[10px] text-muted-foreground">Original remains in your drive.</span>
-        </div>
-      )}
-    </div>
-  );
-};
-
-const UnrelatedPaperDecision = ({ name }: { name: string }) => {
+const AttentionPaperCard = ({ paper }: { paper: AttentionPaper }) => {
   const [decision, setDecision] = useState<"ignored" | "confirmed" | "moved" | null>(null);
   const status =
     decision === "ignored"
       ? "Ignored in this demonstration"
       : decision === "confirmed"
         ? "Confirmed as unrelated in this demonstration"
-        : "Move noted in this demonstration · original remains in your drive";
+        : paper.movedNote;
 
   return (
-    <li className="rounded-lg border border-border/60 bg-background p-3" aria-label={name}>
-      <p className="break-words text-[11px] font-semibold leading-snug text-foreground">{name}</p>
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[10px] text-muted-foreground">Appears unrelated to this occupancy.</p>
-        {decision ? (
-          <p role="status" className="text-[10px] font-semibold text-foreground">
-            {status}
+    <li className="rounded-xl border border-border/60 bg-background p-3" aria-label={paper.name}>
+      <div className="flex items-start gap-2.5">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+          <FileText className="h-4 w-4" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-[11px] font-semibold uppercase leading-snug tracking-[0.05em] text-warning">
+            {paper.name}
           </p>
-        ) : (
-          <div className="flex flex-wrap items-center gap-2">
-            <Button type="button" variant="outline" size="sm" className="h-7 px-2.5 text-[11px]" onClick={() => setDecision("ignored")}>
-              Ignore
-            </Button>
-            <Button type="button" variant="outline" size="sm" className="h-7 border-primary/25 bg-primary/10 px-2.5 text-[11px] text-primary hover:bg-primary/15 hover:text-primary" onClick={() => setDecision("confirmed")}>
-              Confirm
-            </Button>
-            <span className="flex items-center gap-1.5">
-              <span className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground">optional</span>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="h-7 gap-1.5 border-border px-2.5 text-[11px] text-foreground hover:bg-muted"
-                onClick={() => setDecision("moved")}
-              >
-                <MoveRight className="h-3 w-3" /> Move
-              </Button>
-            </span>
+          <p className="mt-0.5 text-[10px] text-muted-foreground">{paper.meta}</p>
+          <p className="mt-1.5 text-[11px] font-semibold text-warning">{paper.warning}</p>
+
+          <div className="mt-2 rounded-lg bg-primary/5 p-2.5">
+            <div className="flex items-center gap-1.5">
+              <img src={hobsonOwl} alt="" className="h-4 w-4 shrink-0 object-contain" />
+              <span className="text-[10px] font-semibold text-primary">Hobson</span>
+            </div>
+            <p className="mt-1 text-[11px] leading-relaxed text-foreground">{paper.note}</p>
           </div>
-        )}
+
+          <div className="mt-2.5">
+            {decision ? (
+              <p
+                role="status"
+                className="flex items-center gap-1.5 rounded-full border border-success-border bg-success-bg px-2.5 py-1 text-[10px] font-semibold text-success"
+              >
+                <Check className="h-3 w-3 shrink-0" /> {status}
+              </p>
+            ) : paper.kind === "misplaced" ? (
+              <div className="flex justify-end">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="h-7 gap-1.5 rounded-full border-primary/25 bg-primary/10 px-3 text-[11px] font-semibold text-primary hover:bg-primary/15 hover:text-primary"
+                  onClick={() => setDecision("moved")}
+                >
+                  <MoveRight className="h-3 w-3" /> Move
+                </Button>
+              </div>
+            ) : (
+              <>
+                <p className="mb-1.5 text-right text-[9px] uppercase tracking-[0.12em] text-muted-foreground">
+                  Move is optional
+                </p>
+                <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-wrap sm:items-center sm:justify-end sm:gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-7 justify-center rounded-full px-2 text-[11px] sm:px-3"
+                    onClick={() => setDecision("ignored")}
+                  >
+                    Ignore
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="h-7 justify-center rounded-full border-primary/25 bg-primary/10 px-2 text-[11px] font-semibold text-primary hover:bg-primary/15 hover:text-primary sm:px-3"
+                    onClick={() => setDecision("confirmed")}
+                  >
+                    Confirm
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="col-span-2 h-7 justify-center gap-1.5 rounded-full border-border px-2 text-[11px] text-foreground hover:bg-muted sm:col-span-1 sm:px-3"
+                    onClick={() => setDecision("moved")}
+                  >
+                    <MoveRight className="h-3 w-3" /> Move
+                  </Button>
+                </div>
+              </>
+            )}
+          </div>
+        </div>
       </div>
     </li>
   );
@@ -358,32 +398,28 @@ const JourneyVisual = () => {
                 aria-expanded={attentionOpen}
                 aria-controls="shared-care-attention"
                 onClick={() => setAttentionOpen((open) => !open)}
-                className="flex w-full items-center gap-2 rounded-xl px-3.5 py-3 text-left hover:bg-muted/60"
+                className="flex w-full items-center gap-3 rounded-xl px-3.5 py-3 text-left hover:bg-muted/60"
               >
-                <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
-                <span className="flex-1 text-xs font-semibold text-foreground">Needs your attention</span>
-                <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold text-primary">4 Papers</span>
+                <FolderSearch className="h-4 w-4 shrink-0 text-warning" />
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs font-semibold text-foreground">Needs your attention</p>
+                  <p className="mt-0.5 text-[10px] text-muted-foreground">Papers I couldn't place with confidence</p>
+                </div>
+                <span className="shrink-0 whitespace-nowrap rounded-full border border-warning-border bg-warning-bg px-2 py-0.5 text-[10px] font-semibold text-warning">
+                  4 to check
+                </span>
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${attentionOpen ? "rotate-180" : ""}`} />
               </button>
-              <div id="shared-care-attention" hidden={!attentionOpen} className="border-t border-border/60 px-3.5 pb-3.5">
-            <MisplacedPaperCard
-              title="Check-in Report · not added to 32 HG"
-              detail="Checkin HG · 20 Oct 2023 · 1 original file"
-              note="This document is for Flat 2 Nugent Terrace, occupant Paul Smith."
-              move={{ label: "Move", noted: "Move noted · Flat 2 Nugent Terrace" }}
-            />
-
-            <div className="mt-3 rounded-xl border border-border/60 bg-background p-3.5">
-              <div className="flex items-center gap-2">
-                <FolderSearch className="h-4 w-4 shrink-0 text-primary" />
-                <p className="text-xs font-semibold text-foreground">Needs your decision · apparently unrelated Papers</p>
-              </div>
-              <ul className="mt-3 space-y-2">
-                {UNRELATED_FILES.map((name) => <UnrelatedPaperDecision key={name} name={name} />)}
-              </ul>
-              <p className="mt-2 text-[10px] leading-relaxed text-muted-foreground">Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only — originals remain in your drive.</p>
-            </div>
-
+              <div id="shared-care-attention" hidden={!attentionOpen} className="border-t border-border/60 px-3.5 py-3.5">
+                <div className="rounded-xl border border-dashed border-warning-border bg-warning-bg/40 p-3">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-warning">Not yet placed · 4</p>
+                  <ul className="mt-2.5 space-y-2.5">
+                    {ATTENTION_PAPERS.map((paper) => <AttentionPaperCard key={paper.name} paper={paper} />)}
+                  </ul>
+                  <p className="mt-2.5 text-[10px] leading-relaxed text-muted-foreground">
+                    Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only — originals remain in your drive.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
