@@ -177,15 +177,10 @@ export const Homepage = () => {
                     })()}
                   </h1>
                   <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl">{content.hero.subtitle}</p>
-                  <div className="mt-6 space-y-1.5 border-t border-border/70 pt-5 sm:mt-7">
-                    <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
-                      I work for{" "}
-                      <span className="font-semibold text-foreground">operators</span>,{" "}
-                      <span className="font-semibold text-foreground">occupiers</span> and{" "}
-                      <span className="font-semibold text-foreground">owners of real estate</span>.
-                    </p>
-                    <p className="text-xl font-semibold leading-snug tracking-tight text-primary sm:text-2xl">
-                      Leave the repetitive work to me.
+                  <div className="mt-6 border-t border-border/70 pt-5 sm:mt-7 sm:pt-6">
+                    <p className="text-balance text-xl font-semibold leading-snug tracking-tight text-foreground sm:text-2xl">
+                      <span className="text-primary">I work for</span> operators, occupiers and owners of{" "}
+                      <span className="whitespace-nowrap">real estate.</span>
                     </p>
                   </div>
                   
