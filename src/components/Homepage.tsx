@@ -189,9 +189,13 @@ export const Homepage = () => {
                 {/* Right Container - Orchestration Demo */}
                 <div className="relative mt-8 lg:mt-[5px]">
                   <OrchestrationDemo />
-                  <div className="mt-5 text-center lg:text-left">
-                    <p className="text-base font-semibold text-foreground">Preparation is mine. The decision is yours.</p>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  <div className="mt-6 rounded-2xl bg-foreground px-6 py-6 text-center shadow-lg sm:px-8 sm:py-7 lg:text-left">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/60">My promise</p>
+                    <p className="mt-3 text-balance text-2xl font-bold leading-tight tracking-tight text-background sm:text-3xl">
+                      Preparation is mine.{" "}
+                      <span className="whitespace-nowrap underline decoration-primary decoration-[3px] underline-offset-[6px]">The decision is yours.</span>
+                    </p>
+                    <p className="mt-4 text-base leading-relaxed text-background/80">
                       I prepare the work for your approval. Nothing goes out without your say-so.
                     </p>
                   </div>
