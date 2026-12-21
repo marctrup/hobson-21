@@ -504,19 +504,19 @@ export const SharedDriveCare = () => {
           </div>
 
           {/* The start, not the end */}
-          <div className="mt-12 overflow-hidden rounded-3xl border border-lilac-rule bg-lilac-wash">
-            <div className="grid lg:grid-cols-[1.1fr_1fr]">
-              <div className="p-8 sm:p-10 lg:p-12">
+          <div className="mt-12 overflow-hidden rounded-3xl border border-lilac-rule bg-gradient-to-br from-lilac-wash via-lilac-wash to-lilac/35 px-6 py-10 shadow-sm sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+            <div className="grid items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-14">
+              <div>
                 <p className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground">The start, not the end</p>
                 <p className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
                   Well-read, well-ordered papers are the foundation for the work that follows.
                 </p>
               </div>
-              <div className="border-t border-lilac-rule bg-background p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
+              <div className="border-t border-lilac-rule pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
                 <p className="text-xl font-semibold leading-snug text-plum sm:text-2xl">
                   My responsibilities can grow with the work you need me to do.
                 </p>
-                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                <p className="mt-4 text-base leading-relaxed text-foreground/80">
                   Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including{" "}
                   <span className="font-semibold text-foreground">lease termination</span>,{" "}
                   <span className="font-semibold text-foreground">yielding up</span>,{" "}
