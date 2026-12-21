@@ -178,10 +178,6 @@ export const Homepage = () => {
                   </h1>
                   <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl">{content.hero.subtitle}</p>
                   <div className="mt-6 space-y-3.5 lg:border-l-2 lg:border-primary/40 lg:pl-5 sm:mt-7">
-                    <p className="text-xl sm:text-2xl font-semibold leading-snug tracking-tight">
-                      <span className="block text-muted-foreground">Leave the repetitive work to me.</span>
-                      <span className="block text-foreground">Your team has better things to do.</span>
-                    </p>
                     <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm sm:text-[15px] lg:justify-start">
                       <span className="font-semibold text-primary">I work for</span>
                       <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-medium text-foreground lg:justify-start">
@@ -199,6 +195,9 @@ export const Homepage = () => {
                         </li>
                       </ul>
                     </div>
+                    <p className="text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-foreground">
+                      Leave the repetitive work to me.
+                    </p>
                   </div>
                   
                   
