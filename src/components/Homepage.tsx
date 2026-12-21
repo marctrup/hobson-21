@@ -182,7 +182,7 @@ export const Homepage = () => {
                     <span className="text-foreground">Your team has better things to do.</span>
                   </p>
                   <div className="space-y-2.5 pt-4 sm:pt-5">
-                    <p className="text-sm font-medium text-muted-foreground sm:text-base">I work for</p>
+                    <p className="text-sm font-medium text-primary sm:text-base">I work for</p>
                     <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
                       <span
                         className="rounded-full border border-success-border bg-success-bg px-3.5 py-1.5 text-sm font-medium text-success sm:text-base"
