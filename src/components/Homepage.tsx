@@ -203,10 +203,7 @@ export const Homepage = () => {
                   </p>
                 </div>
                 <div className="mx-auto mt-8 max-w-2xl border-t border-lilac-rule pt-7">
-                  <p className="text-lg leading-relaxed text-foreground/80 sm:text-xl">
-                    I prepare the work for your approval.
-                  </p>
-                  <p className="mt-2 text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
+                  <p className="text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
                     Nothing goes out without your say-so.
                   </p>
                 </div>
