@@ -120,6 +120,12 @@ All colors MUST be HSL.
        Held as a triplet so Tailwind's bg-wash alias can take an alpha value.
        Slightly lighter than --accent so the wash reads as a whisper, not a tint. */
     --section-alt: 270 30% 98.5%;
+    /* Statement panels: deep plum for promises, soft lilac for supporting messages */
+    --plum: 262 42% 20%;
+    --plum-deep: 258 30% 13%;
+    --lilac: 262 90% 88%;
+    --lilac-wash: 262 75% 95.5%;
+    --lilac-rule: 262 60% 86%;
     --section-alt-surface: hsl(var(--section-alt));
     --code-surface: hsl(var(--secondary));
     --row-hover: hsl(var(--accent));

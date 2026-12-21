@@ -194,18 +194,17 @@ export const Homepage = () => {
               </div>
 
               {/* Approval promise — full-width statement beneath the opening */}
-              <div className="mb-8 mt-2 rounded-3xl bg-foreground px-6 py-10 text-center shadow-lg sm:mb-12 sm:px-10 sm:py-12 lg:px-14 lg:py-14 lg:text-left">
-                <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+              <div className="relative mb-8 mt-2 overflow-hidden rounded-3xl bg-gradient-to-br from-plum-deep via-plum to-primary px-6 py-10 text-center shadow-lg sm:mb-12 sm:px-10 sm:py-12 lg:px-14 lg:py-14 lg:text-left">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-lilac/15 blur-3xl" />
+                <div className="relative grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/60">My promise</p>
-                    <p className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-background sm:text-4xl lg:text-5xl">
+                    <p className="inline-flex rounded-full border border-lilac/40 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-lilac">My promise</p>
+                    <p className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-background sm:text-4xl lg:text-5xl">
                       <span className="block">Preparation is mine.</span>
-                      <span className="mt-1 block">
-                        <span className="underline decoration-primary decoration-4 underline-offset-8">The decision is yours.</span>
-                      </span>
+                      <span className="mt-1 block text-lilac">The decision is yours.</span>
                     </p>
                   </div>
-                  <div className="border-t border-background/20 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+                  <div className="border-t border-lilac/30 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
                     <p className="text-lg leading-relaxed text-background/85 sm:text-xl">
                       I prepare the work for your approval.
                     </p>

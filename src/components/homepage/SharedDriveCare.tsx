@@ -504,17 +504,28 @@ export const SharedDriveCare = () => {
           </div>
 
           {/* The start, not the end */}
-          <div className="mt-12 rounded-3xl p-8 sm:p-10 text-center" style={{ background: "var(--ink)" }}>
-            <p className="text-xs font-semibold tracking-[0.2em] uppercase mb-3" style={{ color: "var(--bone)" }}>The start, not the end</p>
-            <p className="text-2xl sm:text-3xl font-bold tracking-tight max-w-3xl mx-auto" style={{ color: "var(--paper)" }}>
-              Well-read, well-ordered papers are the foundation for the work that follows.
-            </p>
-            <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed sm:text-lg" style={{ color: "hsl(var(--inverse-muted))" }}>
-              My responsibilities can grow with the work you need me to do.
-            </p>
-            <p className="mx-auto mt-5 max-w-3xl text-base leading-relaxed" style={{ color: "hsl(var(--inverse-muted))" }}>
-              Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including lease termination, yielding up, date management, rent reviews and compliance management.
-            </p>
+          <div className="mt-12 overflow-hidden rounded-3xl border border-lilac-rule bg-lilac-wash">
+            <div className="grid lg:grid-cols-[1.1fr_1fr]">
+              <div className="p-8 sm:p-10 lg:p-12">
+                <p className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground">The start, not the end</p>
+                <p className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
+                  Well-read, well-ordered papers are the foundation for the work that follows.
+                </p>
+              </div>
+              <div className="border-t border-lilac-rule bg-background p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
+                <p className="text-xl font-semibold leading-snug text-plum sm:text-2xl">
+                  My responsibilities can grow with the work you need me to do.
+                </p>
+                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+                  Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including{" "}
+                  <span className="font-semibold text-foreground">lease termination</span>,{" "}
+                  <span className="font-semibold text-foreground">yielding up</span>,{" "}
+                  <span className="font-semibold text-foreground">date management</span>,{" "}
+                  <span className="font-semibold text-foreground">rent reviews</span> and{" "}
+                  <span className="font-semibold text-foreground">compliance management</span>.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
