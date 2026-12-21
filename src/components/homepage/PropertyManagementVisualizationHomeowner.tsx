@@ -4,7 +4,7 @@ export const PropertyManagementVisualizationHomeowner = () => {
       {/* Main Header */}
       <div className="text-center mb-8">
         <h1 className="text-2xl leading-relaxed font-bold mb-2">
-          <span className="text-ink-muted font-semibold">So many docs, one key date — here's how to find it</span>
+          <span className="text-ink-muted font-semibold">So many docs, one key date. Here's how to find it</span>
         </h1>
       </div>
 

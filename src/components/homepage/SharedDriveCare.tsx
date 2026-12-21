@@ -355,7 +355,7 @@ const JourneyVisual = () => {
             </div>
             <ArrowRight className="mx-auto mb-2 hidden h-4 w-4 text-primary lg:block" />
             <p className="hidden text-xs font-semibold text-foreground lg:block">Hobson at work</p>
-            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Reads, relates and orders every Paper — then keeps watch</p>
+            <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Reads, relates and orders every Paper, then keeps watch</p>
           </div>
         </div>
 
@@ -417,7 +417,7 @@ const JourneyVisual = () => {
                     {ATTENTION_PAPERS.map((paper) => <AttentionPaperCard key={paper.name} paper={paper} />)}
                   </ul>
                   <p className="mt-2.5 text-[10px] leading-relaxed text-muted-foreground">
-                    Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only — originals remain in your drive.
+                    Confirm that a Paper is unrelated, ignore the suggestion, or ask me to move it elsewhere. Demonstration only. Originals remain in your drive.
                   </p>
                 </div>
               </div>
@@ -455,7 +455,7 @@ export const SharedDriveCare = () => {
                 <span className="whitespace-nowrap">missing Papers</span>
               </p>
               <p className="mx-auto mt-4 max-w-2xl text-balance text-lg font-medium leading-snug text-foreground sm:text-xl">
-                Let me get to work on your shared drive — reading your papers, bringing them to life in clear, visual timelines and keeping everything in order for you.
+                Let me get to work on your shared drive: reading your papers, bringing them to life in clear, visual timelines and keeping everything in order for you.
               </p>
             </div>
           </div>

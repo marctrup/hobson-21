@@ -10,7 +10,7 @@ export const TrustSection = () => (
             Don’t just take my word for it.
           </h2>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
-            I show you the supporting paper, the clause and the page — so you can check the answer for yourself.
+            I show you the supporting paper, the clause and the page, so you can check the answer for yourself.
           </p>
           <div className="mt-10 max-w-lg rounded-2xl border border-lilac-rule bg-lilac-wash p-6 sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-plum">Why accuracy comes first</p>
@@ -21,7 +21,7 @@ export const TrustSection = () => (
               {[
                 { title: "Every fact, from the source", text: "Each date, rent and clause is read from your papers and tied to the page it came from." },
                 { title: "One accurate record", text: "Those facts are connected into a dependable picture of each property, kept current as papers arrive." },
-                { title: "Work I can take on", text: "From that record I prepare rent reviews, renewals and key dates — not just the next answer.", final: true },
+                { title: "Work I can take on", text: "From that record I prepare rent reviews, renewals and key dates, not just the next answer.", final: true },
               ].map((step, index, steps) => (
                 <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
                   {index < steps.length - 1 && (

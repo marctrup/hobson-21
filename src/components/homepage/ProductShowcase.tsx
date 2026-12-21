@@ -59,7 +59,7 @@ const ProductShowcase = memo(() => {
               <div className="overflow-hidden">
                 <img loading="lazy" decoding="async"
                   src={hobsonUnitInterface}
-                  alt="Hobson AI desktop — conversational chat alongside an interactive property map"
+                  alt="Hobson AI desktop: conversational chat alongside an interactive property map"
                   className="w-[107%] h-auto block -ml-[6%]"
                   fetchPriority="high"
                 />

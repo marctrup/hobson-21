@@ -20,9 +20,9 @@ export const CONTENT = {
 
   // Hero Section
   hero: {
-    title: "I am Hobson —",
+    title: "I am Hobson,",
     titleHighlight: "the AI co-worker built for property.",
-    subtitle: "Property work has a way of piling up quietly. Ask me a question, hand me a task, or simply leave the routine with me — I shall see to it while you get on with the decisions that matter.",
+    subtitle: "Property work has a way of piling up quietly. Ask me a question, hand me a task, or simply leave the routine with me. I shall see to it while you get on with the decisions that matter.",
     strapline: "",
     ctaButton: "Start free — no card required",
     ctaSecondary: "Join the waitlist for Tier 2-4",

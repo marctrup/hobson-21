@@ -106,7 +106,7 @@ export const HowItWorksSection = () => {
     {
       step: 1,
       title: "Add your documents",
-      description: "Add any lease, licence, deed, compliance certificate or property document. Hobson reads it thoroughly — understanding the legal meaning, the obligations, and how it relates to every other document in the same property."
+      description: "Add any lease, licence, deed, compliance certificate or property document. Hobson reads it thoroughly, understanding the legal meaning, the obligations, and how it relates to every other document in the same property."
     },
     {
       step: 2,
@@ -116,7 +116,7 @@ export const HowItWorksSection = () => {
     {
       step: 3,
       title: "Get the current legal position",
-      description: "Every answer is sourced to the exact clause it came from. If a later document changes the original terms, Hobson knows — and tells you the current position, not the historical one."
+      description: "Every answer is sourced to the exact clause it came from. If a later document changes the original terms, Hobson knows, and tells you the current position, not the historical one."
     }
   ];
 
@@ -160,7 +160,7 @@ export const HowItWorksSection = () => {
                 Documents Hobson is trained on
               </h3>
               <p className="text-muted-foreground">
-                {totalDocuments}+ document types across {documentCategories.length} categories — and growing daily
+                {totalDocuments}+ document types across {documentCategories.length} categories, and growing daily
               </p>
             </div>
 

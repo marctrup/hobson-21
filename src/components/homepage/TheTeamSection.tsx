@@ -18,9 +18,9 @@ type Specialist = {
 
 const PERSISTENT: Specialist[] = [
   { name: "The Professor", owns: "Portfolio Knowledge", img: professorImg, tone: "persistent",
-    blurb: "I maintain everything Hobson knows from your documents — leases, licences, plans, reports and every other record you entrust to us." },
+    blurb: "I maintain everything Hobson knows from your documents: leases, licences, plans, reports and every other record you entrust to us." },
   { name: "The Architect", owns: "Portfolio Structure", img: architectImg, tone: "persistent",
-    blurb: "I keep the structure of your estate accurate — units, properties, hierarchies and groupings — so Hobson always understands how everything fits together." },
+    blurb: "I keep the structure of your estate accurate, from units and properties to hierarchies and groupings, so Hobson always understands how everything fits together." },
   { name: "The Inspector", owns: "Compliance Position", img: inspectorImg, tone: "persistent",
     blurb: "I compare what is known against what is required, helping Hobson understand your compliance position and quietly identifying anything that's missing." },
   { name: "The Broker", owns: "Relationships", img: brokerImg, tone: "persistent",

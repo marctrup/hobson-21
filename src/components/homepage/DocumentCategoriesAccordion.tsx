@@ -109,7 +109,7 @@ export const DocumentCategoriesAccordion = () => {
           Documents Hobson is trained to read and understand
         </h3>
         <p className="text-muted-foreground">
-          {totalDocuments}+ document types across {documentCategories.length} categories — and growing daily
+          {totalDocuments}+ document types across {documentCategories.length} categories, and growing daily
         </p>
       </div>
 
