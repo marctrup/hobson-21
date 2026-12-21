@@ -12,12 +12,12 @@ export const TrustSection = () => (
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
             I show you the supporting paper, the clause and the page, so you can check the answer for yourself.
           </p>
-          <div className="mt-10 max-w-lg rounded-2xl border border-lilac-rule bg-lilac-wash p-6 sm:p-8">
+          <div className="mt-10 max-w-lg rounded-2xl border border-statement-rule bg-gradient-to-br from-statement via-statement to-statement-end p-6 shadow-sm sm:p-8">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-plum">Why accuracy comes first</p>
             <h3 className="mt-4 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
               Because I get the facts right, I can be trusted with the work.
             </h3>
-            <ol className="mt-7 border-t border-lilac-rule pt-7">
+            <ol className="mt-7 border-t border-statement-rule pt-7">
               {[
                 { title: "Every fact, from the source", text: "Each date, rent and clause is read from your papers and tied to the page it came from." },
                 { title: "One accurate record", text: "Those facts are connected into a dependable picture of each property, kept current as papers arrive." },
@@ -25,11 +25,11 @@ export const TrustSection = () => (
               ].map((step, index, steps) => (
                 <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
                   {index < steps.length - 1 && (
-                    <span aria-hidden="true" className="absolute left-4 top-8 h-full w-px -translate-x-1/2 bg-lilac-rule" />
+                    <span aria-hidden="true" className="absolute left-4 top-8 h-full w-px -translate-x-1/2 bg-statement-rule" />
                   )}
                   <span
                     aria-hidden="true"
-                    className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${step.final ? "bg-primary text-primary-foreground" : "border border-lilac-rule bg-background text-plum"}`}
+                    className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${step.final ? "bg-primary text-primary-foreground" : "border border-statement-rule bg-background text-plum"}`}
                   >
                     {index + 1}
                   </span>
