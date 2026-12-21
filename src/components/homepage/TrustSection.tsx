@@ -14,7 +14,7 @@ export const TrustSection = () => (
           </p>
           <div className="mt-10 max-w-lg rounded-2xl border border-border bg-wash p-6 sm:p-8">
             <p className="text-xl font-medium italic leading-snug text-muted-foreground sm:text-2xl">
-              Thinking “isn’t this just Copilot with my files?”
+              “Isn’t this just Copilot with my files?”
             </p>
             <h3 className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
               More than a chat with your files.
