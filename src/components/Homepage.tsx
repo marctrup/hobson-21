@@ -178,8 +178,8 @@ export const Homepage = () => {
                   </h1>
                   <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl">{content.hero.subtitle}</p>
                   <p className="text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-tight pt-4 sm:pt-6">
-                    <span className="text-muted-foreground">Claude reads your documents.</span>{" "}
-                    <span className="text-foreground">I understand your business.</span>
+                    <span className="text-muted-foreground">Leave the repetitive work to me.</span>{" "}
+                    <span className="text-foreground">Your team has better things to do.</span>
                   </p>
                   <div className="flex flex-wrap items-center justify-center gap-2 pt-3 sm:gap-2.5 lg:justify-start">
                     <span
