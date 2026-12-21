@@ -19,12 +19,6 @@ export const TrustSection = () => (
                 Thinking “isn’t this just Copilot with my files?” I connect your property papers, show the evidence behind my answers and take on ongoing work — not just the next question.
               </p>
             </div>
-            <div>
-              <h3 className="text-base font-semibold text-foreground">Preparation is mine. The decision is yours.</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                I prepare the work for your approval. Nothing goes out without your say-so.
-              </p>
-            </div>
           </div>
         </div>
         <div className="min-w-0">
