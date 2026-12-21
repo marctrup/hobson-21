@@ -512,10 +512,7 @@ export const SharedDriveCare = () => {
               </p>
             </div>
             <div className="mx-auto mt-8 max-w-2xl border-t border-lilac-rule pt-7">
-              <p className="text-xl font-semibold leading-snug text-plum sm:text-2xl">
-                My responsibilities can grow with the work you need me to do.
-              </p>
-              <p className="mt-4 text-base leading-relaxed text-foreground/80">
+              <p className="text-lg leading-relaxed text-foreground/80 sm:text-xl">
                 Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including{" "}
                 <span className="font-semibold text-foreground">lease termination</span>,{" "}
                 <span className="font-semibold text-foreground">yielding up</span>,{" "}
