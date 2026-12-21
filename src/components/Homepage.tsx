@@ -177,25 +177,14 @@ export const Homepage = () => {
                     })()}
                   </h1>
                   <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl">{content.hero.subtitle}</p>
-                  <div className="mt-6 space-y-3.5 lg:border-l-2 lg:border-primary/40 lg:pl-5 sm:mt-7">
-                    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm sm:text-[15px] lg:justify-start">
-                      <span className="font-semibold text-primary">I work for</span>
-                      <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-medium text-foreground lg:justify-start">
-                        <li className="inline-flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-                          Operators
-                        </li>
-                        <li className="inline-flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
-                          Occupiers
-                        </li>
-                        <li className="inline-flex items-center gap-1.5">
-                          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                          Owners of real estate
-                        </li>
-                      </ul>
-                    </div>
-                    <p className="text-xl sm:text-2xl font-semibold leading-snug tracking-tight text-foreground">
+                  <div className="mt-6 space-y-1.5 border-t border-border/70 pt-5 sm:mt-7">
+                    <p className="text-base leading-relaxed text-muted-foreground sm:text-lg">
+                      I work for{" "}
+                      <span className="font-semibold text-foreground">operators</span>,{" "}
+                      <span className="font-semibold text-foreground">occupiers</span> and{" "}
+                      <span className="font-semibold text-foreground">owners of real estate</span>.
+                    </p>
+                    <p className="text-xl font-semibold leading-snug tracking-tight text-primary sm:text-2xl">
                       Leave the repetitive work to me.
                     </p>
                   </div>
