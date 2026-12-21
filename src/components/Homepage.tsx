@@ -194,7 +194,7 @@ export const Homepage = () => {
               </div>
 
               {/* Approval promise — full-width statement beneath the opening */}
-              <div className="relative mb-8 mt-2 overflow-hidden rounded-3xl border border-lilac-rule bg-gradient-to-br from-lilac-wash via-lilac-wash to-lilac/35 px-6 py-10 text-center shadow-sm sm:mb-12 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+              <div className="relative mb-8 mt-2 overflow-hidden rounded-3xl border border-statement-rule bg-gradient-to-br from-statement via-statement to-statement-end px-6 py-10 text-center shadow-sm sm:mb-12 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
                 <div className="mx-auto max-w-3xl">
                   <p className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground">My promise</p>
                   <p className="mt-5 text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -202,7 +202,7 @@ export const Homepage = () => {
                     <span className="mt-1 block text-primary">The decision is yours.</span>
                   </p>
                 </div>
-                <div className="mx-auto mt-8 max-w-2xl border-t border-lilac-rule pt-7">
+                <div className="mx-auto mt-8 max-w-2xl border-t border-statement-rule pt-7">
                   <p className="text-lg font-semibold leading-relaxed text-foreground sm:text-xl">
                     Nothing goes out without your say-so.
                   </p>

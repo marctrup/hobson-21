@@ -126,6 +126,9 @@ All colors MUST be HSL.
     --lilac: 262 90% 88%;
     --lilac-wash: 262 75% 95.5%;
     --lilac-rule: 262 60% 86%;
+    --statement: 214 26% 95.5%;
+    --statement-end: 214 28% 92.5%;
+    --statement-rule: 214 20% 84%;
     --section-alt-surface: hsl(var(--section-alt));
     --code-surface: hsl(var(--secondary));
     --row-hover: hsl(var(--accent));

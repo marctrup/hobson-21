@@ -504,14 +504,14 @@ export const SharedDriveCare = () => {
           </div>
 
           {/* The start, not the end */}
-          <div className="mt-12 overflow-hidden rounded-3xl border border-lilac-rule bg-gradient-to-br from-lilac-wash via-lilac-wash to-lilac/35 px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12 lg:px-14 lg:py-14">
+          <div className="mt-12 overflow-hidden rounded-3xl border border-statement-rule bg-gradient-to-br from-statement via-statement to-statement-end px-6 py-10 text-center shadow-sm sm:px-10 sm:py-12 lg:px-14 lg:py-14">
             <div className="mx-auto max-w-3xl">
               <p className="inline-flex rounded-full bg-primary px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-primary-foreground">The start, not the end</p>
               <p className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl lg:text-4xl">
                 Well-read, well-ordered papers are the foundation for the work that follows.
               </p>
             </div>
-            <div className="mx-auto mt-8 max-w-2xl border-t border-lilac-rule pt-7">
+            <div className="mx-auto mt-8 max-w-2xl border-t border-statement-rule pt-7">
               <p className="text-lg leading-relaxed text-foreground/80 sm:text-xl">
                 Customers can extend Hobson’s responsibilities with additional skills from a growing library of workflows, including{" "}
                 <span className="font-semibold text-foreground">lease termination</span>,{" "}
