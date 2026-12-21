@@ -189,18 +189,31 @@ export const Homepage = () => {
                 {/* Right Container - Orchestration Demo */}
                 <div className="relative mt-8 lg:mt-[5px]">
                   <OrchestrationDemo />
-                  <div className="mt-6 rounded-2xl bg-foreground px-6 py-6 text-center shadow-lg sm:px-8 sm:py-7 lg:text-left">
+                </div>
+
+              </div>
+
+              {/* Approval promise — full-width statement beneath the opening */}
+              <div className="mb-8 mt-2 rounded-3xl bg-foreground px-6 py-10 text-center shadow-lg sm:mb-12 sm:px-10 sm:py-12 lg:px-14 lg:py-14 lg:text-left">
+                <div className="grid items-center gap-8 lg:grid-cols-[1.25fr_1fr] lg:gap-14">
+                  <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-background/60">My promise</p>
-                    <p className="mt-3 text-balance text-2xl font-bold leading-tight tracking-tight text-background sm:text-3xl">
-                      Preparation is mine.{" "}
-                      <span className="whitespace-nowrap underline decoration-primary decoration-[3px] underline-offset-[6px]">The decision is yours.</span>
+                    <p className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-background sm:text-4xl lg:text-5xl">
+                      <span className="block">Preparation is mine.</span>
+                      <span className="mt-1 block">
+                        <span className="underline decoration-primary decoration-4 underline-offset-8">The decision is yours.</span>
+                      </span>
                     </p>
-                    <p className="mt-4 text-base leading-relaxed text-background/80">
-                      I prepare the work for your approval. Nothing goes out without your say-so.
+                  </div>
+                  <div className="border-t border-background/20 pt-8 lg:border-l lg:border-t-0 lg:pl-14 lg:pt-0">
+                    <p className="text-lg leading-relaxed text-background/85 sm:text-xl">
+                      I prepare the work for your approval.
+                    </p>
+                    <p className="mt-3 text-lg font-semibold leading-relaxed text-background sm:text-xl">
+                      Nothing goes out without your say-so.
                     </p>
                   </div>
                 </div>
-
               </div>
             </div>
           </section>
