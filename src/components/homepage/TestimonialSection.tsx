@@ -33,7 +33,7 @@ const testimonials: Testimonial[] = [
 
 export const TestimonialSection = () => (
   <section
-    className="py-20 sm:py-24 md:py-28 border-y border-bone bg-background"
+    className="py-20 sm:py-24 md:py-28 border-y border-bone bg-wash"
     aria-labelledby="testimonial-heading"
   >
     <div className="container mx-auto px-4">

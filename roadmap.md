@@ -1,5 +1,9 @@
 # Roadmap
 
+## Homepage — separate work and trust
+- [x] Restore the original opening work animation without the withdrawn internal note.
+- [x] Give the supplied evidence its own static trust section; desktop and phone checked, animation progression and Pause/Resume verified, 15 focused checks pass.
+
 ## Homepage — marketing trust story
 - [x] Show an immediately readable, explicitly illustrative answer with clause and page evidence; clarify the difference from file chat and replace internal-sounding copy.
 - [x] Strengthen the closing with ongoing routine and explicit approval; verified at 390, 1112 and 1280 widths with no page errors or horizontal overflow; 15 focused checks pass.
