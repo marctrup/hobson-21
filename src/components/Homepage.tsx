@@ -181,28 +181,29 @@ export const Homepage = () => {
                     <span className="text-muted-foreground">Leave the repetitive work to me.</span>{" "}
                     <span className="text-foreground">Your team has better things to do.</span>
                   </p>
-                  <div className="space-y-2.5 pt-4 sm:pt-5">
-                    <p className="text-sm font-medium text-primary sm:text-base">I work for</p>
-                    <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 lg:justify-start">
-                      <span
-                        className="rounded-full border border-success-border bg-success-bg px-3.5 py-1.5 text-sm font-medium text-success sm:text-base"
-                        style={serifStack}
-                      >
+                  <div className="mt-6 border-t border-border/80 pt-5 sm:mt-7">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
+                      I work for
+                    </p>
+                    <ul
+                      className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-base font-medium text-foreground sm:text-lg lg:justify-start"
+                      style={serifStack}
+                    >
+                      <li className="inline-flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
                         Operators
-                      </span>
-                      <span
-                        className="rounded-full border border-warning-border bg-warning-bg px-3.5 py-1.5 text-sm font-medium text-warning sm:text-base"
-                        style={serifStack}
-                      >
+                      </li>
+                      <li className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
+                      <li className="inline-flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
                         Occupiers
-                      </span>
-                      <span
-                        className="rounded-full border border-primary/25 bg-lavender-highlight px-3.5 py-1.5 text-sm font-medium text-primary sm:text-base"
-                        style={serifStack}
-                      >
+                      </li>
+                      <li className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
+                      <li className="inline-flex items-center gap-2">
+                        <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
                         Owners of real estate
-                      </span>
-                    </div>
+                      </li>
+                    </ul>
                   </div>
                   
                   
