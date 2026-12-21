@@ -183,8 +183,12 @@ export const Homepage = () => {
                       <span className="whitespace-nowrap">real estate.</span>
                     </p>
                   </div>
-                  
-                  
+                  <div className="mx-auto max-w-lg text-left lg:mx-0">
+                    <h2 className="text-base font-semibold text-foreground">More than a chat with your files.</h2>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      Thinking “isn’t this just Copilot with my files?” I connect your property papers, show the evidence behind my answers and take on ongoing work — not just the next question. You keep the decisions.
+                    </p>
+                  </div>
                 </div>
 
                 {/* Right Container - Orchestration Demo */}

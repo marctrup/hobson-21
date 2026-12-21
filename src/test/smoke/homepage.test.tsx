@@ -49,7 +49,7 @@ describe("Homepage", () => {
 
   it("treats the three remarks alike: same blockquote style, no ranked weight", () => {
     const { container } = renderWithProviders(<Homepage />);
-    const quotes = Array.from(container.querySelectorAll("blockquote"));
+    const quotes = Array.from(container.querySelectorAll("figure blockquote"));
     expect(quotes).toHaveLength(3);
     expect(quotes[0].className).toBe(quotes[1].className);
     expect(quotes[1].className).toBe(quotes[2].className);

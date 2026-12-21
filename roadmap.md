@@ -1,5 +1,10 @@
 # Roadmap
 
+## Homepage — marketing trust story
+- [x] Show an immediately readable, explicitly illustrative answer with clause and page evidence; clarify the difference from file chat and replace internal-sounding copy.
+- [x] Strengthen the closing with ongoing routine and explicit approval; verified at 390, 1112 and 1280 widths with no page errors or horizontal overflow; 15 focused checks pass.
+- [ ] Replace illustrative evidence with anonymised pilot material when Marc supplies it.
+
 ## Homepage — shared-drive before and after
 - [x] Show the supplied 32 HG directory as fifteen poorly labelled files, including six rent-notice duplicates requiring opening and comparison, then eight Papers read: seven on 32 HG’s timeline and one misplaced report flagged separately.
 - [x] Add the supplied AI finding: duplicates removed from the organised view only, and an inventory report belonging to Flat 2 Golders Green Road for occupant Paul Smith from 2nd December 2025 kept out of 32 HG for the user’s decision.
