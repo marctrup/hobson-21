@@ -12,24 +12,31 @@ export const TrustSection = () => (
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted-foreground">
             I show you the supporting paper, the clause and the page — so you can check the answer for yourself.
           </p>
-          <div className="mt-10 max-w-lg rounded-2xl border border-border bg-wash p-6 sm:p-8">
-            <p className="text-xl font-medium italic leading-snug text-muted-foreground sm:text-2xl">
-              “Isn’t this just Copilot with my files?”
-            </p>
-            <h3 className="mt-5 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
-              More than a chat with your files.
+          <div className="mt-10 max-w-lg rounded-2xl border border-lilac-rule bg-lilac-wash p-6 sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-plum">Why accuracy comes first</p>
+            <h3 className="mt-4 text-balance text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl">
+              Because I get the facts right, I can be trusted with the work.
             </h3>
-            <ol className="mt-7 space-y-5 border-t border-border pt-7">
+            <ol className="mt-7 border-t border-lilac-rule pt-7">
               {[
-                "I connect your property papers",
-                "show the evidence behind my answers",
-                "and take on ongoing work — not just the next question.",
-              ].map((line, index) => (
-                <li key={line} className="flex items-start gap-4">
-                  <span aria-hidden="true" className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-foreground text-sm font-semibold text-background">
+                { title: "Every fact, from the source", text: "Each date, rent and clause is read from your papers and tied to the page it came from." },
+                { title: "One accurate record", text: "Those facts are connected into a dependable picture of each property, kept current as papers arrive." },
+                { title: "Work I can take on", text: "From that record I prepare rent reviews, renewals and key dates — not just the next answer.", final: true },
+              ].map((step, index, steps) => (
+                <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
+                  {index < steps.length - 1 && (
+                    <span aria-hidden="true" className="absolute left-4 top-8 h-full w-px -translate-x-1/2 bg-lilac-rule" />
+                  )}
+                  <span
+                    aria-hidden="true"
+                    className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-semibold ${step.final ? "bg-primary text-primary-foreground" : "border border-lilac-rule bg-background text-plum"}`}
+                  >
                     {index + 1}
                   </span>
-                  <span className="text-lg font-medium leading-snug text-foreground">{line}</span>
+                  <span>
+                    <span className="block text-lg font-semibold leading-snug text-foreground">{step.title}</span>
+                    <span className="mt-1 block text-base leading-relaxed text-muted-foreground">{step.text}</span>
+                  </span>
                 </li>
               ))}
             </ol>
