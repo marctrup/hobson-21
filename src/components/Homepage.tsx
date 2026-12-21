@@ -177,33 +177,28 @@ export const Homepage = () => {
                     })()}
                   </h1>
                   <p className="text-muted-foreground leading-relaxed text-lg sm:text-xl">{content.hero.subtitle}</p>
-                  <p className="text-xl sm:text-2xl lg:text-3xl font-semibold leading-snug tracking-tight pt-4 sm:pt-6">
-                    <span className="text-muted-foreground">Leave the repetitive work to me.</span>{" "}
-                    <span className="text-foreground">Your team has better things to do.</span>
-                  </p>
-                  <div className="mt-6 border-t border-border/80 pt-5 sm:mt-7">
-                    <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-primary">
-                      I work for
+                  <div className="mt-6 space-y-3.5 lg:border-l-2 lg:border-primary/40 lg:pl-5 sm:mt-7">
+                    <p className="text-xl sm:text-2xl font-semibold leading-snug tracking-tight">
+                      <span className="block text-muted-foreground">Leave the repetitive work to me.</span>
+                      <span className="block text-foreground">Your team has better things to do.</span>
                     </p>
-                    <ul
-                      className="mt-2.5 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-base font-medium text-foreground sm:text-lg lg:justify-start"
-                      style={serifStack}
-                    >
-                      <li className="inline-flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-success" aria-hidden="true" />
-                        Operators
-                      </li>
-                      <li className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-                      <li className="inline-flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-warning" aria-hidden="true" />
-                        Occupiers
-                      </li>
-                      <li className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
-                      <li className="inline-flex items-center gap-2">
-                        <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                        Owners of real estate
-                      </li>
-                    </ul>
+                    <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-sm sm:text-[15px] lg:justify-start">
+                      <span className="font-semibold text-primary">I work for</span>
+                      <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 font-medium text-foreground lg:justify-start">
+                        <li className="inline-flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
+                          Operators
+                        </li>
+                        <li className="inline-flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-warning" aria-hidden="true" />
+                          Occupiers
+                        </li>
+                        <li className="inline-flex items-center gap-1.5">
+                          <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                          Owners of real estate
+                        </li>
+                      </ul>
+                    </div>
                   </div>
                   
                   
