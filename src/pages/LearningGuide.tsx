@@ -5,6 +5,14 @@ import { GlobalHeader } from '@/components/GlobalHeader';
 import { learningGuides } from '@/content/learningGuides';
 import NotFound from './NotFound';
 
+function renderInline(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith('**') && part.endsWith('**')
+      ? <strong key={index} className="font-semibold text-foreground">{part.slice(2, -2)}</strong>
+      : part,
+  );
+}
+
 export default function LearningGuide() {
   const { slug } = useParams();
   const guide = learningGuides.find(item => item.slug === slug);
@@ -43,15 +51,15 @@ export default function LearningGuide() {
             {index === 3 && <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">Four situations Hobson may flag</p>}
             <h2 className="mb-6 font-serif text-3xl leading-tight">{section.title}</h2>
             {index >= 3 && <h3 className="mb-3 text-base font-semibold">What Hobson found</h3>}
-            {section.paragraphs.map(text => <p key={text} className="mb-4 text-base leading-8 text-muted-foreground">{text}</p>)}
+            {section.paragraphs.map(text => <p key={text} className="mb-4 text-base leading-8 text-muted-foreground">{renderInline(text)}</p>)}
             {section.example && <aside aria-label={section.example.title} className="my-7 rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Example</p>
               <h3 className="mt-3 text-lg font-semibold leading-snug">{section.example.title}</h3>
               <p className="mt-4 text-base leading-7 text-foreground">{section.example.finding}</p>
-              <div className="mt-5 border-t border-statement-rule pt-5"><p className="text-sm font-semibold">Reasoning</p><ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-7 text-muted-foreground">{section.example.reasoning.map(text => <li key={text}>{text}</li>)}</ul></div>
+              <div className="mt-5 border-t border-statement-rule pt-5"><p className="text-sm font-semibold">Reasoning</p><ul className="mt-3 list-disc space-y-3 pl-5 text-sm leading-7 text-muted-foreground">{section.example.reasoning.map(text => <li key={text}>{renderInline(text)}</li>)}</ul></div>
             </aside>}
             {section.actionTable && <dl className="mt-6 divide-y divide-border rounded-2xl border border-border px-5 sm:px-6">{section.actionTable.map(action => <div key={action.label} className="grid gap-2 py-5 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6"><dt className="font-semibold">{action.label}</dt><dd className="text-base leading-7 text-muted-foreground">{action.description}</dd></div>)}</dl>}
-            {section.actions && <div className="mt-7"><h3 className="font-semibold">What you can do</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-muted-foreground">{section.actions.map(text => <li key={text}>{text}</li>)}</ul></div>}
+            {section.actions && <div className="mt-7"><h3 className="font-semibold">What you can do</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-muted-foreground">{section.actions.map(text => <li key={text}>{renderInline(text)}</li>)}</ul></div>}
           </section>)}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-5 text-sm text-primary"><Link to="/learn/tutorials" className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Useful guides</Link><a href="#guide-top" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">Back to top<ArrowUp className="h-4 w-4" aria-hidden="true" /></a></div>
         </article>
