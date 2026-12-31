@@ -6,7 +6,7 @@ import {
   MessageCircleQuestion,
   TrendingUp,
   BookOpen,
-  PlayCircle,
+  FileText,
   type LucideIcon,
 } from "lucide-react";
 import { GlobalHeader } from "@/components/GlobalHeader";
@@ -56,11 +56,11 @@ const CARDS: HubCard[] = [
   },
   {
     to: "/learn/tutorials",
-    icon: PlayCircle,
-    title: "A few useful tips",
+    icon: FileText,
+    title: "Useful guides",
     description:
-      "Small things worth knowing when you work with Hobson.",
-    cta: "Explore the tips",
+      "Practical guidance for working with Hobson, starting with paper timelines and an accurate record.",
+    cta: "Read the guides",
     status: "",
     available: true,
   },
@@ -78,10 +78,10 @@ const Learn = () => {
   return (
     <div className="min-h-screen flex flex-col" style={{ backgroundColor: PAPER }}>
       <Helmet>
-        <title>Learn about Hobson AI — FAQ, case studies and short demonstrations</title>
+        <title>Learn about Hobson AI | Guides, FAQ and case studies</title>
         <meta
           name="description"
-          content="Get to know Hobson — straight answers, real customer stories and short walkthroughs showing how I read your property documents and help you act on them."
+          content="Get to know Hobson through practical written guides, straight answers and real customer stories, alongside useful property and software information."
         />
         <link rel="canonical" href="https://hobsonschoice.ai/learn" />
         <meta property="og:title" content="Learn about Hobson AI" />
@@ -115,7 +115,7 @@ const Learn = () => {
               className="mt-5 text-base sm:text-lg leading-relaxed max-w-xl mx-auto"
               style={{ color: MUTED }}
             >
-              Straight answers, real customer stories, and short walkthroughs —
+              Straight answers, real customer stories, and practical written guides,
               everything you need to see how I read your property documents
               and help you act on them.
             </p>
@@ -239,12 +239,12 @@ const Learn = () => {
           <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
             <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
               <div>
-                <h2 id="guides-heading" className="font-serif text-3xl text-foreground sm:text-4xl">Guides</h2>
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Practical guidance for working with Hobson, reviewing your papers and choosing property software.</p>
+                <h2 id="guides-heading" className="font-serif text-3xl text-foreground sm:text-4xl">Useful information</h2>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Useful reading on property records and software, beyond working with Hobson.</p>
               </div>
-              <Link to="/learn/guides" className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">Browse all guides<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <Link to="/learn/guides" className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">Browse useful information<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
-            <LearningGuideCards />
+            <LearningGuideCards collection="property" />
           </div>
         </section>
       </main>

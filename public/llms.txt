@@ -22,9 +22,9 @@ Hobson organises everything around a simple hierarchy: Portfolio > Unit Group > 
 ## Learn
 
 - [Learn hub](https://hobsonschoice.ai/learn): Guides, case studies, FAQs and glossary.
-- [Guides](https://hobsonschoice.ai/learn/guides): Practical guidance for working with Hobson and choosing property software.
-- [Your documents are the source of truth](https://hobsonschoice.ai/learn/guides/your-documents-are-the-source-of-truth): How to review paper placement, missing links, possible wrong Units and status questions.
-- [A few useful tips](https://hobsonschoice.ai/learn/tutorials): Short demonstrations of papers, citations and the map; videos are in preparation.
+- [Useful information](https://hobsonschoice.ai/learn/guides): Broader reading on property records, lease management and choosing property software.
+- [Your documents are the source of truth](https://hobsonschoice.ai/learn/guides/your-documents-are-the-source-of-truth): How to review paper timelines, checking placement, missing links and status to ensure an accurate record.
+- [Useful guides](https://hobsonschoice.ai/learn/tutorials): Written guides to working with Hobson, starting with paper timelines and an accurate record.
 - [Glossary](https://hobsonschoice.ai/learn/glossary): Plain-English definitions of property and Hobson terminology.
 - [FAQ](https://hobsonschoice.ai/learn/faq): Answers about documents, evidence, security and pricing.
 - [Case studies](https://hobsonschoice.ai/learn/case-studies): Property workflow stories and implementation designs.

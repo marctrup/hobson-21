@@ -20,8 +20,8 @@ export const learningGuides: LearningGuide[] = [
   {
     slug: 'your-documents-are-the-source-of-truth',
     title: 'Your documents are the source of truth',
-    description: 'A short guide to reviewing paper placement, missing links, possible wrong Units and status questions in Hobson.',
-    introduction: 'A short guide to help you establish a document structure that is the source of truth.',
+    description: 'How to review paper timelines in Hobson, checking placement, missing links and status to ensure an accurate record.',
+    introduction: 'Review your paper timelines to ensure an accurate record. Check how the documents fit together, resolve uncertain placement and establish what the papers support.',
     sections: [
       {
         id: 'find-the-checks', title: 'Find the checks you want to review',

@@ -26,7 +26,7 @@ export default function LearningGuide() {
     <main id="guide-top">
       <header className="border-b border-border bg-wash">
         <div className="mx-auto max-w-6xl px-6 py-14 sm:py-20">
-          <Link to="/learn/guides" className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All guides</Link>
+          <Link to="/learn/tutorials" className="inline-flex items-center gap-2 text-sm text-primary underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Useful guides</Link>
           <p className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground"><BookOpen className="h-4 w-4" aria-hidden="true" />Working with Hobson</p>
           <h1 className="mt-5 max-w-3xl text-balance font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">{guide.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{guide.introduction}</p>
@@ -53,7 +53,7 @@ export default function LearningGuide() {
             {section.actionTable && <dl className="mt-6 divide-y divide-border rounded-2xl border border-border px-5 sm:px-6">{section.actionTable.map(action => <div key={action.label} className="grid gap-2 py-5 sm:grid-cols-[120px_minmax(0,1fr)] sm:gap-6"><dt className="font-semibold">{action.label}</dt><dd className="text-base leading-7 text-muted-foreground">{action.description}</dd></div>)}</dl>}
             {section.actions && <div className="mt-7"><h3 className="font-semibold">What you can do</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-base leading-7 text-muted-foreground">{section.actions.map(text => <li key={text}>{text}</li>)}</ul></div>}
           </section>)}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 text-sm text-primary"><Link to="/learn/guides" className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />All guides</Link><a href="#guide-top" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">Back to top<ArrowUp className="h-4 w-4" aria-hidden="true" /></a></div>
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-5 text-sm text-primary"><Link to="/learn/tutorials" className="inline-flex items-center gap-2 underline-offset-4 hover:underline"><ArrowLeft className="h-4 w-4" aria-hidden="true" />Useful guides</Link><a href="#guide-top" className="inline-flex items-center gap-2 underline-offset-4 hover:underline">Back to top<ArrowUp className="h-4 w-4" aria-hidden="true" /></a></div>
         </article>
       </div>
     </main>

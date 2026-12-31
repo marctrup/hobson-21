@@ -1,5 +1,10 @@
 # Roadmap
 
+## Learn collections
+- [x] Replace video tips with written Useful guides, beginning with the paper-timeline guide.
+- [x] Keep broader property and software articles in Useful information, separate from Hobson instructions.
+- [x] Verified collection navigation, guide return links and desktop/phone presentation; six existing page checks pass.
+
 ## Learn guides
 - [x] Add a Guides section, collection page and reusable article page for the supplied document and future guides.
 - [x] Verified Learn navigation, article contents links, direct entry, reload, missing-guide handling and phone layout; six existing page checks pass.
