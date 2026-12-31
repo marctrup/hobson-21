@@ -26,6 +26,8 @@ const DataProtection = lazy(() => import("../pages/DataProtection"));
 const BreachProtocol = lazy(() => import("../pages/BreachProtocol"));
 const RefundPolicy = lazy(() => import("../pages/RefundPolicy"));
 const Learn = lazy(() => import("../pages/Learn"));
+const LearnGuides = lazy(() => import("../pages/LearnGuides"));
+const LearningGuide = lazy(() => import("../pages/LearningGuide"));
 const LearnFaq = lazy(() => import("../pages/LearnFaq"));
 const LearnGlossary = lazy(() => import("../pages/LearnGlossary"));
 const LearnTutorials = lazy(() => import("../pages/LearnTutorials"));
@@ -178,6 +180,8 @@ const AppContent = () => {
                 <Route path="/breach-protocol" element={<BreachProtocol />} />
                 <Route path="/refund-policy" element={<RefundPolicy />} />
                 <Route path="/learn" element={<Learn />} />
+                <Route path="/learn/guides" element={<LearnGuides />} />
+                <Route path="/learn/guides/:slug" element={<LearningGuide />} />
                 <Route path="/learn/what-is-lease-management-software" element={<PropertyGuide slug="what-is-lease-management-software" />} />
                 <Route path="/learn/how-much-does-property-management-software-cost" element={<PropertyGuide slug="how-much-does-property-management-software-cost" />} />
                 <Route path="/learn/best-property-management-software-uk" element={<PropertyGuide slug="best-property-management-software-uk" />} />

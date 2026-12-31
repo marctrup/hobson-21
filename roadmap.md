@@ -1,5 +1,10 @@
 # Roadmap
 
+## Learn guides
+- [x] Add a Guides section, collection page and reusable article page for the supplied document and future guides.
+- [x] Verified Learn navigation, article contents links, direct entry, reload, missing-guide handling and phone layout; six existing page checks pass.
+- [ ] Original screenshots await Marc’s choice; anonymised written examples are used meanwhile.
+
 ## Homepage — separate work and trust
 - [x] Restore the original opening work animation without the withdrawn internal note.
 - [x] Give the supplied evidence its own static trust section; desktop and phone checked, animation progression and Pause/Resume verified, 15 focused checks pass.

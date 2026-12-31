@@ -35,6 +35,8 @@ ROUTES = [
     "/press",
     "/founder",
     "/learn",
+    "/learn/guides",
+    "/learn/guides/your-documents-are-the-source-of-truth",
     "/learn/faq",
     "/learn/glossary",
     "/learn/tutorials",

@@ -1,4 +1,4 @@
-import { propertyGuides } from "@/content/propertyGuides";
+import { LearningGuideCards } from "@/components/LearningGuideCards";
 import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import {
@@ -64,7 +64,6 @@ const CARDS: HubCard[] = [
     status: "",
     available: true,
   },
-  ...propertyGuides.map(guide => ({ to: `/learn/${guide.slug}`, icon: BookOpen, title: guide.title, description: guide.description, cta: "Read the guide", status: "", available: true })),
 ];
 
 const BRASS = "var(--brass)";
@@ -234,6 +233,18 @@ const Learn = () => {
                 </div>
               );
             })}
+          </div>
+        </section>
+        <section id="guides" aria-labelledby="guides-heading" className="border-t border-border bg-wash">
+          <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20">
+            <div className="mb-9 flex flex-wrap items-end justify-between gap-6">
+              <div>
+                <h2 id="guides-heading" className="font-serif text-3xl text-foreground sm:text-4xl">Guides</h2>
+                <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground">Practical guidance for working with Hobson, reviewing your papers and choosing property software.</p>
+              </div>
+              <Link to="/learn/guides" className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline">Browse all guides<ArrowRight className="h-4 w-4" aria-hidden="true" /></Link>
+            </div>
+            <LearningGuideCards />
           </div>
         </section>
       </main>

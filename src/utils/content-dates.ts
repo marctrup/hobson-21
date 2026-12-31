@@ -9,6 +9,9 @@ export const CONTENT_UPDATED: Record<string, string> = {
   "/property-management-software": "2026-09-23",
   "/property-portfolio-software": "2026-09-23",
   "/ai-lease-abstraction": "2026-09-23",
+  "/learn": "2026-12-31",
+  "/learn/guides": "2026-12-31",
+  "/learn/guides/your-documents-are-the-source-of-truth": "2026-12-31",
   "/learn/faq": "2026-09-23",
   "/learn/glossary": "2026-09-23",
 };
