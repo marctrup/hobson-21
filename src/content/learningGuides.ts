@@ -36,11 +36,6 @@ export const learningGuides: LearningGuide[] = [
           'The conclusion is the short statement in Hobson’s purple card. Read it first to see what Hobson found and which paper or chain needs a check. Select Show reasoning to open the dropdown and see the evidence Hobson used. The expanded reasoning may show what matches, what does not match, or why the paper remains unconfirmed.',
           'Compare the explanation with the source paper. Use View to inspect it, or Download if you need a copy. The conclusion and reasoning explain Hobson’s finding; they do not confirm the placement or status for you.',
         ],
-        example: {
-          title: 'An address match with a postcode mismatch',
-          finding: 'A check-in report records an inspection of the fourth floor about a month before the lease began. It gives a different postcode and does not identify the lease.',
-          reasoning: ['What matches: the floor and street address match the lease, and the inspection took place about a month before the lease began.', 'What does not match: the postcode in the report differs from the premises postcode in the lease.'],
-        },
       },
       {
         id: 'actions', title: 'Actions you can take',
@@ -55,7 +50,12 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'check-placement', title: '1. Check placement',
-        paragraphs: ['In the fourth-floor example above, the check-in report names the same floor and street as the lease and is dated about a month before the lease began. Its postcode differs from the lease, so Hobson flags the placement for a check.'],
+        paragraphs: ['In this fourth-floor example, the check-in report names the same floor and street as the lease and is dated about a month before the lease began. Its postcode differs from the lease, so Hobson flags the placement for a check.'],
+        example: {
+          title: 'An address match with a postcode mismatch',
+          finding: 'A check-in report records an inspection of the fourth floor about a month before the lease began. It gives a different postcode and does not identify the lease.',
+          reasoning: ['What matches: the floor and street address match the lease, and the inspection took place about a month before the lease began.', 'What does not match: the postcode in the report differs from the premises postcode in the lease.'],
+        },
         actions: ['Compare the addresses and the paper with the chain.', 'Choose Confirm if the report belongs there.', 'Use Move Paper if it belongs elsewhere.'],
       },
       {
