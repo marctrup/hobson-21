@@ -26,7 +26,7 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'find-the-checks', title: 'Find the checks you want to review',
         paragraphs: [
-          'In Papers, select filter **Chains to check** to focus on items Hobson has flagged. Open Check and select one or more categories: Check placement, Not yet placed, Possibly wrong Unit or Status question.',
+          'In Papers, select filter **Chains to check** to focus on items Hobson has flagged. Open **Check** and select one or more categories: **Check placement, Not yet placed, Possibly wrong Unit or Status question**.',
           'Use Paper type or Date to narrow the results further. Search can help you find a particular paper. All Papers shows the full collection; No papers shows Units with no papers recorded.',
         ],
       },
