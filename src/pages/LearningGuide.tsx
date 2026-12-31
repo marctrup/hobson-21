@@ -38,6 +38,10 @@ export default function LearningGuide() {
           <p className="mt-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground"><BookOpen className="h-4 w-4" aria-hidden="true" />Working with Hobson</p>
           <h1 className="mt-5 max-w-3xl text-balance font-serif text-4xl leading-tight sm:text-5xl lg:text-6xl">{guide.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{guide.introduction}</p>
+          {guide.reviewMessage && <aside aria-label={guide.reviewMessage.title} className="mt-8 max-w-3xl rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-6 sm:p-8">
+            <h2 className="font-serif text-2xl leading-tight sm:text-3xl">{guide.reviewMessage.title}</h2>
+            <p className="mt-4 max-w-2xl text-base leading-7 text-foreground">{guide.reviewMessage.text}</p>
+          </aside>}
         </div>
       </header>
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-12 sm:py-16 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-16">
