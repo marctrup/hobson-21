@@ -369,3 +369,5 @@
 
 ## Prototype Marketing — illustrative naming and simpler timeline
 - [x] Renamed the sample Unit to "Evans House" at "3–5 Burless Gardens, London W1S 3EP" so no real property or company name appears on the public page, and removed the "What would you like me to summarise?" bubble with its Current occupancy / Occupancy history buttons: the card now shows all five illustrative entries under one "Occupancy timeline" heading. 5 focused checks pass; card verified live with no page errors. Not published.
+## Case study — explain the current process and how the instructions were built
+- [x] Added a 'How it is done now' section listing the eight manual steps, and a 'How the instructions were built' section showing the team describing its own process to Hobson, Hobson writing it down, both checking it, and Hobson following it every time. Checked desktop and phone with no overflow or page errors.
