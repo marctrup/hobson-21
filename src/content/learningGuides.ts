@@ -22,7 +22,7 @@ export const learningGuides: LearningGuide[] = [
     slug: 'your-documents-are-the-source-of-truth',
     title: 'Your documents are the source of truth',
     description: 'How to review paper timelines in Hobson, checking placement, missing links and status to ensure an accurate record.',
-    introduction: 'One of our clients has more than 1,000 documents. Finding these issues by opening their papers one by one could take hours. Hobson brings them straight to your attention, turning that manual search into a focused, intelligent review, whether you have a handful of papers or thousands.',
+    introduction: 'One of our clients has more than 1,000 documents. Finding these issues by opening their papers one by one could take hours. Hobson brings them straight to your attention, turning that manual search into a focused, intelligent review.',
     reviewMessage: {
       title: 'A reliable record needs your review',
       text: 'To make the document record a reliable source of truth, you’ll need to confirm or resolve the flagged items. This guide shows you how.',
