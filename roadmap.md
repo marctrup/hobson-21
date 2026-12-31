@@ -24,6 +24,8 @@
 - [x] Add the supplied AI finding: duplicates removed from the organised view only, and an inventory report belonging to Flat 2 Golders Green Road for occupant Paul Smith from 2nd December 2025 kept out of 32 HG for the user’s decision.
 
 ## First case study — new lettings
+- [x] Simplify the article around the supplied approval flow, a clear ten-day estimated annual saving and the wider opportunity across business flows.
+- [x] Verified the revised case study and collection card at desktop and phone sizes: seven connected steps, decision branches, estimate qualification, email and return links; no overflow or page errors. Six public-page checks pass.
 - [x] Build the supplied anonymous commercial-property story as a visual article, with estimated savings, connected before/after workflows, separate human approvals and no implied direct QUBE integration; desktop and phone verified without errors or overflow, and six public-route checks pass.
 - [ ] Refresh crawler copies and publish when Marc asks.
 
