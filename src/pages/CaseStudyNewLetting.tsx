@@ -75,12 +75,12 @@ const CaseStudyNewLetting = () => (
               </div>
               <div className="rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">One flow. Every year.</p>
-                <p className="mt-3 font-serif text-6xl leading-none tracking-tight sm:text-7xl">10 <span className="text-2xl sm:text-3xl">working days</span></p>
+                <p className="mt-3 font-serif text-6xl leading-none tracking-tight sm:text-7xl">13 <span className="text-2xl sm:text-3xl">working days</span></p>
                 <p className="mt-4 text-lg font-medium">Potentially freed for better work.</p>
-                <p className="mt-5 border-t border-statement-rule pt-4 text-sm leading-6 text-muted-foreground">45 minutes × 2 lettings a week × 52 weeks<br /><strong className="font-semibold text-foreground">78 hours, roughly 10 working days.</strong></p>
+                <p className="mt-5 border-t border-statement-rule pt-4 text-sm leading-6 text-muted-foreground">60 minutes × 2 lettings a week × 52 weeks<br /><strong className="font-semibold text-foreground">104 hours, roughly 13 working days.</strong></p>
               </div>
             </div>
-            <p className="mt-6 text-xs leading-5 text-muted-foreground">Estimated opportunity based on the existing process, not measured savings. Assumes the full 45 minutes is saved per letting, with eight-hour working days. Actual savings need validation.</p>
+            <p className="mt-6 text-xs leading-5 text-muted-foreground">Estimated opportunity based on the existing process, not measured savings. Assumes the full 60 minutes is saved per letting, with eight-hour working days. Actual savings need validation.</p>
           </div>
         </header>
 
@@ -104,7 +104,7 @@ const CaseStudyNewLetting = () => (
               );
             })}
           </ol>
-          <p className="mt-6 text-sm leading-6 text-muted-foreground">About 45 minutes of administration each time, with the work passing between departments.</p>
+          <p className="mt-6 text-sm leading-6 text-muted-foreground">About 60 minutes of administration each time, with the work passing between departments.</p>
         </section>
 
         <section className="border-y border-statement-rule bg-gradient-to-br from-statement to-statement-end" aria-labelledby="instructions-heading">

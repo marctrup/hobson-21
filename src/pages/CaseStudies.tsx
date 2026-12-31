@@ -67,7 +67,7 @@ const CaseStudies = () => {
                   A new let.<br />Less administration.
                 </h2>
                 <p className="mt-5 max-w-xl text-[15px] leading-7" style={{ color: MUTED }}>
-                  One new-letting flow. Less repetitive work. Around ten working days a year potentially freed, without replacing QUBE.
+                  One new-letting flow. Less repetitive work. Around thirteen working days a year potentially freed, without replacing QUBE.
                 </p>
                 <div className="mt-8 flex items-center justify-between border-t border-bone pt-5 text-sm font-medium">
                   <span className="text-primary">Read the case study</span>
@@ -76,19 +76,19 @@ const CaseStudies = () => {
               </div>
               <div className="flex flex-col justify-center border-t border-bone p-7 sm:p-10 lg:border-l lg:border-t-0" style={{ backgroundColor: "var(--bone-wash)" }}>
                 <Workflow className="h-6 w-6 text-primary" />
-                <p className="mt-6 font-serif text-4xl font-normal tracking-tight" style={{ color: BRASS }}>10 working days</p>
+                <p className="mt-6 font-serif text-4xl font-normal tracking-tight" style={{ color: BRASS }}>13 working days</p>
                 <p className="mt-2 text-sm leading-6" style={{ color: MUTED }}>Potential annual saving on this one flow.</p>
                 <div className="my-6 h-px" style={{ backgroundColor: "var(--bone)" }} />
                 <div className="flex items-start gap-3">
                   <Clock3 className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <p className="text-sm leading-6" style={{ color: INK }}>
-                    <strong>45 minutes</strong> of administration per letting, twice a week.
+                    <strong>60 minutes</strong> of administration per letting, twice a week.
                   </p>
                 </div>
                 <div className="mt-3 flex items-start gap-3">
                   <CalendarDays className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                   <p className="text-sm leading-6" style={{ color: INK }}>
-                    <strong>78 hours a year.</strong> Estimated, not measured; actual savings need validation.
+                    <strong>104 hours a year.</strong> Estimated, not measured; actual savings need validation.
                   </p>
                 </div>
               </div>

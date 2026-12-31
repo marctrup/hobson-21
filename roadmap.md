@@ -26,6 +26,7 @@
 ## First case study — new lettings
 - [x] Simplify the article around the supplied approval flow, a clear ten-day estimated annual saving and the wider opportunity across business flows.
 - [x] Verified the revised case study and collection card at desktop and phone sizes: seven connected steps, decision branches, estimate qualification, email and return links; no overflow or page errors. Six public-page checks pass.
+- [x] Restated the estimate on a 60-minute basis: 60 minutes x 2 lettings a week x 52 weeks = 104 hours, roughly 13 working days, across the case study and its collection card.
 - [x] Build the supplied anonymous commercial-property story as a visual article, with estimated savings, connected before/after workflows, separate human approvals and no implied direct QUBE integration; desktop and phone verified without errors or overflow, and six public-route checks pass.
 - [ ] Refresh crawler copies and publish when Marc asks.
 
