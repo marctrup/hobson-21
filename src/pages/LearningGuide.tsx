@@ -50,12 +50,19 @@ export default function LearningGuide() {
           <ol className="mt-5 space-y-4 text-sm leading-relaxed">{guide.sections.map(section => <li key={section.id}><a href={`#${section.id}`} className="text-muted-foreground underline-offset-4 hover:text-primary hover:underline">{section.title}</a></li>)}</ol>
         </nav>
         <article className="min-w-0 max-w-3xl">
-          <p className="mb-10 border-l-2 border-primary pl-5 text-sm leading-6 text-muted-foreground">The examples below are adapted from the supplied guide. Property addresses and people’s names have been removed. They explain the checks, not actions you can take on this page.</p>
-          {guide.sections.map((section, index) => <section key={section.id} id={section.id} className="mb-12 scroll-mt-28 border-b border-border pb-12 last:mb-0">
-            {index === 3 && <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">Four situations Hobson may flag</p>}
+          <p className="mb-10 border-l-2 border-primary pl-5 text-sm leading-6 text-muted-foreground">{guide.exampleNotice ?? 'The examples below are adapted from the supplied guide. Property addresses and people’s names have been removed. They explain the checks, not actions you can take on this page.'}</p>
+          {guide.sections.map(section => <section key={section.id} id={section.id} className="mb-12 scroll-mt-28 border-b border-border pb-12 last:mb-0">
+            {section.eyebrow && <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-primary">{section.eyebrow}</p>}
             <h2 className="mb-6 font-serif text-3xl leading-tight">{section.title}</h2>
-            {index >= 3 && <h3 className="mb-3 text-base font-semibold">What Hobson found</h3>}
+            {section.paragraphHeading && <h3 className="mb-3 text-base font-semibold">{section.paragraphHeading}</h3>}
             {section.paragraphs.map(text => <p key={text} className="mb-4 text-base leading-8 text-muted-foreground">{renderInline(text)}</p>)}
+            {section.image && <figure className="my-8 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+              <img src={section.image.src} alt={section.image.alt} loading="lazy" className="h-auto w-full" />
+              <figcaption className="border-t border-border bg-wash p-5 text-sm leading-6 text-muted-foreground">
+                <p>{section.image.caption}</p>
+                <a href={section.image.src} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block font-medium text-primary underline underline-offset-4">Open builder image full size<span className="sr-only"> (opens in a new tab)</span></a>
+              </figcaption>
+            </figure>}
             {section.example && <aside aria-label={section.example.title} className="my-7 rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-6 sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Example</p>
               <h3 className="mt-3 text-lg font-semibold leading-snug">{section.example.title}</h3>

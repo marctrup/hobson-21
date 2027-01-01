@@ -1,5 +1,9 @@
 # Roadmap
 
+## Building Instructions guide
+- [x] Add the supplied practical guide with the original builder screenshot and Level 2 rent-review example to Useful guides.
+- [x] Verified collection navigation, full-size image, eight contents links, twelve-step example, reload and existing guide presentation at desktop and phone sizes; six public-page tests pass.
+
 ## Learn collections
 - [x] Replace video tips with written Useful guides, beginning with the paper-timeline guide.
 - [x] Keep broader property and software articles in Useful information, separate from Hobson instructions.

@@ -37,6 +37,7 @@ ROUTES = [
     "/learn",
     "/learn/guides",
     "/learn/guides/your-documents-are-the-source-of-truth",
+    "/learn/guides/building-instructions-with-hobson",
     "/learn/faq",
     "/learn/glossary",
     "/learn/tutorials",

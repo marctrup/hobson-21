@@ -59,7 +59,7 @@ const CARDS: HubCard[] = [
     icon: FileText,
     title: "Useful guides",
     description:
-      "Practical guidance for working with Hobson, starting with paper timelines and an accurate record.",
+      "Practical guidance for reviewing paper timelines and building reusable Instructions with Hobson.",
     cta: "Read the guides",
     status: "",
     available: true,

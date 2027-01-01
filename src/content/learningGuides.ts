@@ -1,7 +1,12 @@
+import instructionBuilder from '@/assets/guides/instruction-builder.png.asset.json';
+
 export type LearningGuideSection = {
   id: string;
   title: string;
   paragraphs: string[];
+  eyebrow?: string;
+  paragraphHeading?: string;
+  image?: { src: string; alt: string; caption: string };
   example?: { title: string; finding: string; reasoning: string[] };
   actions?: string[];
   actionTable?: { label: string; description: string }[];
@@ -12,6 +17,7 @@ export type LearningGuide = {
   title: string;
   description: string;
   introduction: string;
+  exampleNotice?: string;
   reviewMessage?: { title: string; text: string };
   sections: LearningGuideSection[];
 };
@@ -55,6 +61,7 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'check-placement', title: '1. Check placement',
+        eyebrow: 'Four situations Hobson may flag', paragraphHeading: 'What Hobson found',
         paragraphs: ['In this fourth-floor example, the check-in report names the same floor and street as the lease and is dated about a month before the lease began. Its postcode differs from the lease, so Hobson flags the placement for a check.'],
         example: {
           title: 'An address match with a postcode mismatch',
@@ -64,7 +71,7 @@ export const learningGuides: LearningGuide[] = [
         actions: ['Compare the addresses and the paper with the chain.', 'Choose Confirm if the report belongs there.', 'Use Move Paper if it belongs elsewhere.'],
       },
       {
-        id: 'not-yet-placed', title: '2. Not yet placed',
+        id: 'not-yet-placed', title: '2. Not yet placed', paragraphHeading: 'What Hobson found',
         paragraphs: ['The rent review memoranda in this example refer to a lease dated 24 October 1977. Hobson has not found that lease, and the 1988 ground lease has different parties and premises. The association is therefore unconfirmed and the memoranda remain unplaced.'],
         example: {
           title: 'A missing lease prevents a confirmed link',
@@ -74,7 +81,7 @@ export const learningGuides: LearningGuide[] = [
         actions: ['Look for the 1977 lease and check its date, parties and premises.', 'Choose Place when you can identify the correct chain.', 'Use Move Paper if the memorandum belongs to another Unit.', 'Leave it unplaced while the link remains unclear.'],
       },
       {
-        id: 'possibly-wrong-unit', title: '3. Possibly wrong Unit',
+        id: 'possibly-wrong-unit', title: '3. Possibly wrong Unit', paragraphHeading: 'What Hobson found',
         paragraphs: ['The licence in this example concerns a Bin Store, not the Restaurant premises recorded for this Unit. A referenced supplemental underlease also describes the Bin Store. Hobson flags a possibly wrong Unit, and the paper remains not yet placed.'],
         example: {
           title: 'A Bin Store paper in a Restaurant Unit',
@@ -84,7 +91,7 @@ export const learningGuides: LearningGuide[] = [
         actions: ['Check the Unit names and premises in the paper.', 'Choose Move Paper if it belongs to the Bin Store Unit.', 'Choose Keep here if it is relevant to the Restaurant Unit despite the difference Hobson identified.'],
       },
       {
-        id: 'status-question', title: '4. Status question',
+        id: 'status-question', title: '4. Status question', paragraphHeading: 'What Hobson found',
         paragraphs: ['The car park lease in this example is marked “Term ended”, so Hobson has raised a status question. That label alone does not establish whether the occupation continued or ended.'],
         example: {
           title: 'A term end is not confirmation that occupation ended',
@@ -92,6 +99,134 @@ export const learningGuides: LearningGuide[] = [
           reasoning: ['What the papers show: the Business Lease dated 10 February 2000 states that the term began on 9 February 2000 and ended on 23 June 2009.', 'What we need from you: did the tenant vacate or otherwise end its occupation on or after 23 June 2009? If so, provide the date and any available evidence. If occupation continued, provide details of the continuing arrangement.'],
         },
         actions: ['Check the term dates and any later renewal, extension, variation or evidence that occupation continued.', 'Use Set status to mark the chain Current or No longer current when the papers support that decision.', 'Keep Needs attention while the position remains unclear.'],
+      },
+    ],
+  },
+  {
+    slug: 'building-instructions-with-hobson',
+    title: 'Building Instructions with Hobson',
+    description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
+    introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into an Instruction you can use again.',
+    exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a compliance flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',
+    reviewMessage: {
+      title: 'One Instruction. Many Responsibilities.',
+      text: 'An Instruction is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same Instruction can guide many Responsibilities.',
+    },
+    sections: [
+      {
+        id: 'two-ways-to-build', title: 'Two ways to build',
+        paragraphs: ['Start with a blank canvas, or describe the outcome in chat and ask me to suggest a first flow. You can move between the two as you review it.'],
+        actionTable: [
+          { label: 'Build with blocks', description: 'Add and arrange reusable blocks yourself. Set the order and choose what each block should do.' },
+          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to blocks for direct changes.' },
+        ],
+      },
+      {
+        id: 'start-an-instruction', title: '1. Start an Instruction',
+        paragraphs: [
+          'Open **Instructions** from the left navigation and choose **New instruction**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
+          'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with blocks** for an empty canvas.',
+          'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built instructions** takes you back to your saved Instructions.',
+        ],
+        image: {
+          src: instructionBuilder.url,
+          alt: 'Instruction builder showing chat on the left and a suggested compliance flow on the right, with Build with blocks, Built instructions, Try it and Publish controls.',
+          caption: 'The builder screen: discuss the Instruction on the left, review the suggested flow on the right. This supplied screenshot shows a compliance example.',
+        },
+      },
+      {
+        id: 'shape-the-flow', title: '2. Shape the flow',
+        paragraphs: ['Keep the order close to how the work actually happens. Each block should serve the outcome you have described.'],
+        actions: [
+          'Use the **+** control between steps to add a block where you need it.',
+          'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
+          'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
+          'Check that each connected service is available to the user. Label demo options as examples until the connection is live.',
+        ],
+      },
+      {
+        id: 'building-blocks', title: 'The building blocks',
+        paragraphs: ['Blocks are reusable actions. The same block can appear in different Instructions, with different papers, records, people or services selected for each job.'],
+        actionTable: [
+          { label: 'Find papers', description: 'Find papers relevant to the Responsibility.' },
+          { label: 'Collect details', description: 'Gather the information needed to continue.' },
+          { label: 'Check requirements', description: 'Identify what must be done, by whom and when.' },
+          { label: 'Compare evidence', description: 'Compare papers, records or reported information.' },
+          { label: 'Find external information', description: 'Find approved information from an external source.' },
+          { label: 'Connect to a service', description: 'Use an available service to retrieve information or carry out an authorised action.' },
+          { label: 'Calculate', description: 'Calculate using confirmed information and show the working.' },
+          { label: 'Reconcile a balance', description: 'Bring charges, payments and approved adjustments together to show what is due or refundable.' },
+          { label: 'Prepare a draft', description: 'Turn gathered information into a summary or draft for review.' },
+          { label: 'Build a spreadsheet', description: 'Create or fill a spreadsheet using the gathered information.' },
+          { label: 'Update a record', description: 'Save confirmed information and keep its source.' },
+          { label: 'Confirm or correct information', description: 'Ask someone to confirm a detail or provide a correction.' },
+          { label: 'Assign an action', description: 'Give someone a task and track what needs doing.' },
+          { label: 'Send communication', description: 'Prepare or send a message to the right person.' },
+          { label: 'Approve or reject', description: 'Ask someone to review and decide.' },
+          { label: 'Monitor a date or event', description: 'Bring an upcoming date or event back for attention.' },
+          { label: 'Wait', description: 'Pause until a set time or event before continuing.' },
+          { label: 'At the same time', description: 'Run two or more steps in parallel.' },
+          { label: 'Choose a path', description: 'Continue along the appropriate route based on an answer or condition.' },
+        ],
+      },
+      {
+        id: 'rent-review-example', title: 'A Level 2 example: CPI/RPI rent review',
+        eyebrow: 'Put the blocks to work',
+        paragraphs: [
+          'This example combines saved lease information, an upcoming review date, confirmation and approval, one service connection to Xero, and a defined rent calculation.',
+          'Start it from chat, or bring it forward when the configured date window is reached. Level 2 means a guided flow with a date or event, follow-up or approval, and a straightforward calculation or one standard service connection.',
+        ],
+        example: {
+          title: 'Describe the outcome',
+          finding: '“Help us prepare an upcoming CPI/RPI rent review. Find the lease and later rent papers, establish the review mechanism and dates, confirm the rent on file, retrieve the agreed index after approval, calculate the reviewed rent, check rent charges in Xero and prepare a summary for approval.”',
+          reasoning: ['The lease determines the method, dates and index period.', 'The responsible person confirms the rent; the authorised reviewer approves the result.', 'Xero is used only if connected and authorised, and only to retrieve rent charges.'],
+        },
+        actionTable: [
+          { label: '1. Monitor a date or event', description: 'Bring the review back within the agreed lead time, or let the user start it.' },
+          { label: '2. Find papers', description: 'Find the lease or tenancy agreement, notices, rent changes and rent review memorandums.' },
+          { label: '3. Check requirements', description: 'Establish the review method, dates, index period and notice or procedural requirements from the papers.' },
+          { label: '4. Confirm or correct information', description: 'Ask the responsible Property Manager to confirm the current rent shown on file.' },
+          { label: '5. Approve or reject', description: 'Obtain approval before retrieving or using external index information.' },
+          { label: '6. Find external information', description: 'Retrieve the required CPI or RPI figures from the approved official source, such as the ONS, for the period specified by the lease.' },
+          { label: '7. Connect to a service', description: 'If connected and authorised, retrieve rent charges only from Xero.' },
+          { label: '8. Calculate', description: 'Apply the lease’s review mechanism using confirmed rent and approved index figures. Apportion rent only if the dates require it.' },
+          { label: '9. Compare evidence', description: 'Compare the reviewed rent and effective date with the rent charges retrieved from Xero.' },
+          { label: '10. Prepare a draft', description: 'Show the source figures, calculation, effective date and any unresolved issue in a concise review summary.' },
+          { label: '11. Approve or reject', description: 'Send the summary to the authorised reviewer for a decision.' },
+          { label: '12. Update a record', description: 'After approval, save the confirmed reviewed rent with its source and effective date.' },
+        ],
+      },
+      {
+        id: 'choose-the-options', title: 'Choose the options for this build',
+        paragraphs: ['Set the choices for each block to match this rent review, rather than leaving the scope open-ended.'],
+        actionTable: [
+          { label: 'Find papers', description: 'Lease or tenancy agreement; notices; rent changes; rent review memorandums.' },
+          { label: 'Find external information', description: 'The CPI or RPI series and values from an official source, for the period required by the lease.' },
+          { label: 'Connect to a service', description: 'Xero, with rent charges only selected.' },
+          { label: 'Calculate', description: 'CPI/RPI rent review, with apportioned rent only where required.' },
+          { label: 'Compare evidence', description: 'The calculated rent and effective date against rent charges in Xero.' },
+        ],
+      },
+      {
+        id: 'keep-the-flow-reliable', title: 'Keep the flow reliable',
+        paragraphs: ['Preparation is mine. The decision is yours. Make the confirmation and approval points explicit before you use the Instruction.'],
+        actions: [
+          'Treat the figure as **rent on file** until the responsible person confirms it.',
+          'Do not retrieve or apply index data before the required approval.',
+          'Keep Xero to rent charges in this example. Do not add payments, service charges or a final tenant balance.',
+          'Show the inputs, index period, formula, rounding and result so the reviewer can check the working.',
+          'Do not save the reviewed rent as confirmed until the authorised reviewer approves it.',
+          'If a paper, date, rent figure or review mechanism is missing or conflicts with another source, explain what needs resolving and leave the result unconfirmed.',
+        ],
+      },
+      {
+        id: 'try-review-and-publish', title: '3. Try, review and publish',
+        paragraphs: [
+          'Review each step and its side-panel choices. Remove anything that does not serve the outcome.',
+          'Use **Try it** with a sample Unit and papers. Check that the flow requests the intended confirmation and approval, and that the calculation can be traced to its sources.',
+          'Return to the editor to correct gaps. **Publish** when the steps, service scope, permissions and hand-offs are ready for the intended users.',
+          'Return later through **Built instructions**. A published Instruction can guide new rent-review Responsibilities. Editing it should not silently change a Responsibility already in progress.',
+        ],
       },
     ],
   },
