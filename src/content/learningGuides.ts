@@ -1,4 +1,4 @@
-import instructionBuilder from '@/assets/guides/instruction-builder.png.asset.json';
+import instructionBuilder from '@/assets/guides/instruction-builder-termination.png.asset.json';
 
 export type LearningGuideSection = {
   id: string;
@@ -107,7 +107,7 @@ export const learningGuides: LearningGuide[] = [
     title: 'Building Instructions with Hobson',
     description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
     introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into an Instruction you can use again.',
-    exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a compliance flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',
+    exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a termination flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',
     reviewMessage: {
       title: 'One Instruction. Many Responsibilities.',
       text: 'An Instruction is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same Instruction can guide many Responsibilities.',
@@ -117,7 +117,7 @@ export const learningGuides: LearningGuide[] = [
         id: 'two-ways-to-build', title: 'Two ways to build',
         paragraphs: ['Start with a blank canvas, or describe the outcome in chat and ask me to suggest a first flow. You can move between the two as you review it.'],
         actionTable: [
-          { label: 'Build with blocks', description: 'Add and arrange reusable blocks yourself. Set the order and choose what each block should do.' },
+          { label: 'Build with blocks', description: 'Drag and drop reusable blocks into the workflow panel to build manually. Set the order and choose what each block should do.' },
           { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to blocks for direct changes.' },
         ],
       },
@@ -130,14 +130,15 @@ export const learningGuides: LearningGuide[] = [
         ],
         image: {
           src: instructionBuilder.url,
-          alt: 'Instruction builder showing chat on the left and a suggested compliance flow on the right, with Build with blocks, Built instructions, Try it and Publish controls.',
-          caption: 'The builder screen: discuss the Instruction on the left, review the suggested flow on the right. This supplied screenshot shows a compliance example.',
+          alt: 'Instruction builder showing chat on the left, reusable blocks in the middle and a termination workflow on the right, with Build with blocks, Built instructions, Try it and Publish controls.',
+          caption: 'The builder screen: discuss the Instruction on the left, drag and drop reusable blocks from the middle into the workflow panel on the right when building manually. This supplied screenshot shows a termination example.',
         },
       },
       {
         id: 'shape-the-flow', title: '2. Shape the flow',
         paragraphs: ['Keep the order close to how the work actually happens. Each block should serve the outcome you have described.'],
         actions: [
+          'When building manually, **drag and drop** reusable blocks into the **workflow panel** in the order you need.',
           'Use the **+** control between steps to add a block where you need it.',
           'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
           'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
