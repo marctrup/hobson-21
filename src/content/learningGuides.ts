@@ -117,7 +117,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: ['Start with a blank Responsibility panel, or describe the outcome in chat and ask me to suggest an initial sequence. You can move between the two as you review it.'],
         actionTable: [
           { label: 'Build with Instruction Blocks', description: 'Drag and drop reusable Instruction Blocks into the Responsibility panel to build manually. Set the order and choose what each Instruction Block should do.' },
-          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed sequence, keep discussing it, then choose Review with Instruction Blocks for direct changes.' },
+          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed sequence, keep discussing it, then choose Review for direct changes.' },
           { label: 'Responsibility levels', description: 'See what makes a Responsibility Simple, Guided, Coordinated or Bespoke.', link: { to: '/learn/guides/understanding-workflow-levels', label: 'Understanding Responsibility levels' } },
         ],
       },
@@ -126,7 +126,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: [
           'Open **Instructions** from the left navigation and choose **+ Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
           'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for an initial sequence, or **Build with Instruction Blocks** for an empty Responsibility panel.',
-          'Review the suggested sequence first. Select **Build with Instruction Blocks** or **Review with Instruction Blocks** to edit the Instruction Blocks. Use **Return to Built Responsibilities** to go back to your saved Responsibilities.',
+          'Review the suggested sequence first. Select **Build with Instruction Blocks** or **Review** to edit the Instruction Blocks. Use **Return to Built Responsibilities** to go back to your saved Responsibilities.',
         ],
         blockFlow: {
           title: 'Example Responsibility: arrange and follow up a repair',
