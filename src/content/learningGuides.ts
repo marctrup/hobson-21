@@ -9,7 +9,7 @@ export type LearningGuideSection = {
   image?: { src: string; alt: string; caption: string };
   example?: { title: string; finding: string; reasoning: string[] };
   actions?: string[];
-  actionTable?: { label: string; description: string }[];
+  actionTable?: { label: string; description: string; link?: { to: string; label: string } }[];
 };
 
 export type LearningGuide = {
@@ -267,6 +267,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: ['Work continues over time and may branch or run in parallel. It can combine multiple stages, independent approval gates, external information, calculations or multiple standard services. I track progress and exceptions.'],
         actionTable: [
           { label: 'Example workflow', description: 'Tenant Issue: Investigate, Resolve and Follow Up.' },
+          { label: 'Client workflow', description: 'A new let: connected stages, email authorisation, reviewer approval and Accounts handover.', link: { to: '/learn/case-studies/new-letting-less-administration#flow-heading', label: 'See the client’s new-letting workflow' } },
           { label: 'Building blocks', description: 'Collect details · Find papers · Check requirements · Compare evidence · Choose a path · At the same time · Assign an action · Approve or reject · Connect to a service · Send communication · Monitor a date or event · Update a record.' },
         ],
       },
