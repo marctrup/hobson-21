@@ -72,6 +72,7 @@ const CaseStudyNewLetting = () => (
                 <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">Case study · Commercial property</p>
                 <h1 className="mt-4 font-serif text-4xl leading-[1.1] tracking-tight sm:text-5xl">A new let.<br />Less administration.</h1>
                 <p className="mt-5 max-w-lg text-lg leading-7 text-muted-foreground">Reading leases. Filling forms. Chasing emails. I take on the repetition. Your team keeps the decisions.</p>
+                <p className="mt-5 max-w-lg text-sm leading-6 text-muted-foreground">This is a <Link to="/learn/guides/understanding-workflow-levels#coordinated" className="font-medium text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary">Level 3 Responsibility</Link>: ongoing work with parallel paths and separate approvals.</p>
               </div>
               <div className="rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-7 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">One flow. Every year.</p>
