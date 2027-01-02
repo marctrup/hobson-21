@@ -132,8 +132,8 @@ export const learningGuides: LearningGuide[] = [
           title: 'Example Responsibility: arrange and follow up a repair',
           introduction: 'Your instructions: “Look after this repair. Check the request, prepare the details for our chosen contractor, ask me to approve them, then follow up until the work is confirmed complete.”',
           steps: [
-            { block: 'Collect details', text: 'Gather the repair request, Unit, reported problem, access details and the landlord and tenant obligations.' },
             { block: 'Find papers', text: 'Find relevant reports and maintenance records.' },
+            { block: 'Collect details', text: 'Gather the repair request, Unit, reported problem, access details and the landlord and tenant obligations.' },
             { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm the scope and chosen contractor.' },
             { block: 'Prepare a draft', text: 'Prepare the repair details with the scope, contractor and agreed timing.' },
             { block: 'Approve or reject', text: 'The authorised person checks the draft and decides whether it may be sent.', gate: 'Approved: continue below. Rejected: return to the draft for changes. Nothing is sent without approval.' },
