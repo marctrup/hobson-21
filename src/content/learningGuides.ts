@@ -149,18 +149,7 @@ export const learningGuides: LearningGuide[] = [
         },
       },
       {
-        id: 'shape-the-flow', title: '2. Shape the flow',
-        paragraphs: ['Keep the order close to how the work actually happens. Each block should serve the outcome you have described.'],
-        actions: [
-          'When building manually, **drag and drop** reusable blocks into the **workflow panel** in the order you need.',
-          'Use the **+** control between steps to add a block where you need it.',
-          'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
-          'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
-          'Check that each connected service is available to the user. Label demo options as examples until the connection is live.',
-        ],
-      },
-      {
-        id: 'building-blocks', title: 'The building blocks',
+        id: 'building-blocks', title: '2. Building blocks',
         paragraphs: ['Blocks are reusable actions. The same block can appear in different workflows, with different papers, records, people or services selected for each job.'],
         actionTable: [
           { label: 'Find papers', description: 'Find papers relevant to the Responsibility.' },
@@ -182,6 +171,17 @@ export const learningGuides: LearningGuide[] = [
           { label: 'Wait', description: 'Pause until a set time or event before continuing.' },
           { label: 'At the same time', description: 'Run two or more steps in parallel.' },
           { label: 'Choose a path', description: 'Continue along the appropriate route based on an answer or condition.' },
+        ],
+      },
+      {
+        id: 'shape-the-flow', title: '3. Shape the flow',
+        paragraphs: ['Keep the order close to how the work actually happens. Each block should serve the outcome you have described.'],
+        actions: [
+          'When building manually, **drag and drop** reusable blocks into the **workflow panel** in the order you need.',
+          'Use the **+** control between steps to add a block where you need it.',
+          'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
+          'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
+          'Check that each connected service is available to the user. Label demo options as examples until the connection is live.',
         ],
       },
       {
@@ -224,7 +224,7 @@ export const learningGuides: LearningGuide[] = [
         ],
       },
       {
-        id: 'try-review-and-publish', title: '3. Try, review and publish',
+        id: 'try-review-and-publish', title: '4. Try, review and publish',
         paragraphs: [
           'Review each step and its side-panel choices. Remove anything that does not serve the outcome.',
           'Use **Try it** with a sample Unit and papers. Check that the flow requests the intended confirmation and approval, and that the calculation can be traced to its sources.',
