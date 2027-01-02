@@ -104,7 +104,7 @@ export const learningGuides: LearningGuide[] = [
   },
   {
     slug: 'building-instructions-with-hobson',
-    title: 'Building Instructions with Hobson',
+    title: 'Building workflows with Hobson',
     description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
     introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into an Instruction you can use again.',
     exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a termination flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',

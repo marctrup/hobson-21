@@ -24,7 +24,7 @@ Hobson organises everything around a simple hierarchy: Portfolio > Unit Group > 
 - [Learn hub](https://hobsonschoice.ai/learn): Guides, case studies, FAQs and glossary.
 - [Useful information](https://hobsonschoice.ai/learn/guides): Broader reading on property records, lease management and choosing property software.
 - [Your documents are the source of truth](https://hobsonschoice.ai/learn/guides/your-documents-are-the-source-of-truth): How to review paper timelines, checking placement, missing links and status to ensure an accurate record.
-- [Building Instructions with Hobson](https://hobsonschoice.ai/learn/guides/building-instructions-with-hobson): Create reusable workflows with building blocks or a suggested flow, including a Level 2 CPI/RPI rent-review example.
+- [Building workflows with Hobson](https://hobsonschoice.ai/learn/guides/building-instructions-with-hobson): Create reusable workflows with building blocks or a suggested flow, including a Level 2 CPI/RPI rent-review example.
 - [Understanding workflow levels](https://hobsonschoice.ai/learn/guides/understanding-workflow-levels): Simple, Guided, Coordinated and Bespoke workflows, with property examples and building blocks.
 - [Useful guides](https://hobsonschoice.ai/learn/tutorials): Written guides to working with Hobson, starting with paper timelines and an accurate record.
 - [Glossary](https://hobsonschoice.ai/learn/glossary): Plain-English definitions of property and Hobson terminology.
