@@ -118,6 +118,7 @@ export const learningGuides: LearningGuide[] = [
         actionTable: [
           { label: 'Build with blocks', description: 'Drag and drop reusable blocks into the workflow panel to build manually. Set the order and choose what each block should do.' },
           { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to blocks for direct changes.' },
+          { label: 'Workflow levels', description: 'See what makes a workflow Simple, Guided, Coordinated or Bespoke.', link: { to: '/learn/guides/understanding-workflow-levels', label: 'Understanding workflow levels' } },
         ],
       },
       {
