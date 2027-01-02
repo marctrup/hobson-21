@@ -25,7 +25,7 @@ export type LearningGuide = {
 export const learningGuides: LearningGuide[] = [
   {
     slug: 'your-documents-are-the-source-of-truth',
-    title: 'Your documents are the source of truth',
+    title: 'Your papers are the source of truth',
     description: 'How to review paper timelines in Hobson, checking placement, missing links and status to ensure an accurate record.',
     introduction: 'One of our clients has more than 1,000 documents. Finding these issues by opening their papers one by one could take hours. Hobson brings them straight to your attention, turning that manual search into a focused, intelligent review.',
     reviewMessage: {
