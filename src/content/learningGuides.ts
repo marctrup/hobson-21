@@ -104,7 +104,7 @@ export const learningGuides: LearningGuide[] = [
   {
     slug: 'building-instructions-with-hobson',
     title: 'Building Responsibilities with Hobson',
-    description: 'Create reusable Responsibilities with Hobson, using Instruction Blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
+    description: 'Give Hobson Responsibilities, using Instruction Blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
     introduction: 'Tell me how the work should go, or arrange the Instruction Blocks yourself. Together we can turn your process into a Responsibility you can use again.',
     exampleNotice: 'This guide shows two example Responsibilities: arranging a repair and preparing a rent review. This page does not start a Responsibility, contact anyone or connect to Xero.',
     reviewMessage: {
