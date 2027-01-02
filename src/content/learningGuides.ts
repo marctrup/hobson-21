@@ -27,10 +27,10 @@ export const learningGuides: LearningGuide[] = [
     slug: 'your-documents-are-the-source-of-truth',
     title: 'Your papers are the source of truth',
     description: 'How to review paper timelines in Hobson, checking placement, missing links and status to ensure an accurate record.',
-    introduction: 'One of our clients has more than 1,000 documents. Finding these issues by opening their papers one by one could take hours. Hobson brings them straight to your attention, turning that manual search into a focused, intelligent review.',
+    introduction: 'One of our clients has more than 1,000 papers. Finding these issues by opening their papers one by one could take hours. Hobson brings them straight to your attention, turning that manual search into a focused, intelligent review.',
     reviewMessage: {
       title: 'A reliable record needs your review',
-      text: 'To make the document record a reliable source of truth, you’ll need to confirm or resolve the flagged items. This guide shows you how.',
+      text: 'To make the paper record a reliable source of truth, you’ll need to confirm or resolve the flagged items. This guide shows you how.',
     },
     sections: [
       {
@@ -94,7 +94,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: ['The car park lease in this example is marked “Term ended”, so Hobson has raised a status question. That label alone does not establish whether the occupation continued or ended.'],
         example: {
           title: 'A term end is not confirmation that occupation ended',
-          finding: 'The lease’s stated term ended on 23 June 2009, but the evidence does not establish whether occupation ended or continued. A referenced superior lease has not been located among the documents on file.',
+          finding: 'The lease’s stated term ended on 23 June 2009, but the evidence does not establish whether occupation ended or continued. A referenced superior lease has not been located among the papers on file.',
           reasoning: ['What the papers show: the Business Lease dated 10 February 2000 states that the term began on 9 February 2000 and ended on 23 June 2009.', 'What we need from you: did the tenant vacate or otherwise end its occupation on or after 23 June 2009? If so, provide the date and any available evidence. If occupation continued, provide details of the continuing arrangement.'],
         },
         actions: ['Check the term dates and any later renewal, extension, variation or evidence that occupation continued.', 'Use Set status to mark the chain Current or No longer current when the papers support that decision.', 'Keep Needs attention while the position remains unclear.'],
