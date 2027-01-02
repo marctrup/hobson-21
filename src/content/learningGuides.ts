@@ -109,7 +109,7 @@ export const learningGuides: LearningGuide[] = [
     exampleNotice: 'This guide shows two example Responsibilities: arranging a repair and preparing a rent review. This page does not start a Responsibility, contact anyone or connect to Xero.',
     reviewMessage: {
       title: 'One Responsibility. Many Instruction Blocks.',
-      text: 'A Responsibility is the work you ask me to look after, such as a rent review for one Unit. Its Instruction Blocks are the reusable steps I follow, including the confirmation and approval points.',
+      text: 'A Responsibility is the work you ask me to look after, such as a rent review. Its Instruction Blocks are the reusable steps I follow.',
     },
     sections: [
       {
