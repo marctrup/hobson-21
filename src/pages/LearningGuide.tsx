@@ -65,6 +65,13 @@ export default function LearningGuide() {
                   <div className="rounded-xl border border-border bg-background p-5 shadow-sm">
                     <div className="flex items-start gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-wash text-xs font-semibold" aria-hidden="true">{index + 1}</span><h4 className="pt-0.5 text-base font-semibold leading-6">{step.block}</h4></div>
                     <p className="mt-3 text-sm leading-7 text-muted-foreground">{step.text}</p>
+                    {step.parallel && <div className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Parallel communications">
+                      {step.parallel.map(communication => <div key={communication.recipient} className="rounded-lg border border-border bg-wash p-4">
+                        <p className="text-xs font-semibold uppercase tracking-widest text-primary">Send communication</p>
+                        <h5 className="mt-2 font-semibold">{communication.recipient}</h5>
+                        <p className="mt-2 text-sm leading-6 text-muted-foreground">{communication.text}</p>
+                      </div>)}
+                    </div>}
                     {step.gate && <p className="mt-4 border-t border-border pt-4 text-sm font-medium leading-6">{step.gate}</p>}
                   </div>
                   {index < section.blockFlow.steps.length - 1 && <div className="flex h-9 items-center justify-center" aria-hidden="true"><ArrowDown className="h-5 w-5 text-muted-foreground" /></div>}

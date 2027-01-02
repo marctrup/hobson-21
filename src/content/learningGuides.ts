@@ -5,7 +5,7 @@ export type LearningGuideSection = {
   eyebrow?: string;
   paragraphHeading?: string;
   image?: { src: string; alt: string; caption: string };
-  blockFlow?: { title: string; introduction: string; steps: { block: string; text: string; gate?: string }[]; caption: string };
+  blockFlow?: { title: string; introduction: string; steps: { block: string; text: string; gate?: string; parallel?: { recipient: string; text: string }[] }[]; caption: string };
   example?: { title: string; finding: string; reasoning: string[] };
   actions?: string[];
   actionTable?: { label: string; description: string; link?: { to: string; label: string } }[];
@@ -137,7 +137,10 @@ export const learningGuides: LearningGuide[] = [
             { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm the scope and chosen contractor.' },
             { block: 'Prepare a draft', text: 'Prepare the work order with the scope, contractor and agreed timing.' },
             { block: 'Approve or reject', text: 'The authorised person checks the draft and decides whether it may be issued.', gate: 'Approved: continue below. Rejected: return to the draft for changes. Nothing is issued without approval.' },
-            { block: 'Send communication', text: 'Send the authorised work order to the chosen contractor.' },
+            { block: 'At the same time', text: 'Send both authorised communications in parallel.', parallel: [
+              { recipient: 'Contractor', text: 'Send the authorised work order with the scope, timing and access details.' },
+              { recipient: 'Tenant', text: 'Send confirmation of the planned work, timing and access arrangements.' },
+            ] },
             { block: 'Monitor a date or event', text: 'Follow up at the agreed time and request evidence of completion.' },
             { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm that the work is complete.', gate: 'If work is incomplete, keep following up. A contractor’s report alone does not close the job.' },
             { block: 'Update a record', text: 'Record the confirmed completion and retain the supporting evidence.' },
