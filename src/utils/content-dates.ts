@@ -11,6 +11,7 @@ export const CONTENT_UPDATED: Record<string, string> = {
   "/ai-lease-abstraction": "2026-09-23",
   "/learn": "2027-01-01",
   "/learn/tutorials": "2027-01-01",
+  "/learn/guides/understanding-workflow-levels": "2027-01-02",
   "/learn/guides": "2026-12-31",
   "/learn/guides/your-documents-are-the-source-of-truth": "2026-12-31",
   "/learn/guides/building-instructions-with-hobson": "2027-01-01",

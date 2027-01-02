@@ -1,5 +1,10 @@
 # Roadmap
 
+## Workflow levels guide
+- [x] Add the four supplied levels, examples and building blocks to Useful guides; include only supplied pricing terms.
+- [x] Verified collection navigation, all four levels, supplied pricing, contents links and reload on desktop and phone; build OK and sitemap entry unique.
+- [x] Confirmed pricing stays out for Guided and Coordinated.
+
 ## Building Instructions guide
 - [x] Add the supplied practical guide with the original builder screenshot and Level 2 rent-review example to Useful guides.
 - [x] Verified collection navigation, full-size image, eight contents links, twelve-step example, reload and existing guide presentation at desktop and phone sizes; six public-page tests pass.

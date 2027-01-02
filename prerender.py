@@ -38,6 +38,7 @@ ROUTES = [
     "/learn/guides",
     "/learn/guides/your-documents-are-the-source-of-truth",
     "/learn/guides/building-instructions-with-hobson",
+    "/learn/guides/understanding-workflow-levels",
     "/learn/faq",
     "/learn/glossary",
     "/learn/tutorials",

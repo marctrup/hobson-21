@@ -231,4 +231,66 @@ export const learningGuides: LearningGuide[] = [
       },
     ],
   },
+  {
+    slug: 'understanding-workflow-levels',
+    title: 'Understanding workflow levels',
+    description: 'Simple, Guided, Coordinated or Bespoke: what makes each workflow level, with property examples and the building blocks used.',
+    introduction: 'A certificate check and an ongoing tenant issue ask different things of me. These four levels explain how the work starts, how it continues and what it needs.',
+    exampleNotice: 'The examples illustrate each level. This guide explains the work; it does not start a workflow or connect to a service.',
+    reviewMessage: {
+      title: 'The level describes the work, not the number of blocks.',
+      text: 'Look at the whole flow: its starting point, follow-up, decisions, service connections and any tailored rules. A longer straight-line flow is not automatically a higher level.',
+    },
+    sections: [
+      {
+        id: 'simple', title: 'Level 1: Simple',
+        paragraphHeading: 'What makes a workflow this level',
+        paragraphs: ['You start it. The steps run in a straight line using my own papers and records. There is no external service or ongoing monitoring.'],
+        actionTable: [
+          { label: 'Example workflow', description: 'Compliance: Check a Certificate.' },
+          { label: 'Building blocks', description: 'Find papers · Collect details · Check requirements · Prepare a CSV.' },
+          { label: 'Pricing', description: 'Included in your subscription.' },
+        ],
+      },
+      {
+        id: 'guided', title: 'Level 2: Guided',
+        paragraphHeading: 'What makes a workflow this level',
+        paragraphs: ['A date or event can start the work. I follow up and seek confirmation or approval. The flow may use a standard service connection or a straightforward calculation.'],
+        actionTable: [
+          { label: 'Example workflow', description: 'Termination: Prepare for a Planned Move-Out.' },
+          { label: 'Building blocks', description: 'Monitor a date or event · Find papers · Confirm or correct information · Assign an action · Send communication · Wait.' },
+        ],
+      },
+      {
+        id: 'coordinated', title: 'Level 3: Coordinated',
+        paragraphHeading: 'What makes a workflow this level',
+        paragraphs: ['Work continues over time and may branch or run in parallel. It can combine multiple stages, independent approval gates, external information, calculations or multiple standard services. I track progress and exceptions.'],
+        actionTable: [
+          { label: 'Example workflow', description: 'Tenant Issue: Investigate, Resolve and Follow Up.' },
+          { label: 'Building blocks', description: 'Collect details · Find papers · Check requirements · Compare evidence · Choose a path · At the same time · Assign an action · Approve or reject · Connect to a service · Send communication · Monitor a date or event · Update a record.' },
+        ],
+      },
+      {
+        id: 'bespoke', title: 'Level 4: Bespoke',
+        paragraphHeading: 'What makes a workflow this level',
+        paragraphs: ['The workflow needs a custom integration, unique data handling, special rules or a process outside the standard blocks. We scope and quote it individually.'],
+        actionTable: [
+          { label: 'Example workflow', description: 'A custom workflow.' },
+          { label: 'Building blocks', description: 'Relevant standard blocks, plus any tailored integration or logic required.' },
+          { label: 'Pricing', description: 'Scoped and quoted individually.' },
+        ],
+      },
+      {
+        id: 'how-to-read-the-levels', title: 'How to read the levels',
+        paragraphs: [
+          '**Simple:** start it, complete the steps, get the result.',
+          '**Guided:** bring work back, follow up and ask for a decision.',
+          '**Coordinated:** manage connected stages, different paths and independent decisions over time.',
+          '**Bespoke:** tailor what the standard blocks cannot cover.',
+          'The same building block can appear at several levels. It is how the blocks work together that matters. A confirmation or a straightforward calculation alone does not make a flow Coordinated.',
+          'At every level, make the required approval points explicit. Preparation is mine. The decision is yours.',
+        ],
+      },
+    ],
+  },
 ];
