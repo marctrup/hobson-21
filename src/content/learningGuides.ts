@@ -104,9 +104,9 @@ export const learningGuides: LearningGuide[] = [
   {
     slug: 'building-instructions-with-hobson',
     title: 'Building workflows with Hobson',
-    description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
-    introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into a workflow you can use again.',
-    exampleNotice: 'This guide shows an illustrative work-order workflow and a worked rent-review example. This page does not run work, issue orders or connect to Xero.',
+    description: 'Create reusable workflows with Hobson, using Instruction Blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
+    introduction: 'Tell me how the work should go, or arrange the Instruction Blocks yourself. Together we can turn your process into a workflow you can use again.',
+    exampleNotice: 'This guide shows two example Responsibilities: arranging a repair and preparing a rent review. This page does not start a Responsibility, contact anyone or connect to Xero.',
     reviewMessage: {
       title: 'One workflow. Many Responsibilities.',
       text: 'A workflow is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same workflow can guide many Responsibilities.',
@@ -116,8 +116,8 @@ export const learningGuides: LearningGuide[] = [
         id: 'two-ways-to-build', title: 'Two ways to build',
         paragraphs: ['Start with a blank canvas, or describe the outcome in chat and ask me to suggest a first flow. You can move between the two as you review it.'],
         actionTable: [
-          { label: 'Build with blocks', description: 'Drag and drop reusable blocks into the workflow panel to build manually. Set the order and choose what each block should do.' },
-          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to blocks for direct changes.' },
+          { label: 'Build with Instruction Blocks', description: 'Drag and drop reusable Instruction Blocks into the workflow panel to build manually. Set the order and choose what each Instruction Block should do.' },
+          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to Instruction Blocks for direct changes.' },
           { label: 'Workflow levels', description: 'See what makes a workflow Simple, Guided, Coordinated or Bespoke.', link: { to: '/learn/guides/understanding-workflow-levels', label: 'Understanding workflow levels' } },
         ],
       },
@@ -125,32 +125,32 @@ export const learningGuides: LearningGuide[] = [
         id: 'start-an-instruction', title: '1. Start a workflow',
         paragraphs: [
           'Open **Instructions** from the left navigation and choose **New Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
-          'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with blocks** for an empty canvas.',
-          'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built workflows** takes you back to your saved workflows.',
+          'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with Instruction Blocks** for an empty canvas.',
+          'Review the suggested outline first. Select **Build with Instruction Blocks** or **Review with Instruction Blocks** to edit the steps. **Built workflows** takes you back to your saved workflows.',
         ],
         blockFlow: {
-          title: 'Example: prepare and issue a work order',
-          introduction: 'Your instructions: “Check the repair request, prepare a work order for our chosen contractor, ask me to approve it, then follow up until the work is confirmed complete.”',
+          title: 'Example Responsibility: arrange and follow up a repair',
+          introduction: 'Your instructions: “Look after this repair. Check the request, prepare the details for our chosen contractor, ask me to approve them, then follow up until the work is confirmed complete.”',
           steps: [
             { block: 'Collect details', text: 'Gather the repair request, Unit, reported problem and access details.' },
             { block: 'Find papers', text: 'Find relevant reports and maintenance records.' },
             { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm the scope and chosen contractor.' },
-            { block: 'Prepare a draft', text: 'Prepare the work order with the scope, contractor and agreed timing.' },
-            { block: 'Approve or reject', text: 'The authorised person checks the draft and decides whether it may be issued.', gate: 'Approved: continue below. Rejected: return to the draft for changes. Nothing is issued without approval.' },
+            { block: 'Prepare a draft', text: 'Prepare the repair details with the scope, contractor and agreed timing.' },
+            { block: 'Approve or reject', text: 'The authorised person checks the draft and decides whether it may be sent.', gate: 'Approved: continue below. Rejected: return to the draft for changes. Nothing is sent without approval.' },
             { block: 'At the same time', text: 'Send both authorised communications in parallel.', parallel: [
-              { recipient: 'Contractor', text: 'Send the authorised work order with the scope, timing and access details.' },
+              { recipient: 'Contractor', text: 'Send the authorised repair details with the scope, timing and access details.' },
               { recipient: 'Tenant', text: 'Send confirmation of the planned work, timing and access arrangements.' },
             ] },
             { block: 'Monitor a date or event', text: 'Follow up at the agreed time and request evidence of completion.' },
-            { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm that the work is complete.', gate: 'If work is incomplete, keep following up. A contractor’s report alone does not close the job.' },
+            { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm that the work is complete.', gate: 'If work is incomplete, keep following up. A contractor’s report alone does not complete the Responsibility.' },
             { block: 'Update a record', text: 'Record the confirmed completion and retain the supporting evidence.' },
           ],
-          caption: 'Hobson’s completed sequence of your instructions becomes the workflow. The arrows show the order; the decision blocks keep approval and confirmation with you.',
+          caption: 'The repair is the Responsibility you give me. My completed sequence of your instructions becomes the workflow. The arrows show the order; the decision Instruction Blocks keep approval and confirmation with you.',
         },
       },
       {
-        id: 'building-blocks', title: '2. Building blocks',
-        paragraphs: ['Blocks are reusable actions. The same block can appear in different workflows, with different papers, records, people or services selected for each job.'],
+        id: 'building-blocks', title: '2. Instruction Blocks',
+        paragraphs: ['Instruction Blocks are reusable actions. The same Instruction Block can appear in different workflows, with different papers, records, people or services selected for each Responsibility.'],
         actionTable: [
           { label: 'Find papers', description: 'Find papers relevant to the Responsibility.' },
           { label: 'Collect details', description: 'Gather the information needed to continue.' },
@@ -175,10 +175,10 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'shape-the-flow', title: '3. Shape the flow',
-        paragraphs: ['Keep the order close to how the work actually happens. Each block should serve the outcome you have described.'],
+        paragraphs: ['Keep the order close to how the work actually happens. Each Instruction Block should serve the outcome you have described.'],
         actions: [
-          'When building manually, **drag and drop** reusable blocks into the **workflow panel** in the order you need.',
-          'Use the **+** control between steps to add a block where you need it.',
+          'When building manually, **drag and drop** reusable Instruction Blocks into the **workflow panel** in the order you need.',
+          'Use the **+** control between steps to add an Instruction Block where you need it.',
           'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
           'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
           'Check that each connected service is available to the user. Label demo options as examples until the connection is live.',
@@ -186,13 +186,13 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'rent-review-example', title: 'A Level 2 example: CPI/RPI rent review',
-        eyebrow: 'Put the blocks to work',
+        eyebrow: 'Put the Instruction Blocks to work',
         paragraphs: [
           'This example combines saved lease information, an upcoming review date, confirmation and approval, one service connection to Xero, and a defined rent calculation.',
           'Start it from chat, or bring it forward when the configured date window is reached. Level 2 means a guided flow with a date or event, follow-up or approval, and a straightforward calculation or one standard service connection.',
         ],
         blockFlow: {
-          title: 'Example: prepare a CPI/RPI rent review',
+          title: 'Example Responsibility: prepare a CPI/RPI rent review',
           introduction: 'Your instructions: “Help us prepare an upcoming CPI/RPI rent review. Find the lease and later rent papers, establish the review mechanism and dates, confirm the rent on file, retrieve the agreed index after approval, calculate the reviewed rent, check rent charges in Xero and prepare a summary for approval.”',
           steps: [
             { block: 'Monitor a date or event', text: 'Bring the review back within the agreed lead time, or let the user start it.' },
@@ -208,7 +208,7 @@ export const learningGuides: LearningGuide[] = [
             { block: 'Approve or reject', text: 'Send the summary to the authorised reviewer for a decision.', gate: 'Approved: save the confirmed rent. Changes needed: return to the draft. Do not update the confirmed rent without approval.' },
             { block: 'Update a record', text: 'After approval, save the confirmed reviewed rent with its source and effective date.' },
           ],
-          caption: 'Hobson turns your instructions into this workflow. The rent must be confirmed, external index use approved and Xero connected and authorised. Missing or conflicting evidence leaves the result unconfirmed.',
+          caption: 'The rent review is the Responsibility you give me. I turn your instructions into this workflow. The rent must be confirmed, external index use approved and Xero connected and authorised. Missing or conflicting evidence leaves the result unconfirmed.',
         },
       },
       {
@@ -225,11 +225,11 @@ export const learningGuides: LearningGuide[] = [
   {
     slug: 'understanding-workflow-levels',
     title: 'Understanding workflow levels',
-    description: 'Simple, Guided, Coordinated or Bespoke: what makes each workflow level, with property examples and the building blocks used.',
+    description: 'Simple, Guided, Coordinated or Bespoke: what makes each workflow level, with property examples and the Instruction Blocks used.',
     introduction: 'A certificate check and an ongoing tenant issue ask different things of me. These four levels explain how the work starts, how it continues and what it needs.',
     exampleNotice: 'The examples illustrate each level. This guide explains the work; it does not start a workflow or connect to a service.',
     reviewMessage: {
-      title: 'The level describes the work, not the number of blocks.',
+      title: 'The level describes the work, not the number of Instruction Blocks.',
       text: 'Look at the whole flow: its starting point, follow-up, decisions, service connections and any tailored rules. A longer straight-line flow is not automatically a higher level.',
     },
     sections: [
@@ -239,7 +239,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: ['You start it. The steps run in a straight line using my own papers and records. There is no external service or ongoing monitoring.'],
         actionTable: [
           { label: 'Example workflow', description: 'Compliance: Check a Certificate.' },
-          { label: 'Building blocks', description: 'Find papers · Collect details · Check requirements · Prepare a CSV.' },
+          { label: 'Instruction Blocks', description: 'Find papers · Collect details · Check requirements · Prepare a CSV.' },
           { label: 'Pricing', description: 'Included in your subscription.' },
         ],
       },
@@ -249,7 +249,7 @@ export const learningGuides: LearningGuide[] = [
         paragraphs: ['A date or event can start the work. I follow up and seek confirmation or approval. The flow may use a standard service connection or a straightforward calculation.'],
         actionTable: [
           { label: 'Example workflow', description: 'Termination: Prepare for a Planned Move-Out.' },
-          { label: 'Building blocks', description: 'Monitor a date or event · Find papers · Confirm or correct information · Assign an action · Send communication · Wait.' },
+          { label: 'Instruction Blocks', description: 'Monitor a date or event · Find papers · Confirm or correct information · Assign an action · Send communication · Wait.' },
         ],
       },
       {
@@ -259,16 +259,16 @@ export const learningGuides: LearningGuide[] = [
         actionTable: [
           { label: 'Example workflow', description: 'Tenant Issue: Investigate, Resolve and Follow Up.' },
           { label: 'Client workflow', description: 'A new let: connected stages, email authorisation, reviewer approval and Accounts handover.', link: { to: '/learn/case-studies/new-letting-less-administration#flow-heading', label: 'See the client’s new-letting workflow' } },
-          { label: 'Building blocks', description: 'Collect details · Find papers · Check requirements · Compare evidence · Choose a path · At the same time · Assign an action · Approve or reject · Connect to a service · Send communication · Monitor a date or event · Update a record.' },
+          { label: 'Instruction Blocks', description: 'Collect details · Find papers · Check requirements · Compare evidence · Choose a path · At the same time · Assign an action · Approve or reject · Connect to a service · Send communication · Monitor a date or event · Update a record.' },
         ],
       },
       {
         id: 'bespoke', title: 'Level 4: Bespoke',
         paragraphHeading: 'What makes a workflow this level',
-        paragraphs: ['The workflow needs a custom integration, unique data handling, special rules or a process outside the standard blocks. We scope and quote it individually.'],
+        paragraphs: ['The workflow needs a custom integration, unique data handling, special rules or a process outside the standard Instruction Blocks. We scope and quote it individually.'],
         actionTable: [
           { label: 'Example workflow', description: 'A custom workflow.' },
-          { label: 'Building blocks', description: 'Relevant standard blocks, plus any tailored integration or logic required.' },
+          { label: 'Instruction Blocks', description: 'Relevant standard Instruction Blocks, plus any tailored integration or logic required.' },
           { label: 'Pricing', description: 'Scoped and quoted individually.' },
         ],
       },
@@ -278,8 +278,8 @@ export const learningGuides: LearningGuide[] = [
           '**Simple:** start it, complete the steps, get the result.',
           '**Guided:** bring work back, follow up and ask for a decision.',
           '**Coordinated:** manage connected stages, different paths and independent decisions over time.',
-          '**Bespoke:** tailor what the standard blocks cannot cover.',
-          'The same building block can appear at several levels. It is how the blocks work together that matters. A confirmation or a straightforward calculation alone does not make a flow Coordinated.',
+          '**Bespoke:** tailor what the standard Instruction Blocks cannot cover.',
+          'The same Instruction Block can appear at several levels. It is how the Instruction Blocks work together that matters. A confirmation or a straightforward calculation alone does not make a flow Coordinated.',
           'At every level, make the required approval points explicit. Preparation is mine. The decision is yours.',
         ],
       },

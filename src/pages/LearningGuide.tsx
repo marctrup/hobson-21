@@ -60,7 +60,7 @@ export default function LearningGuide() {
               <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Illustrative workflow</p>
               <h3 className="mt-3 font-serif text-2xl leading-tight">{section.blockFlow.title}</h3>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">{section.blockFlow.introduction}</p>
-              <ol aria-label={`${section.blockFlow.title} building blocks`} className="mx-auto mt-7 max-w-lg">
+              <ol aria-label={`${section.blockFlow.title} Instruction Blocks`} className="mx-auto mt-7 max-w-lg">
                 {section.blockFlow.steps.map((step, index) => <li key={`${step.block}-${index}`}>
                   <div className="rounded-xl border border-border bg-background p-5 shadow-sm">
                     <div className="flex items-start gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-wash text-xs font-semibold" aria-hidden="true">{index + 1}</span><h4 className="pt-0.5 text-base font-semibold leading-6">{step.block}</h4></div>

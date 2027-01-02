@@ -1,5 +1,8 @@
 # Roadmap
 
+## Hobson terminology in guides
+- [x] Use Responsibility for work orders and Instruction Blocks for blocks across all Useful guides.
+
 ## Work-order guide illustration
 - [x] Replace the builder screenshot with an illustrative work-order flow using blocks, arrows and explicit approval points.
 - [x] Verified nine blocks, approval wording, image and full-size link removal, retained rent-review example and no overflow on desktop and phone; build OK.
