@@ -124,7 +124,7 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'start-an-instruction', title: '1. Create a Responsibility',
         paragraphs: [
-          'Open **Instructions** from the left navigation and choose **New Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
+          'Open **Instructions** from the left navigation and choose **+ Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
           'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for an initial sequence, or **Build with Instruction Blocks** for an empty Responsibility panel.',
           'Review the suggested sequence first. Select **Build with Instruction Blocks** or **Review with Instruction Blocks** to edit the Instruction Blocks. Use **Return to Built Responsibilities** to go back to your saved Responsibilities.',
         ],
