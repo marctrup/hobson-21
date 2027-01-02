@@ -229,7 +229,7 @@ export const learningGuides: LearningGuide[] = [
     introduction: 'A certificate check and an ongoing tenant issue ask different things of me. These four levels explain how the work starts, how it continues and what it needs.',
     exampleNotice: 'The examples illustrate each level. This guide explains the work; it does not start a Responsibility or connect to a service.',
     reviewMessage: {
-      title: 'The level describes the work, not the number of Instruction Blocks.',
+      title: 'The level describes the complexity of the work, not the number of Instruction Blocks.',
       text: 'Look at the whole Responsibility: its starting point, follow-up, decisions, service connections and any tailored rules. A longer straight-line sequence of Instruction Blocks is not automatically a higher level.',
     },
     sections: [
