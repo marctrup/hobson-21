@@ -57,7 +57,7 @@ export default function LearningGuide() {
             {section.paragraphHeading && <h3 className="mb-3 text-base font-semibold">{section.paragraphHeading}</h3>}
             {section.paragraphs.map(text => <p key={text} className="mb-4 text-base leading-8 text-muted-foreground">{renderInline(text)}</p>)}
             {section.blockFlow && <figure aria-label={section.blockFlow.title} className="my-8 rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-5 sm:p-8">
-              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Illustrative workflow</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Illustrative Responsibility</p>
               <h3 className="mt-3 font-serif text-2xl leading-tight">{section.blockFlow.title}</h3>
               <p className="mt-4 text-sm leading-7 text-muted-foreground">{section.blockFlow.introduction}</p>
               <ol aria-label={`${section.blockFlow.title} Instruction Blocks`} className="mx-auto mt-7 max-w-lg">
