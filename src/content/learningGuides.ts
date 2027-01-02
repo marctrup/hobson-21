@@ -1,5 +1,3 @@
-import instructionBuilder from '@/assets/guides/instruction-builder-termination.png.asset.json';
-
 export type LearningGuideSection = {
   id: string;
   title: string;
@@ -7,6 +5,7 @@ export type LearningGuideSection = {
   eyebrow?: string;
   paragraphHeading?: string;
   image?: { src: string; alt: string; caption: string };
+  blockFlow?: { title: string; introduction: string; steps: { block: string; text: string; gate?: string }[]; caption: string };
   example?: { title: string; finding: string; reasoning: string[] };
   actions?: string[];
   actionTable?: { label: string; description: string; link?: { to: string; label: string } }[];
@@ -107,7 +106,7 @@ export const learningGuides: LearningGuide[] = [
     title: 'Building workflows with Hobson',
     description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
     introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into a workflow you can use again.',
-    exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a termination flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',
+    exampleNotice: 'This guide shows an illustrative work-order workflow and a worked rent-review example. This page does not run work, issue orders or connect to Xero.',
     reviewMessage: {
       title: 'One workflow. Many Responsibilities.',
       text: 'A workflow is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same workflow can guide many Responsibilities.',
@@ -128,10 +127,21 @@ export const learningGuides: LearningGuide[] = [
           'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with blocks** for an empty canvas.',
           'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built workflows** takes you back to your saved workflows.',
         ],
-        image: {
-          src: instructionBuilder.url,
-          alt: 'Workflow builder showing chat on the left, reusable blocks in the middle and a termination workflow on the right.',
-          caption: 'The builder screen: discuss the workflow on the left, drag and drop reusable blocks from the middle into the workflow panel on the right when building manually. This supplied screenshot shows a termination example.',
+        blockFlow: {
+          title: 'Example: prepare and issue a work order',
+          introduction: 'Your instructions: “Check the repair request, prepare a work order for our chosen contractor, ask me to approve it, then follow up until the work is confirmed complete.”',
+          steps: [
+            { block: 'Collect details', text: 'Gather the repair request, Unit, reported problem and access details.' },
+            { block: 'Find papers', text: 'Find relevant reports and maintenance records.' },
+            { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm the scope and chosen contractor.' },
+            { block: 'Prepare a draft', text: 'Prepare the work order with the scope, contractor and agreed timing.' },
+            { block: 'Approve or reject', text: 'The authorised person checks the draft and decides whether it may be issued.', gate: 'Approved: continue below. Rejected: return to the draft for changes. Nothing is issued without approval.' },
+            { block: 'Send communication', text: 'Send the authorised work order to the chosen contractor.' },
+            { block: 'Monitor a date or event', text: 'Follow up at the agreed time and request evidence of completion.' },
+            { block: 'Confirm or correct information', text: 'Ask the responsible person to confirm that the work is complete.', gate: 'If work is incomplete, keep following up. A contractor’s report alone does not close the job.' },
+            { block: 'Update a record', text: 'Record the confirmed completion and retain the supporting evidence.' },
+          ],
+          caption: 'Hobson’s completed sequence of your instructions becomes the workflow. The arrows show the order; the decision blocks keep approval and confirmation with you.',
         },
       },
       {

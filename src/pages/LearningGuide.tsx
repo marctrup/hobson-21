@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
-import { ArrowLeft, ArrowUp, BookOpen } from 'lucide-react';
+import { ArrowDown, ArrowLeft, ArrowUp, BookOpen } from 'lucide-react';
 import { GlobalHeader } from '@/components/GlobalHeader';
 import { learningGuides } from '@/content/learningGuides';
 import NotFound from './NotFound';
@@ -56,6 +56,22 @@ export default function LearningGuide() {
             <h2 className="mb-6 font-serif text-3xl leading-tight">{section.title}</h2>
             {section.paragraphHeading && <h3 className="mb-3 text-base font-semibold">{section.paragraphHeading}</h3>}
             {section.paragraphs.map(text => <p key={text} className="mb-4 text-base leading-8 text-muted-foreground">{renderInline(text)}</p>)}
+            {section.blockFlow && <figure aria-label={section.blockFlow.title} className="my-8 rounded-2xl border border-statement-rule bg-gradient-to-br from-statement to-statement-end p-5 sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Illustrative workflow</p>
+              <h3 className="mt-3 font-serif text-2xl leading-tight">{section.blockFlow.title}</h3>
+              <p className="mt-4 text-sm leading-7 text-muted-foreground">{section.blockFlow.introduction}</p>
+              <ol aria-label="Work-order building blocks" className="mx-auto mt-7 max-w-lg">
+                {section.blockFlow.steps.map((step, index) => <li key={`${step.block}-${index}`}>
+                  <div className="rounded-xl border border-border bg-background p-5 shadow-sm">
+                    <div className="flex items-start gap-3"><span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-border bg-wash text-xs font-semibold" aria-hidden="true">{index + 1}</span><h4 className="pt-0.5 text-base font-semibold leading-6">{step.block}</h4></div>
+                    <p className="mt-3 text-sm leading-7 text-muted-foreground">{step.text}</p>
+                    {step.gate && <p className="mt-4 border-t border-border pt-4 text-sm font-medium leading-6">{step.gate}</p>}
+                  </div>
+                  {index < section.blockFlow.steps.length - 1 && <div className="flex h-9 items-center justify-center" aria-hidden="true"><ArrowDown className="h-5 w-5 text-muted-foreground" /></div>}
+                </li>)}
+              </ol>
+              <figcaption className="mt-7 border-t border-statement-rule pt-5 text-sm leading-7 text-muted-foreground">{section.blockFlow.caption}</figcaption>
+            </figure>}
             {section.image && <figure className="my-8 overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
               <img src={section.image.src} alt={section.image.alt} loading="lazy" className="h-auto w-full" />
               <figcaption className="border-t border-border bg-wash p-5 text-sm leading-6 text-muted-foreground">

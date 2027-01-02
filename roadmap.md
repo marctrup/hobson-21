@@ -1,5 +1,9 @@
 # Roadmap
 
+## Work-order guide illustration
+- [x] Replace the builder screenshot with an illustrative work-order flow using blocks, arrows and explicit approval points.
+- [x] Verified nine blocks, approval wording, image and full-size link removal, retained rent-review example and no overflow on desktop and phone; build OK.
+
 ## Workflow levels guide
 - [x] Add the four supplied levels, examples and building blocks to Useful guides; include only supplied pricing terms.
 - [x] Verified collection navigation, all four levels, supplied pricing, contents links and reload on desktop and phone; build OK and sitemap entry unique.
