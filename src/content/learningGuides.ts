@@ -104,20 +104,20 @@ export const learningGuides: LearningGuide[] = [
   {
     slug: 'building-instructions-with-hobson',
     title: 'Give Hobson Responsibilities',
-    description: 'Give Hobson Responsibilities, using Instruction Blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
-    introduction: 'Tell me how the work should go, or arrange the Instruction Blocks yourself. Together we can turn your process into a Responsibility you can use again.',
+    description: 'Give Hobson Responsibilities, using Instruction Blocks or Hobson’s suggestion. A practical guide with a Level 2 CPI/RPI rent review example.',
+    introduction: 'Tell me what you would like me to look after, or arrange the Instruction Blocks yourself. Together we can turn your instructions into a Responsibility you can use again.',
     exampleNotice: 'This guide shows two example Responsibilities: arranging a repair and preparing a rent review. This page does not start a Responsibility, contact anyone or connect to Xero.',
     reviewMessage: {
       title: 'One Responsibility. Many Instruction Blocks.',
-      text: 'A Responsibility is the work you ask me to look after, such as a rent review for one Unit. Its Instruction Blocks set out the steps I follow, including the confirmation and approval points.',
+      text: 'A Responsibility is the work you ask me to look after, such as a rent review for one Unit. Its Instruction Blocks are the reusable steps I follow, including the confirmation and approval points.',
     },
     sections: [
       {
-        id: 'two-ways-to-build', title: 'Two ways to build',
-        paragraphs: ['Start with a blank canvas, or describe the outcome in chat and ask me to suggest a first flow. You can move between the two as you review it.'],
+        id: 'two-ways-to-build', title: 'Two ways to build a Responsibility',
+        paragraphs: ['Start with a blank Responsibility panel, or describe the outcome in chat and ask me to suggest an initial sequence. You can move between the two as you review it.'],
         actionTable: [
           { label: 'Build with Instruction Blocks', description: 'Drag and drop reusable Instruction Blocks into the Responsibility panel to build manually. Set the order and choose what each Instruction Block should do.' },
-          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed flow, keep discussing it, then switch to Instruction Blocks for direct changes.' },
+          { label: 'Hobson’s suggestion', description: 'Describe the outcome in chat. Review the proposed sequence, keep discussing it, then choose Review with Instruction Blocks for direct changes.' },
           { label: 'Responsibility levels', description: 'See what makes a Responsibility Simple, Guided, Coordinated or Bespoke.', link: { to: '/learn/guides/understanding-workflow-levels', label: 'Understanding Responsibility levels' } },
         ],
       },
@@ -125,8 +125,8 @@ export const learningGuides: LearningGuide[] = [
         id: 'start-an-instruction', title: '1. Start a Responsibility',
         paragraphs: [
           'Open **Instructions** from the left navigation and choose **New Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
-          'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with Instruction Blocks** for an empty canvas.',
-          'Review the suggested outline first. Select **Build with Instruction Blocks** or **Review with Instruction Blocks** to edit the steps. **Built Responsibilities** takes you back to your saved Responsibilities.',
+          'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for an initial sequence, or **Build with Instruction Blocks** for an empty Responsibility panel.',
+          'Review the suggested sequence first. Select **Build with Instruction Blocks** or **Review with Instruction Blocks** to edit the Instruction Blocks. Use **Return to Built Responsibilities** to go back to your saved Responsibilities.',
         ],
         blockFlow: {
           title: 'Example Responsibility: arrange and follow up a repair',
@@ -150,7 +150,7 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'building-blocks', title: '2. Instruction Blocks',
-        paragraphs: ['Instruction Blocks are reusable actions. The same Instruction Block can appear in different Responsibilities, with different papers, records, people or services selected for each Responsibility.'],
+        paragraphs: ['Instruction Blocks are reusable steps within a Responsibility. The same Instruction Block can appear in different Responsibilities, with different papers, records, people or services selected for each Responsibility.'],
         actionTable: [
           { label: 'Find papers', description: 'Find papers relevant to the Responsibility.' },
           { label: 'Collect details', description: 'Gather the information needed to continue.' },
@@ -169,18 +169,18 @@ export const learningGuides: LearningGuide[] = [
           { label: 'Approve or reject', description: 'Ask someone to review and decide.' },
           { label: 'Monitor a date or event', description: 'Bring an upcoming date or event back for attention.' },
           { label: 'Wait', description: 'Pause until a set time or event before continuing.' },
-          { label: 'At the same time', description: 'Run two or more steps in parallel.' },
+          { label: 'At the same time', description: 'Run two or more Instruction Blocks in parallel.' },
           { label: 'Choose a path', description: 'Continue along the appropriate route based on an answer or condition.' },
         ],
       },
       {
-        id: 'shape-the-flow', title: '3. Shape the flow',
+        id: 'shape-the-flow', title: '3. Arrange the Instruction Blocks',
         paragraphs: ['Keep the order close to how the work actually happens. Each Instruction Block should serve the outcome you have described.'],
         actions: [
           'When building manually, **drag and drop** reusable Instruction Blocks into the **Responsibility panel** in the order you need.',
-          'Use the **+** control between steps to add an Instruction Block where you need it.',
-          'Select a step to review its purpose and settings. Use **…** for the actions available for that step.',
-          'Add parallel steps only when tasks can proceed independently. Add a wait or monitor step only when work must resume later.',
+          'Use the **+** control between Instruction Blocks to add another reusable step where you need it.',
+          'Select an Instruction Block to review its purpose and **Instruction Block settings**. Use **…** for the actions available for that Instruction Block.',
+          'Use **At the same time** only when Instruction Blocks can proceed independently. Use **Wait** or **Monitor a date or event** only when work must resume later.',
           'Check that each connected service is available to the user. Label demo options as examples until the connection is live.',
         ],
       },
@@ -189,7 +189,7 @@ export const learningGuides: LearningGuide[] = [
         eyebrow: 'Put the Instruction Blocks to work',
         paragraphs: [
           'This example combines saved lease information, an upcoming review date, confirmation and approval, one service connection to Xero, and a defined rent calculation.',
-          'Start it from chat, or bring it forward when the configured date window is reached. Level 2 means a guided flow with a date or event, follow-up or approval, and a straightforward calculation or one standard service connection.',
+          'Start it from chat, or bring it forward when the configured date window is reached. Level 2, Guided, means a Responsibility can start from a date or event, include follow-up or approval, and use a straightforward calculation or one standard service connection.',
         ],
         blockFlow: {
           title: 'Example Responsibility: prepare a CPI/RPI rent review',
@@ -214,9 +214,9 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'try-review-and-publish', title: '4. Try, review and publish',
         paragraphs: [
-          'Review each step and its side-panel choices. Remove anything that does not serve the outcome.',
-          'Use **Try it** with a sample Unit and papers. Check that the flow requests the intended confirmation and approval, and that the calculation can be traced to its sources.',
-          'Return to the editor to correct gaps. **Publish** when the steps, service scope, permissions and hand-offs are ready for the intended users.',
+          'Review each Instruction Block and its **Instruction Block settings**. Remove anything that does not serve the outcome.',
+          'Use **Try it** with a sample Unit and papers. Check that the Responsibility requests the intended confirmation and approval, and that the calculation can be traced to its sources.',
+          'Use **Edit Responsibility** to correct gaps. **Publish** when the Instruction Blocks, service scope, permissions and hand-offs are ready for the intended users.',
           'Return later through **Built Responsibilities**. A published Responsibility can be reused for new rent reviews. Editing it should not silently change work already in progress.',
         ],
       },
@@ -230,13 +230,13 @@ export const learningGuides: LearningGuide[] = [
     exampleNotice: 'The examples illustrate each level. This guide explains the work; it does not start a Responsibility or connect to a service.',
     reviewMessage: {
       title: 'The level describes the work, not the number of Instruction Blocks.',
-      text: 'Look at the whole Responsibility: its starting point, follow-up, decisions, service connections and any tailored rules. A longer straight-line set of steps is not automatically a higher level.',
+      text: 'Look at the whole Responsibility: its starting point, follow-up, decisions, service connections and any tailored rules. A longer straight-line sequence of Instruction Blocks is not automatically a higher level.',
     },
     sections: [
       {
         id: 'simple', title: 'Level 1: Simple',
         paragraphHeading: 'What makes a Responsibility this level',
-        paragraphs: ['You start it. The steps run in a straight line using my own papers and records. There is no external service or ongoing monitoring.'],
+        paragraphs: ['You start it. Its Instruction Blocks run in a straight line using my own papers and records. There is no external service or ongoing monitoring.'],
         actionTable: [
           { label: 'Example Responsibility', description: 'Compliance: Check a Certificate.' },
           { label: 'Instruction Blocks', description: 'Find papers · Collect details · Check requirements · Prepare a CSV.' },
@@ -246,7 +246,7 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'guided', title: 'Level 2: Guided',
         paragraphHeading: 'What makes a Responsibility this level',
-        paragraphs: ['A date or event can start the work. I follow up and seek confirmation or approval. The flow may use a standard service connection or a straightforward calculation.'],
+        paragraphs: ['A date or event can start the work. I follow up and seek confirmation or approval. The Responsibility may use a standard service connection or a straightforward calculation.'],
         actionTable: [
           { label: 'Example Responsibility', description: 'Termination: Prepare for a Planned Move-Out.' },
           { label: 'Instruction Blocks', description: 'Monitor a date or event · Find papers · Confirm or correct information · Assign an action · Send communication · Wait.' },
@@ -265,7 +265,7 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'bespoke', title: 'Level 4: Bespoke',
         paragraphHeading: 'What makes a Responsibility this level',
-        paragraphs: ['The Responsibility needs a custom integration, unique data handling, special rules or a process outside the standard Instruction Blocks. We scope and quote it individually.'],
+        paragraphs: ['The Responsibility needs a custom integration, unique data handling, special rules or requirements outside the standard Instruction Blocks. We scope and quote it individually.'],
         actionTable: [
           { label: 'Example Responsibility', description: 'A custom Responsibility.' },
           { label: 'Instruction Blocks', description: 'Relevant standard Instruction Blocks, plus any tailored integration or logic required.' },
@@ -275,11 +275,11 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'how-to-read-the-levels', title: 'How to read the levels',
         paragraphs: [
-          '**Simple:** start it, complete the steps, get the result.',
+          '**Simple:** start it, complete the Instruction Blocks, get the result.',
           '**Guided:** bring work back, follow up and ask for a decision.',
           '**Coordinated:** manage connected stages, different paths and independent decisions over time.',
           '**Bespoke:** tailor what the standard Instruction Blocks cannot cover.',
-          'The same Instruction Block can appear at several levels. It is how the Instruction Blocks work together that matters. A confirmation or a straightforward calculation alone does not make a flow Coordinated.',
+          'The same Instruction Block can appear at several levels. It is how the Instruction Blocks work together that matters. A confirmation or a straightforward calculation alone does not make a Responsibility Coordinated.',
           'At every level, make the required approval points explicit. Preparation is mine. The decision is yours.',
         ],
       },
