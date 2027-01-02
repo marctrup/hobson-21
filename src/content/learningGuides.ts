@@ -124,7 +124,7 @@ export const learningGuides: LearningGuide[] = [
       {
         id: 'start-an-instruction', title: '1. Start a workflow',
         paragraphs: [
-          'Open **Instructions** from the left navigation and choose **New Instruction**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
+          'Open **Instructions** from the left navigation and choose **New Responsibility**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
           'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with blocks** for an empty canvas.',
           'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built workflows** takes you back to your saved workflows.',
         ],
