@@ -212,18 +212,6 @@ export const learningGuides: LearningGuide[] = [
         },
       },
       {
-        id: 'keep-the-flow-reliable', title: 'Keep the flow reliable',
-        paragraphs: ['Preparation is mine. The decision is yours. Make the confirmation and approval points explicit before you use the workflow.'],
-        actions: [
-          'Treat the figure as **rent on file** until the responsible person confirms it.',
-          'Do not retrieve or apply index data before the required approval.',
-          'Keep Xero to rent charges in this example. Do not add payments, service charges or a final tenant balance.',
-          'Show the inputs, index period, formula, rounding and result so the reviewer can check the working.',
-          'Do not save the reviewed rent as confirmed until the authorised reviewer approves it.',
-          'If a paper, date, rent figure or review mechanism is missing or conflicts with another source, explain what needs resolving and leave the result unconfirmed.',
-        ],
-      },
-      {
         id: 'try-review-and-publish', title: '4. Try, review and publish',
         paragraphs: [
           'Review each step and its side-panel choices. Remove anything that does not serve the outcome.',
