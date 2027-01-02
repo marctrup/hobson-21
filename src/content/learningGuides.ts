@@ -106,11 +106,11 @@ export const learningGuides: LearningGuide[] = [
     slug: 'building-instructions-with-hobson',
     title: 'Building workflows with Hobson',
     description: 'Create reusable workflows with Hobson, using building blocks or a suggested flow. A practical guide with a Level 2 CPI/RPI rent review example.',
-    introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into an Instruction you can use again.',
+    introduction: 'Tell me how the work should go, or arrange the building blocks yourself. Together we can turn your process into a workflow you can use again.',
     exampleNotice: 'This guide uses the supplied builder screenshot and a worked rent-review example. The screenshot shows a termination flow to explain the screen. It is not the rent-review flow, and this page does not run work or connect to Xero.',
     reviewMessage: {
-      title: 'One Instruction. Many Responsibilities.',
-      text: 'An Instruction is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same Instruction can guide many Responsibilities.',
+      title: 'One workflow. Many Responsibilities.',
+      text: 'A workflow is a reusable set of steps. A Responsibility is a particular piece of work I am looking after, such as a rent review for one Unit. The same workflow can guide many Responsibilities.',
     },
     sections: [
       {
@@ -122,16 +122,16 @@ export const learningGuides: LearningGuide[] = [
         ],
       },
       {
-        id: 'start-an-instruction', title: '1. Start an Instruction',
+        id: 'start-an-instruction', title: '1. Start a workflow',
         paragraphs: [
-          'Open **Instructions** from the left navigation and choose **New instruction**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
+          'Open **Workflows** from the left navigation and choose **New workflow**. Give it a clear name, such as “Upcoming CPI/RPI rent review”, and a short description of the outcome.',
           'Keep chat visible on the left. On the right, choose **Hobson’s suggestion** for a first flow, or **Build with blocks** for an empty canvas.',
-          'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built instructions** takes you back to your saved Instructions.',
+          'Review the suggested outline first. Select **Build with blocks** or **Review with blocks** to edit the steps. **Built workflows** takes you back to your saved workflows.',
         ],
         image: {
           src: instructionBuilder.url,
-          alt: 'Instruction builder showing chat on the left, reusable blocks in the middle and a termination workflow on the right, with Build with blocks, Built instructions, Try it and Publish controls.',
-          caption: 'The builder screen: discuss the Instruction on the left, drag and drop reusable blocks from the middle into the workflow panel on the right when building manually. This supplied screenshot shows a termination example.',
+          alt: 'Workflow builder showing chat on the left, reusable blocks in the middle and a termination workflow on the right.',
+          caption: 'The builder screen: discuss the workflow on the left, drag and drop reusable blocks from the middle into the workflow panel on the right when building manually. This supplied screenshot shows a termination example.',
         },
       },
       {
@@ -147,7 +147,7 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'building-blocks', title: 'The building blocks',
-        paragraphs: ['Blocks are reusable actions. The same block can appear in different Instructions, with different papers, records, people or services selected for each job.'],
+        paragraphs: ['Blocks are reusable actions. The same block can appear in different workflows, with different papers, records, people or services selected for each job.'],
         actionTable: [
           { label: 'Find papers', description: 'Find papers relevant to the Responsibility.' },
           { label: 'Collect details', description: 'Gather the information needed to continue.' },
@@ -210,7 +210,7 @@ export const learningGuides: LearningGuide[] = [
       },
       {
         id: 'keep-the-flow-reliable', title: 'Keep the flow reliable',
-        paragraphs: ['Preparation is mine. The decision is yours. Make the confirmation and approval points explicit before you use the Instruction.'],
+        paragraphs: ['Preparation is mine. The decision is yours. Make the confirmation and approval points explicit before you use the workflow.'],
         actions: [
           'Treat the figure as **rent on file** until the responsible person confirms it.',
           'Do not retrieve or apply index data before the required approval.',
@@ -226,7 +226,7 @@ export const learningGuides: LearningGuide[] = [
           'Review each step and its side-panel choices. Remove anything that does not serve the outcome.',
           'Use **Try it** with a sample Unit and papers. Check that the flow requests the intended confirmation and approval, and that the calculation can be traced to its sources.',
           'Return to the editor to correct gaps. **Publish** when the steps, service scope, permissions and hand-offs are ready for the intended users.',
-          'Return later through **Built instructions**. A published Instruction can guide new rent-review Responsibilities. Editing it should not silently change a Responsibility already in progress.',
+          'Return later through **Built workflows**. A published workflow can guide new rent-review Responsibilities. Editing it should not silently change a Responsibility already in progress.',
         ],
       },
     ],
